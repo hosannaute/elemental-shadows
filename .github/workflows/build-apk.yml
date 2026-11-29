@@ -66,7 +66,7 @@ jobs:
           mkdir -p out
           BT_DIR=$(ls -1d "${ANDROID_HOME:-$ANDROID_SDK_ROOT}"/build-tools/* | sort -V | tail -n1)
           # Strip any partial signature and produce a cleanly 4-byte aligned APK, then sign with V1+V2+V3!
-          "$BT_DIR/zipalign" -f -p 4 android/app/build/outputs/apk/release/app-release.apk out/ElementalShadows-v3.6.0-aligned.apk
+          "$BT_DIR/zipalign" -f -p 4 android/app/build/outputs/apk/release/app-release.apk out/ElementalShadows-v3.7.0-aligned.apk
           "$BT_DIR/apksigner" sign \
             --ks android/app/release.keystore \
             --ks-pass "env:KEYSTORE_PASSWORD" \
@@ -76,13 +76,13 @@ jobs:
             --v2-signing-enabled true \
             --v3-signing-enabled true \
             --v4-signing-enabled false \
-            --out out/ElementalShadows-v3.6.0-android.apk \
-            out/ElementalShadows-v3.6.0-aligned.apk
-          rm -f out/ElementalShadows-v3.6.0-aligned.apk
-          ls -lh out/ElementalShadows-v3.6.0-android.apk
-          "$BT_DIR/zipalign" -c 4 out/ElementalShadows-v3.6.0-android.apk
-          "$BT_DIR/aapt2" dump badging out/ElementalShadows-v3.6.0-android.apk | head -n 12
-          VERIFY_OUT=$("$BT_DIR/apksigner" verify --verbose --print-certs --min-sdk-version 21 out/ElementalShadows-v3.6.0-android.apk)
+            --out out/ElementalShadows-v3.7.0-android.apk \
+            out/ElementalShadows-v3.7.0-aligned.apk
+          rm -f out/ElementalShadows-v3.7.0-aligned.apk
+          ls -lh out/ElementalShadows-v3.7.0-android.apk
+          "$BT_DIR/zipalign" -c 4 out/ElementalShadows-v3.7.0-android.apk
+          "$BT_DIR/aapt2" dump badging out/ElementalShadows-v3.7.0-android.apk | head -n 12
+          VERIFY_OUT=$("$BT_DIR/apksigner" verify --verbose --print-certs --min-sdk-version 21 out/ElementalShadows-v3.7.0-android.apk)
           echo "$VERIFY_OUT"
           echo "$VERIFY_OUT" | grep -q "Verified using v1 scheme (JAR signing): true"
           echo "$VERIFY_OUT" | grep -q "Verified using v2 scheme (APK Signature Scheme v2): true"
@@ -95,40 +95,48 @@ jobs:
       - name: Upload APK workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ElementalShadows-v3.6.0-android-apk
-          path: out/ElementalShadows-v3.6.0-android.apk
+          name: ElementalShadows-v3.7.0-android-apk
+          path: out/ElementalShadows-v3.7.0-android.apk
           retention-days: 90
 
       - name: Publish GitHub Release with direct APK download
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="v3.6.0-android"
+          TAG="v3.7.0-android"
           NOTES=$(cat <<'EOF'
           Standalone 100% offline Android APK of **Elemental Shadows — The Hollow Avatar**.
 
-          > **Install Note:** Signed with our **permanent release keystore** using **ALL THREE Android signature schemes (V1 + V2 + V3)**, 4-byte `zipalign` verified, and bumped to `versionCode 16` (`v3.6.0`). Updates cleanly in-place over `v3.3.x` / `v3.4.0` / `v3.5.0` with zero conflicts and preserves all saved progress.
+          > **Install Note:** Signed with our **permanent release keystore** using **ALL THREE Android signature schemes (V1 + V2 + V3)**, 4-byte `zipalign` verified, and bumped to `versionCode 17` (`v3.7.0`). Updates cleanly in-place over `v3.3.x` / `v3.4.0` / `v3.5.0` / `v3.6.0` with zero conflicts and preserves all saved progress.
 
-          ### What's New in v3.6.0 (Brutal Story Escalation, Tightened Economy & Bulletproof Android Packaging)
-          - **Merciless, Brutal Story Mode & Steep Tribe-by-Tribe Escalation:**
-            - **Aggressive Tribe Warriors (1 to 5):** Even Realm 1 Warriors now fight fiercely, chain combos, and actively unleash Quick-Bends, Advanced Sub-Bends, and Ultimates — escalating sharply from Warrior 1 to 5 AND steeply from Tribe 1 through Tribe 13.
-            - **Unpitiful, Impatient, Violent Realm Grandmasters & Shadow Avatar:** Grandmasters now have **zero knockdown mercy** (rushing wake-up okizeme instead of backing off), rapid reflexes, passive energy surge (starting Round 2+ already charged), Phase 2 Awakening at 45% HP, combo-into-Sub-Bend/Ultimate super-cancels, and relentless close- and long-range elemental power unleashes.
-            - **Built to Reward Upgrading:** Every Tribe demands stronger Armory weapons, enchants, gear, and stat upgrades to overcome.
-          - **Lean Coin Economy (Fight Mode as the Purposeful Grind):**
-            - Fixed the Boss first-clear coin leak and tightened Story, Daily Chest, Daily Challenge, Achievement, and Dojo coin payouts so coins are never overly abundant.
-            - Losing any bout still awards **exact 1/10th** consolation. When a Tribe or Grandmaster walls you in Story Mode, jump into **Fight Mode** (Quick Duel, Daily Trial 1.5x, or Shadow Tower) to earn coins and forge stronger steel in the Armory.
-          - **Android Packaging, Install & Crash-Prevention Fixes:**
-            - **True V1 + V2 + V3 APK Signing + 4-byte `zipalign` Verification:** Eliminates `"package appears to be invalid"` errors across Android 7 through Android 16 and OEM installers.
-            - **Complete API 24–25 Round Launcher Icons:** Added missing `ic_launcher_round.png` density fallbacks across `mipmap-mdpi` through `mipmap-xxxhdpi`.
-            - **Startup, WebView & Low-RAM Crash Hardening:** Protected `Vibrator`, Display Cutout, Predictive Back, `WindowInsetsController`, `WebView` initialization, `shouldInterceptRequest`, and JS dialog hooks in `MainActivity.java`; upgraded `onAndroidMemoryTrim` to disable Three.js 3D FX automatically on low-RAM Android devices to prevent WebView OOM kills.
+          ### What's New in v3.7.0 (13-Tier 1.5x Armory Progression, Fluid 8-Way Somersaults & Rolls, Zero-Lag 60 FPS & Combat Polish)
+          - **13-Tier 1.5x Escalating Armory & Meaningful Combat Impact:**
+            - **13 Forged Weapons (T1–T13)** including the new mythic Tier 13 **Eclipse Sovereign Odachi**, escalating cleanly by **1.5x per tier** with matching Attack Damage (`+14%` to `+215%`) and **Armor Penetration (`8%` to `64%`)** that cuts through Tribe defenses and powers your entire kit.
+            - **13 Forged Armor & Headgear Tiers (T1–T13)** including 5 new warlord armors (*Shogun Iron Menpo*, *Raijin Thunder Mantle*, *Imperial Dragon Helm*, *Obsidian Warlord Plate*, *Celestial Sovereign Halo*) granting real **Max HP (`+120` to `+1820`)**, **Damage Reduction (`8%` to `52%`)**, and **Guard Poise (`+12` to `+96`)**.
+            - **13 Master-Slayer Enchantment Seals (T1–T13):** More expensive and dramatically stronger (**`+24%` to `+92%` bonus damage vs Realm Grandmasters & Shadow Avatar**, plus elemental procs and up to **55% Bending-Siphon Resistance**) — your decisive counter against merciless Masters!
+            - **3-Step Per-Tribe Progression Loop & World Map Readiness Badge:** Weapon Tier `N` breaks Warriors 1–3 -> Armor Tier `N` survives Warriors 4–5 -> Enchantment Seal Tier `N` shatters the Realm Grandmaster.
+            - **Fair Harmonized 1.5x Coin Economy:** Fight Mode (Quick Duel, Daily Trial, Shadow Tower, Wi-Fi Duet) scales with your unlocked Story Realm tier so **2 Story wins + ~5 Fight Mode wins** earns the **next** Armory upgrade at every Tribe (never flooding the shop; losses remain exact **1/10th** consolation).
+          - **Fluid Shadow Fight 2 8-Way Movement (Somersaults & Combat Rolls):**
+            - Upgraded the floating joystick to true **8-sector directional snapping** with live 8-way chevron indicators (`Up, Down, Left, Right` + diagonals).
+            - **Up-Forward:** Fluid **Front Somersault** (360-degree tucked aerial flip with invulnerability frames and mid-air attack cancels).
+            - **Up-Back:** Evasive **Backflip Somersault** to escape pressure.
+            - **Down-Forward:** **Forward Combat Roll** that passes cleanly through opponents and under high projectiles.
+            - **Down-Back:** **Backward Evade Roll**.
+          - **Story Mode Round Consistency:**
+            - Fixed Warrior 3's 1-round exception — **ALL 5 Tribe Warriors are now strictly Best of 3 (2 round wins)** and **ALL Realm Grandmasters & Shadow Avatar are strictly Best of 5 (3 round wins)** (while preserving Warrior 3's Mid-Realm Chest bonus).
+          - **Zero-Lag 60 FPS Android Engine & Zero-Drop Touch Controls:**
+            - Eliminated Android WebView per-frame `shadowBlur` bottlenecks, capped Android canvas DPR, defaulted Three.js 3D FX to off on mobile (still toggleable in Settings), and added a **zero-lag 2D Canvas Bending FX Layer** (floor shockwave rings, crystal/ember bursts, sky impact flashes) so **every single bending effect stays vivid and powerful at locked 60 FPS**.
+            - Hardened `#btn-punch`, `#btn-kick`, `#btn-sub`, and `#btn-magic` with `setPointerCapture`, per-button pointer tracking, `-10px` forgiving touch hit-padding, and a 10-frame combat input buffer so fast taps never drop.
+          - **Fair Combat Bug Fixes:**
+            - Added **12-frame wake-up invulnerability** to prevent corner infinite traps, **10-frame enemy Power Telegraph Glints** on Sub-Bends & Ultimates for fair parry/roll counterplay, point-blank corner hitbox whiff fixes, and immediate cross-up facing updates.
           EOF
           )
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" out/ElementalShadows-v3.6.0-android.apk --clobber
+            gh release upload "$TAG" out/ElementalShadows-v3.7.0-android.apk --clobber
             gh release edit "$TAG" --notes "$NOTES"
           else
-            gh release create "$TAG" out/ElementalShadows-v3.6.0-android.apk \
+            gh release create "$TAG" out/ElementalShadows-v3.7.0-android.apk \
               --target "${{ github.sha }}" \
-              --title "Elemental Shadows v3.6.0 (Android APK — Brutal Story Mode, Lean Economy & V1+V2+V3 Packaging Fix)" \
+              --title "Elemental Shadows v3.7.0 (Android APK — 13-Tier 1.5x Armory, 8-Way Somersaults & Rolls, Zero-Lag 60 FPS)" \
               --notes "$NOTES"
           fi
