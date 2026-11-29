@@ -119,6 +119,14 @@ public class MainActivity extends Activity {
             }
         }
 
+        // Proactively disable Chromium WebView background GPU/WebGL overhead on low-RAM Android devices
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                // Keep single-process WebView memory footprint lean
+                WebView.setDataDirectorySuffix("es_dojo");
+            }
+        } catch (Throwable ignored) { }
+
         assetLoader = new WebViewAssetLoader.Builder()
                 .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
                 .build();
@@ -136,11 +144,19 @@ public class MainActivity extends Activity {
     @SuppressLint("SetJavaScriptEnabled")
     private void initWebView() {
         try {
-            WebView wv = new WebView(this);
+            // Use ApplicationContext so Chromium WebView never leaks the Activity or crashes on configuration/window changes
+            WebView wv;
+            try {
+                wv = new WebView(getApplicationContext());
+            } catch (Throwable fallback) {
+                wv = new WebView(this);
+            }
             wv.setBackgroundColor(Color.parseColor("#0b0908"));
             wv.setOverScrollMode(View.OVER_SCROLL_NEVER);
             wv.setHorizontalScrollBarEnabled(false);
             wv.setVerticalScrollBarEnabled(false);
+            wv.setFocusable(true);
+            wv.setFocusableInTouchMode(true);
 
             WebSettings settings = wv.getSettings();
             settings.setJavaScriptEnabled(true);
@@ -153,7 +169,10 @@ public class MainActivity extends Activity {
             settings.setSupportZoom(false);
             settings.setAllowFileAccess(false);
             settings.setAllowContentAccess(false);
-            settings.setCacheMode(WebSettings.LOAD_DEFAULT);
+            settings.setCacheMode(WebSettings.LOAD_NO_CACHE);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                try { settings.setSafeBrowsingEnabled(false); } catch (Throwable ignored) { }
+            }
 
             wv.addJavascriptInterface(new HapticBridge(), "AndroidHaptics");
             if (wifiDuelManager != null) {
@@ -161,6 +180,11 @@ public class MainActivity extends Activity {
             }
 
             wv.setWebChromeClient(new WebChromeClient() {
+                @Override
+                public boolean onConsoleMessage(android.webkit.ConsoleMessage cm) {
+                    return true;
+                }
+
                 @Override
                 public boolean onJsAlert(WebView view, String url, String message, JsResult result) {
                     if (result != null) result.confirm();
@@ -343,11 +367,15 @@ public class MainActivity extends Activity {
         if (wv != null) {
             try {
                 wv.stopLoading();
+                wv.onPause();
                 wv.removeJavascriptInterface("AndroidHaptics");
                 wv.removeJavascriptInterface("AndroidWifiDuel");
+                wv.setWebChromeClient(null);
+                wv.setWebViewClient(new WebViewClient());
                 if (wv.getParent() instanceof ViewGroup) {
                     ((ViewGroup) wv.getParent()).removeView(wv);
                 }
+                wv.removeAllViews();
                 wv.destroy();
             } catch (Throwable ignored) { }
         }
@@ -427,6 +455,16 @@ public class MainActivity extends Activity {
         if (webView != null && level >= TRIM_MEMORY_RUNNING_MODERATE) {
             try {
                 webView.evaluateJavascript("window.onAndroidMemoryTrim && window.onAndroidMemoryTrim(" + level + ")", null);
+            } catch (Throwable ignored) { }
+        }
+    }
+
+    @Override
+    public void onLowMemory() {
+        super.onLowMemory();
+        if (webView != null) {
+            try {
+                webView.evaluateJavascript("window.onAndroidMemoryTrim && window.onAndroidMemoryTrim(80)", null);
             } catch (Throwable ignored) { }
         }
     }

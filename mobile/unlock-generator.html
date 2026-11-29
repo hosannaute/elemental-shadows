@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elemental Shadows · 5-Char Sandbox Unlock Code Generator</title>
+  <style>
+    :root {
+      --bg-dark: #0a0806;
+      --bg-card: #16110c;
+      --gold: #e8c07c;
+      --gold-bright: #ffe6a8;
+      --crimson: #b82924;
+      --jade: #7cf0bd;
+      --text: #f5ebd8;
+      --muted: #b09b82;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 22%, #291c12 0%, #100b08 62%, #070504 100%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .forge-card {
+      width: 100%;
+      max-width: 480px;
+      background: linear-gradient(180deg, rgba(28, 20, 14, 0.96) 0%, rgba(15, 11, 8, 0.98) 100%);
+      border: 1.5px solid rgba(232, 192, 124, 0.42);
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 230, 168, 0.16);
+      text-align: center;
+    }
+    .seal-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      background: rgba(232, 192, 124, 0.12);
+      border: 1px solid rgba(232, 192, 124, 0.32);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: var(--gold-bright);
+      margin-bottom: 8px;
+    }
+    p.sub {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+    .code-box {
+      background: #090604;
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      padding: 18px 16px;
+      margin-bottom: 16px;
+      position: relative;
+      box-shadow: inset 0 0 24px rgba(232, 192, 124, 0.12);
+    }
+    .code-lbl {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .code-val {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: 0.24em;
+      color: var(--gold-bright);
+      text-shadow: 0 0 16px rgba(232, 192, 124, 0.45);
+      user-select: all;
+    }
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    button {
+      flex: 1;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(232, 192, 124, 0.48);
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    button:active { transform: scale(0.97); }
+    .btn-gen {
+      background: linear-gradient(180deg, #c9342b 0%, #8f1d17 100%);
+      color: #fff8ea;
+      border-color: #f08975;
+    }
+    .btn-copy {
+      background: rgba(232, 192, 124, 0.14);
+      color: var(--gold-bright);
+    }
+    .verify-box {
+      border-top: 1px solid rgba(232, 192, 124, 0.2);
+      padding-top: 16px;
+      margin-top: 8px;
+      text-align: left;
+    }
+    .verify-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .verify-row input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(232, 192, 124, 0.38);
+      background: #0a0705;
+      color: var(--gold-bright);
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+    .verify-status {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      min-height: 18px;
+    }
+    .steps {
+      margin-top: 16px;
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+      text-align: left;
+    }
+    .steps b { color: var(--gold-bright); }
+  </style>
+</head>
+<body>
+  <main class="forge-card">
+    <span class="seal-tag">ELEMENTAL SHADOWS · DOJO VAULT</span>
+    <h1>SANDBOX UNLOCK GENERATOR</h1>
+    <p class="sub">Generate a 5-character alphanumeric key to unlock <b>All 12 Elements (Sandbox Mode)</b> inside Settings &rarr; Audio &amp; AI.</p>
+
+    <div class="code-box">
+      <div class="code-lbl">5-CHARACTER ALPHANUMERIC UNLOCK CODE</div>
+      <div class="code-val" id="code-display">[A4D54]</div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-gen" id="btn-gen">GENERATE NEW CODE</button>
+      <button class="btn-copy" id="btn-copy">COPY CODE</button>
+    </div>
+
+    <div class="verify-box">
+      <div class="code-lbl">VERIFY ANY 5-CHAR CODE</div>
+      <div class="verify-row">
+        <input type="text" id="verify-in" maxlength="5" placeholder="A4D54" autocomplete="off" spellcheck="false">
+        <button class="btn-copy" id="btn-verify" style="flex:0 0 110px">CHECK</button>
+      </div>
+      <div class="verify-status" id="verify-status"></div>
+    </div>
+
+    <div class="steps">
+      <b>How to Unlock in Elemental Shadows:</b><br>
+      1. Open <b>Elemental Shadows</b> and tap the <b>Settings (Gear)</b> icon.<br>
+      2. Open the <b>Audio &amp; AI</b> tab.<br>
+      3. Enter the 5-character code above into <b>Unlock All Elements (Sandbox)</b> and tap <b>UNLOCK</b>.
+    </div>
+  </main>
+
+  <script>
+    const SBX_CHARS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    function isValidSandboxCode(rawCode) {
+      const s = String(rawCode || '').trim().toUpperCase().replace(/^\[|\]$/g, '');
+      if (!/^[A-Z0-9]{5}$/.test(s)) return false;
+      const v0 = SBX_CHARS.indexOf(s[0]);
+      const v1 = SBX_CHARS.indexOf(s[1]);
+      const v2 = SBX_CHARS.indexOf(s[2]);
+      const v3 = SBX_CHARS.indexOf(s[3]);
+      const v4 = SBX_CHARS.indexOf(s[4]);
+      if (v0 < 0 || v1 < 0 || v2 < 0) return false;
+      const h1 = (v0 * 31 + v1 * 17 + v2 * 13 + 34) % 36;
+      const h2 = (v0 * 19 + v1 * 43 + v2 * 29 + h1 * 7 + 22) % 36;
+      return v3 === h1 && v4 === h2;
+    }
+    function generateSandboxCode(seed3) {
+      const s = (typeof seed3 === 'string' && /^[A-Z0-9]{3}$/i.test(seed3))
+        ? seed3.toUpperCase()
+        : (SBX_CHARS[Math.floor(Math.random() * 36)] + SBX_CHARS[Math.floor(Math.random() * 36)] + SBX_CHARS[Math.floor(Math.random() * 36)]);
+      const v0 = SBX_CHARS.indexOf(s[0]);
+      const v1 = SBX_CHARS.indexOf(s[1]);
+      const v2 = SBX_CHARS.indexOf(s[2]);
+      const h1 = (v0 * 31 + v1 * 17 + v2 * 13 + 34) % 36;
+      const h2 = (v0 * 19 + v1 * 43 + v2 * 29 + h1 * 7 + 22) % 36;
+      return s + SBX_CHARS[h1] + SBX_CHARS[h2];
+    }
+
+    let currentCode = 'A4D54';
+    const disp = document.getElementById('code-display');
+    const btnGen = document.getElementById('btn-gen');
+    const btnCopy = document.getElementById('btn-copy');
+    const verifyIn = document.getElementById('verify-in');
+    const btnVerify = document.getElementById('btn-verify');
+    const verifyStatus = document.getElementById('verify-status');
+
+    btnGen.onclick = () => {
+      currentCode = generateSandboxCode();
+      disp.textContent = '[' + currentCode + ']';
+      btnCopy.textContent = 'COPY CODE';
+    };
+    btnCopy.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(currentCode);
+        btnCopy.textContent = 'COPIED: ' + currentCode;
+      } catch {
+        verifyIn.value = currentCode;
+        verifyIn.select();
+        btnCopy.textContent = 'SELECTED';
+      }
+    };
+    const checkInput = () => {
+      const v = verifyIn.value.trim().toUpperCase().replace(/^\[|\]$/g, '');
+      if (!v) { verifyStatus.textContent = ''; return; }
+      if (isValidSandboxCode(v)) {
+        verifyStatus.style.color = '#7cf0bd';
+        verifyStatus.textContent = 'VALID 5-CHAR SANDBOX CODE: [' + v + ']';
+      } else {
+        verifyStatus.style.color = '#ff6b6b';
+        verifyStatus.textContent = 'INVALID CODE (CHECKSUM MISMATCH)';
+      }
+    };
+    btnVerify.onclick = checkInput;
+    verifyIn.oninput = checkInput;
+  </script>
+</body>
+</html>

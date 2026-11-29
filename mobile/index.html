@@ -2100,7 +2100,14 @@
     kitsune: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l3 6h8l3-6v8l-7 8-7-8V4z" fill="currentColor" fill-opacity="0.24"/><path d="M8.5 13l2 1M15.5 13l-2 1"/></svg>`,
     tengu: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10a6 6 0 0 1 12 0v5l-6 5-6-5v-5z" fill="currentColor" fill-opacity="0.24"/><path d="M12 11h7"/><path d="M8 9l3 1M16 9l-3 1"/></svg>`,
     sode: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4v9l-8 3-8-3V8z" fill="currentColor" fill-opacity="0.24"/><path d="M4 12h16M4 15.5h16"/></svg>`,
-    monk: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="6" fill="currentColor" fill-opacity="0.18"/><path d="M5 10h14M6 12.5h12"/><path d="M17 11.5c2.5 1.5 3.5 4 4 7"/></svg>`
+    monk: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="6" fill="currentColor" fill-opacity="0.18"/><path d="M5 10h14M6 12.5h12"/><path d="M17 11.5c2.5 1.5 3.5 4 4 7"/></svg>`,
+    eclipse_odachi: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l4.5-4.5"/><circle cx="8.5" cy="15.5" r="2.6" fill="currentColor" fill-opacity="0.28"/><path d="M9.8 14.2C14.5 9.5 18 5.2 21 3c-1.2 4.2-4.8 9.2-9.8 12.6z" fill="currentColor" fill-opacity="0.25"/><path d="M15 4a4.5 4.5 0 0 1 5 5"/></svg>`,
+    shogun_menpo: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l3-3h8l3 3v5l-7 4-7-4v-5z" fill="currentColor" fill-opacity="0.25"/><path d="M8 14l2 2 2-1.5L14 16l2-2"/><path d="M4 9h16"/></svg>`,
+    storm_mantle: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18a8.5 8.5 0 1 1 14 0"/><circle cx="12" cy="4.5" r="2" fill="currentColor"/><circle cx="5.2" cy="9.2" r="2" fill="currentColor"/><circle cx="18.8" cy="9.2" r="2" fill="currentColor"/><path d="M12 10l-2 4h3l-1 4"/></svg>`,
+    dragon_helm: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18v-5a6 6 0 0 1 12 0v5H6z" fill="currentColor" fill-opacity="0.24"/><path d="M9 9C7 5 4 4 3 3c1 3 2 5 4 7"/><path d="M15 9c2-4 5-5 6-6-1 3-2 5-4 7"/><path d="M12 6v5"/></svg>`,
+    obsidian_plate: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12,3 20,7 18,19 12,21 6,19 4,7" fill="currentColor" fill-opacity="0.26"/><path d="M4 7L2 4M20 7l2-3M8 12l4 3 4-3"/></svg>`,
+    celestial_halo: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" stroke-dasharray="3 2"/><circle cx="12" cy="12" r="5" fill="currentColor" fill-opacity="0.22"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></svg>`,
+    unsealed_steel: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12,3 19,12 12,21 5,12" fill="currentColor" fill-opacity="0.16"/><circle cx="12" cy="12" r="2.2"/></svg>`
   };
   const UPGRADE_SPECS = [
     { id: 'edge', name: 'Martial Edge', ico: SVG_ICONS.edge, max: 10, baseCost: 75, mult: 1.5, desc: '+8% attack damage per rank across strikes, weapons & bending.' },
@@ -2124,7 +2131,7 @@
     { id: 'war_fans', name: 'Astral Tessen Fans', ico: SVG_ICONS.war_fans, wType: 'war_fans', tier: 10, cost: 5400, reach: 150, speedMod: 0.80, dmgMod: 2.45, armorPen: 0.45, speed: 5, power: 5, reachPip: 3, bonus: 'T10 · +145% DMG · 45% Armor Pen · Bladed war fans that slice cleanly through enemy waves.', perk: 'fan_deflect' },
     { id: 'heavy_cleaver', name: 'Volcanic Dadao', ico: SVG_ICONS.heavy_cleaver, wType: 'heavy_cleaver', tier: 11, cost: 8100, reach: 164, speedMod: 0.95, dmgMod: 2.66, armorPen: 0.50, speed: 3, power: 5, reachPip: 4, bonus: 'T11 · +166% DMG · 50% Armor Pen · Heavy war-blade whose slams shatter guard poise.', perk: 'cleaver_crush' },
     { id: 'great_hammer', name: 'Titan Warhammer', ico: SVG_ICONS.great_hammer, wType: 'great_hammer', tier: 12, cost: 12150, reach: 168, speedMod: 0.98, dmgMod: 2.88, armorPen: 0.56, speed: 2, power: 5, reachPip: 4, bonus: 'T12 · +188% DMG · 56% Armor Pen · Armored colossal slams with ground shockwaves.', perk: 'hammer_armor' },
-    { id: 'eclipse_odachi', name: 'Eclipse Sovereign Odachi', ico: SVG_ICONS.dual_katana, wType: 'eclipse_odachi', tier: 13, cost: 18225, reach: 182, speedMod: 0.84, dmgMod: 3.15, armorPen: 0.64, speed: 5, power: 5, reachPip: 5, bonus: 'T13 · +215% DMG · 64% Armor Pen · Supreme mythic greatsword forged to sever the Shadow Avatar.', perk: 'eclipse_cleave' }
+    { id: 'eclipse_odachi', name: 'Eclipse Sovereign Odachi', ico: SVG_ICONS.eclipse_odachi, wType: 'eclipse_odachi', tier: 13, cost: 18225, reach: 182, speedMod: 0.84, dmgMod: 3.15, armorPen: 0.64, speed: 5, power: 5, reachPip: 5, bonus: 'T13 · +215% DMG · 64% Armor Pen · Supreme mythic greatsword forged to sever the Shadow Avatar.', perk: 'eclipse_cleave' }
   ];
   const GEAR_CATALOG = [
     { id: 'none', name: 'Element Native', ico: SVG_ICONS.none, tier: 0, cost: 0, hpBonus: 0, dmgRed: 0, poiseBonus: 0, speed: 3, power: 1, reachPip: 3, bonus: 'Starter attire with no extra armor protection.', stat: '' },
@@ -2135,11 +2142,11 @@
     { id: 'sode', name: 'Samurai Sode Armor', ico: SVG_ICONS.sode, tier: 5, cost: 915, hpBonus: 500, dmgRed: 0.24, poiseBonus: 36, speed: 3, power: 3, reachPip: 5, bonus: 'T5 · +500 HP · 24% Armor · +36 Poise · Shogun shoulder plates resisting guard breaks.', stat: 'guard' },
     { id: 'cloak', name: 'Shadow Master Cloak', ico: SVG_ICONS.cloak, tier: 6, cost: 1370, hpBonus: 620, dmgRed: 0.28, poiseBonus: 42, speed: 5, power: 4, reachPip: 3, bonus: 'T6 · +620 HP · 28% Armor · +42 Poise · Billowing mantle empowering dashes & evades.', stat: 'speed' },
     { id: 'monk', name: 'Blindfold Monk Wrap', ico: SVG_ICONS.monk, tier: 7, cost: 2055, hpBonus: 750, dmgRed: 0.32, poiseBonus: 48, speed: 4, power: 4, reachPip: 4, bonus: 'T7 · +750 HP · 32% Armor · +48 Poise · Sacred wrap boosting Bending Flow +12%.', stat: 'bend' },
-    { id: 'shogun_menpo', name: 'Shogun Iron Menpo', ico: SVG_ICONS.sode, tier: 8, cost: 3085, hpBonus: 890, dmgRed: 0.35, poiseBonus: 55, speed: 4, power: 4, reachPip: 4, bonus: 'T8 · +890 HP · 35% Armor · +55 Poise · Forged war-mask amplifying counter & guard resilience.', stat: 'crit' },
-    { id: 'storm_mantle', name: 'Raijin Thunder Mantle', ico: SVG_ICONS.cloak, tier: 9, cost: 4625, hpBonus: 1040, dmgRed: 0.38, poiseBonus: 62, speed: 5, power: 4, reachPip: 4, bonus: 'T9 · +1040 HP · 38% Armor · +62 Poise · Floating thunder ring boosting speed & energy flow.', stat: 'speed' },
-    { id: 'dragon_helm', name: 'Imperial Dragon Helm', ico: SVG_ICONS.kabuto, tier: 10, cost: 6940, hpBonus: 1200, dmgRed: 0.41, poiseBonus: 70, speed: 4, power: 5, reachPip: 5, bonus: 'T10 · +1200 HP · 41% Armor · +70 Poise · Twin-horned dragon crown fortifying crits & guard.', stat: 'crit' },
-    { id: 'obsidian_plate', name: 'Obsidian Warlord Plate', ico: SVG_ICONS.sode, tier: 11, cost: 10410, hpBonus: 1380, dmgRed: 0.45, poiseBonus: 78, speed: 3, power: 5, reachPip: 5, bonus: 'T11 · +1380 HP · 45% Armor · +78 Poise · Volcanic spiked armor absorbing brutal Master combos.', stat: 'guard' },
-    { id: 'celestial_halo', name: 'Celestial Sovereign Halo', ico: SVG_ICONS.monk, tier: 12, cost: 15615, hpBonus: 1580, dmgRed: 0.48, poiseBonus: 86, speed: 5, power: 5, reachPip: 5, bonus: 'T12 · +1580 HP · 48% Armor · +86 Poise · Radiant spirit halo boosting Bending Flow +18%.', stat: 'bend' },
+    { id: 'shogun_menpo', name: 'Shogun Iron Menpo', ico: SVG_ICONS.shogun_menpo, tier: 8, cost: 3085, hpBonus: 890, dmgRed: 0.35, poiseBonus: 55, speed: 4, power: 4, reachPip: 4, bonus: 'T8 · +890 HP · 35% Armor · +55 Poise · Forged war-mask amplifying counter & guard resilience.', stat: 'crit' },
+    { id: 'storm_mantle', name: 'Raijin Thunder Mantle', ico: SVG_ICONS.storm_mantle, tier: 9, cost: 4625, hpBonus: 1040, dmgRed: 0.38, poiseBonus: 62, speed: 5, power: 4, reachPip: 4, bonus: 'T9 · +1040 HP · 38% Armor · +62 Poise · Floating thunder ring boosting speed & energy flow.', stat: 'speed' },
+    { id: 'dragon_helm', name: 'Imperial Dragon Helm', ico: SVG_ICONS.dragon_helm, tier: 10, cost: 6940, hpBonus: 1200, dmgRed: 0.41, poiseBonus: 70, speed: 4, power: 5, reachPip: 5, bonus: 'T10 · +1200 HP · 41% Armor · +70 Poise · Twin-horned dragon crown fortifying crits & guard.', stat: 'crit' },
+    { id: 'obsidian_plate', name: 'Obsidian Warlord Plate', ico: SVG_ICONS.obsidian_plate, tier: 11, cost: 10410, hpBonus: 1380, dmgRed: 0.45, poiseBonus: 78, speed: 3, power: 5, reachPip: 5, bonus: 'T11 · +1380 HP · 45% Armor · +78 Poise · Volcanic spiked armor absorbing brutal Master combos.', stat: 'guard' },
+    { id: 'celestial_halo', name: 'Celestial Sovereign Halo', ico: SVG_ICONS.celestial_halo, tier: 12, cost: 15615, hpBonus: 1580, dmgRed: 0.48, poiseBonus: 86, speed: 5, power: 5, reachPip: 5, bonus: 'T12 · +1580 HP · 48% Armor · +86 Poise · Radiant spirit halo boosting Bending Flow +18%.', stat: 'bend' },
     { id: 'crown', name: 'Avatar Eclipse Crown', ico: SVG_ICONS.crown, tier: 13, cost: 23420, hpBonus: 1820, dmgRed: 0.52, poiseBonus: 96, speed: 5, power: 5, reachPip: 5, bonus: 'T13 · +1820 HP · 52% Armor · +96 Poise · Supreme halo crown amplifying every Elemental Art +22%.', stat: 'bend' }
   ];
 
@@ -2156,7 +2163,7 @@
   const CAMPAIGN_STAGES = [
     {
       id: 0, el: 'water', title: 'MASTER MIZU', subtitle: 'Grandmaster of the Tidal Shrine', region: 'Tidal Shrine', tribe: 'Water Tribe',
-      rank: '1st Realm', stars: 1, mx: 0.10, my: 0.62, honorable: true, gear: 'kasa', bossScale: 1.07, bossRegalia: 'tidal_halo',
+      rank: '1st Realm', stars: 1, mx: 0.11, my: 0.20, honorable: true, gear: 'kasa', bossScale: 1.07, bossRegalia: 'tidal_halo',
       storyDesc: 'Cross the Tidal Shrine piers and best five Water Tribe disciples before Master Mizu tests your command of the tide.',
       hpMult: 1.06, dmgMult: 0.90, defMult: 1.00, magicGain: 0.94, bounty: 220, theme: 1,
       hazardId: 'dew_shrine', ruleId: 'tidal_slip', ruleName: 'Tidal Slip',
@@ -2178,7 +2185,7 @@
     },
     {
       id: 1, el: 'fire', title: 'MASTER IGNIS', subtitle: 'Shogun of the Blazing Dojo', region: 'Blazing Dojo', tribe: 'Fire Clan',
-      rank: '2nd Realm', stars: 2, mx: 0.16, my: 0.30, honorable: false, gear: 'kabuto', bossScale: 1.08, bossRegalia: 'flame_horns',
+      rank: '2nd Realm', stars: 2, mx: 0.31, my: 0.17, honorable: false, gear: 'kabuto', bossScale: 1.08, bossRegalia: 'flame_horns',
       storyDesc: 'Fight through five blazing Fire Clan soldiers armed with varied blades before General Ignis unleashes his dragon inferno.',
       hpMult: 1.14, dmgMult: 0.96, defMult: 1.04, magicGain: 1.02, bounty: 260, theme: 0,
       hazardId: 'ember_updraft', ruleId: 'blazing_aura', ruleName: 'Blazing Aura',
@@ -2199,7 +2206,7 @@
     },
     {
       id: 2, el: 'air', title: 'MASTER ZEPHYR', subtitle: 'Arch-Nomad of the Four Winds', region: 'Sky Monastery', tribe: 'Air Nomads',
-      rank: '3rd Realm', stars: 2, mx: 0.32, my: 0.16, honorable: true, gear: 'cloak', bossScale: 1.08, bossRegalia: 'wind_rings',
+      rank: '3rd Realm', stars: 2, mx: 0.54, my: 0.17, honorable: true, gear: 'cloak', bossScale: 1.08, bossRegalia: 'wind_rings',
       storyDesc: 'Ascend the Sky Monastery trials against five swift Air Nomad monks before sparring Grandmaster Zephyr atop the clouds.',
       hpMult: 1.21, dmgMult: 1.03, defMult: 1.07, magicGain: 1.08, bounty: 300, theme: 1,
       hazardId: 'gale_tailwind', ruleId: 'cyclone_guard', ruleName: 'Cyclone Guard',
@@ -2220,7 +2227,7 @@
     },
     {
       id: 3, el: 'ice', title: 'MASTER FROST', subtitle: 'Warden of the Frozen Peak', region: 'Frozen Peak', tribe: 'Frost Wardens',
-      rank: '4th Realm', stars: 3, mx: 0.25, my: 0.80, honorable: true, gear: 'kasa', bossScale: 1.09, bossRegalia: 'glacier_crown',
+      rank: '4th Realm', stars: 3, mx: 0.77, my: 0.19, honorable: true, gear: 'kasa', bossScale: 1.09, bossRegalia: 'glacier_crown',
       storyDesc: 'Endure five glacial Frost Wardens patrolling the ridge before confronting Master Frost in Absolute Winter.',
       hpMult: 1.28, dmgMult: 1.09, defMult: 1.10, magicGain: 1.14, bounty: 345, theme: 1,
       hazardId: 'glacier_floor', ruleId: 'permafrost_armor', ruleName: 'Permafrost Armor',
@@ -2241,7 +2248,7 @@
     },
     {
       id: 4, el: 'earth', title: 'MASTER TERRA', subtitle: 'Colossus of the Iron Mountain', region: 'Iron Mountain', tribe: 'Earth Clan',
-      rank: '5th Realm', stars: 3, mx: 0.44, my: 0.84, honorable: true, gear: 'kabuto', bossScale: 1.11, bossRegalia: 'stone_mantle',
+      rank: '5th Realm', stars: 3, mx: 0.87, my: 0.46, honorable: true, gear: 'kabuto', bossScale: 1.11, bossRegalia: 'stone_mantle',
       storyDesc: 'Shatter the ranks of five heavy Earth Clan sentinels before testing your stance against the immovable Colossus Terra.',
       hpMult: 1.36, dmgMult: 1.15, defMult: 1.14, magicGain: 1.18, bounty: 390, theme: 0,
       hazardId: 'seismic_tremor', ruleId: 'titan_poise', ruleName: 'Titan Poise',
@@ -2262,7 +2269,7 @@
     },
     {
       id: 5, el: 'lightning', title: 'MASTER VOLT', subtitle: 'Sovereign of the Storm Spire', region: 'Storm Spire', tribe: 'Storm Order',
-      rank: '6th Realm', stars: 4, mx: 0.52, my: 0.17, honorable: false, gear: 'crown', bossScale: 1.09, bossRegalia: 'thunder_drums',
+      rank: '6th Realm', stars: 4, mx: 0.67, my: 0.48, honorable: false, gear: 'crown', bossScale: 1.09, bossRegalia: 'thunder_drums',
       storyDesc: 'Survive five blitzing Storm Order duellists on the spire before Sovereign Volt unleashes Thunder God Overdrive.',
       hpMult: 1.43, dmgMult: 1.21, defMult: 1.17, magicGain: 1.25, bounty: 440, theme: 2,
       hazardId: 'storm_spire', ruleId: 'thunder_blink', ruleName: 'Thunder Blink',
@@ -2283,7 +2290,7 @@
     },
     {
       id: 6, el: 'shadow', title: 'MASTER UMBRA', subtitle: 'Phantom of the Eclipse Sanctum', region: 'Eclipse Sanctum', tribe: 'Shadow Clan',
-      rank: '7th Realm', stars: 4, mx: 0.70, my: 0.18, honorable: false, gear: 'cloak', bossScale: 1.09, bossRegalia: 'eclipse_wings',
+      rank: '7th Realm', stars: 4, mx: 0.45, my: 0.48, honorable: false, gear: 'cloak', bossScale: 1.09, bossRegalia: 'eclipse_wings',
       storyDesc: 'Outsmart five ruthless Shadow Clan phantoms lurking in the dusk veranda before Master Umbra traps you in Eternal Night.',
       hpMult: 1.50, dmgMult: 1.26, defMult: 1.20, magicGain: 1.32, bounty: 495, theme: 2,
       hazardId: 'eclipse_sanctum', ruleId: 'eclipse_veil', ruleName: 'Eclipse Veil',
@@ -2304,7 +2311,7 @@
     },
     {
       id: 7, el: 'lava', title: 'MASTER MAGMA', subtitle: 'Warlord of the Obsidian Caldera', region: 'Obsidian Caldera', tribe: 'Caldera Tribe',
-      rank: '8th Realm', stars: 4, mx: 0.87, my: 0.28, honorable: false, gear: 'kabuto', bossScale: 1.12, bossRegalia: 'obsidian_crown',
+      rank: '8th Realm', stars: 4, mx: 0.24, my: 0.48, honorable: false, gear: 'kabuto', bossScale: 1.12, bossRegalia: 'obsidian_crown',
       storyDesc: 'Conquer five obsidian-forged Caldera Berserkers across the lava cliffs before Warlord Magma raises the Volcanic Titan.',
       hpMult: 1.57, dmgMult: 1.31, defMult: 1.23, magicGain: 1.36, bounty: 550, theme: 2,
       hazardId: 'obsidian_caldera', ruleId: 'caldera_floor', ruleName: 'Caldera Floor',
@@ -2325,7 +2332,7 @@
     },
     {
       id: 8, el: 'metal', title: 'MASTER TETSU', subtitle: 'Warden of the Ironclad Foundry', region: 'Ironclad Foundry', tribe: 'Metal Guild',
-      rank: '9th Realm', stars: 4, mx: 0.89, my: 0.56, honorable: true, gear: 'sode', bossScale: 1.11, bossRegalia: 'iron_shogun',
+      rank: '9th Realm', stars: 4, mx: 0.12, my: 0.76, honorable: true, gear: 'sode', bossScale: 1.11, bossRegalia: 'iron_shogun',
       storyDesc: 'Prove your steel against five Ironclad Foundry smith-knights before Grandmaster Tetsu unleashes Iron Dominion.',
       hpMult: 1.64, dmgMult: 1.36, defMult: 1.26, magicGain: 1.40, bounty: 610, theme: 0,
       hazardId: 'ironclad_foundry', ruleId: 'iron_bulwark', ruleName: 'Iron Bulwark',
@@ -2346,7 +2353,7 @@
     },
     {
       id: 9, el: 'nature', title: 'MASTER MORI', subtitle: 'Sage of the Verdant Grove', region: 'Verdant Grove', tribe: 'Forest Tribe',
-      rank: '10th Realm', stars: 5, mx: 0.80, my: 0.82, honorable: true, gear: 'kitsune', bossScale: 1.10, bossRegalia: 'antler_crown',
+      rank: '10th Realm', stars: 5, mx: 0.33, my: 0.81, honorable: true, gear: 'kitsune', bossScale: 1.10, bossRegalia: 'antler_crown',
       storyDesc: 'Pass through five Verdant Grove beast-wardens beneath the spirit banyan before Sage Mori summons the World Beast.',
       hpMult: 1.71, dmgMult: 1.40, defMult: 1.28, magicGain: 1.44, bounty: 670, theme: 1,
       hazardId: 'verdant_grove', ruleId: 'briar_bloom', ruleName: 'Briar Bloom',
@@ -2367,7 +2374,7 @@
     },
     {
       id: 10, el: 'sand', title: 'MASTER SUNA', subtitle: 'Sovereign of the Mirage Dunes', region: 'Mirage Dunes', tribe: 'Desert Nomads',
-      rank: '11th Realm', stars: 5, mx: 0.62, my: 0.82, honorable: false, gear: 'tengu', bossScale: 1.10, bossRegalia: 'sunburst_crest',
+      rank: '11th Realm', stars: 5, mx: 0.54, my: 0.81, honorable: false, gear: 'tengu', bossScale: 1.10, bossRegalia: 'sunburst_crest',
       storyDesc: 'Outlast five lethal Desert Nomad raiders across the sandstone citadel before Sovereign Suna buries you beneath Mirage Dunes.',
       hpMult: 1.78, dmgMult: 1.45, defMult: 1.30, magicGain: 1.48, bounty: 740, theme: 0,
       hazardId: 'mirage_dunes', ruleId: 'mirage_veil', ruleName: 'Mirage Veil',
@@ -2388,7 +2395,7 @@
     },
     {
       id: 11, el: 'spirit', title: 'MASTER KAMI', subtitle: 'Oracle of the Astral Sanctum', region: 'Astral Sanctum', tribe: 'Spirit Order',
-      rank: '12th Realm', stars: 5, mx: 0.68, my: 0.46, honorable: true, gear: 'monk', bossScale: 1.11, bossRegalia: 'celestial_halo',
+      rank: '12th Realm', stars: 5, mx: 0.74, my: 0.79, honorable: true, gear: 'monk', bossScale: 1.11, bossRegalia: 'celestial_halo',
       storyDesc: 'Purify five celestial Spirit Order guardians in the Astral Sanctum before Oracle Kami tests your soul for the Eclipse Throne.',
       hpMult: 1.85, dmgMult: 1.49, defMult: 1.32, magicGain: 1.52, bounty: 820, theme: 2,
       hazardId: 'astral_sanctum', ruleId: 'astral_harmony', ruleName: 'Astral Harmony',
@@ -2409,7 +2416,7 @@
     },
     {
       id: 12, el: 'shadow', title: 'THE SHADOW AVATAR', subtitle: 'The Eclipse Master · Thief of Bending', region: 'Eclipse Throne', tribe: 'Eclipse Legion',
-      rank: 'Final Realm · Shadow Avatar', stars: 5, mx: 0.48, my: 0.49, honorable: false, gear: 'crown', bossScale: 1.15, bossRegalia: 'shadow_avatar',
+      rank: 'Final Realm · Shadow Avatar', stars: 5, mx: 0.90, my: 0.73, honorable: false, gear: 'crown', bossScale: 1.15, bossRegalia: 'shadow_avatar',
       storyDesc: 'Defeat the Shadow Avatar\'s 5 Elite Eclipse Generals to reach the Throne — then slay him before his Bending-Theft bar fills and strips your elements!',
       hpMult: 1.96, dmgMult: 1.56, defMult: 1.36, magicGain: 1.60, bounty: 1200, theme: 2,
       hazardId: 'avatar_convergence', ruleId: 'avatar_state', ruleName: 'Shadow Avatar · Bending Theft',
@@ -2431,6 +2438,34 @@
     }
   ];
 
+  const SBX_CHARS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  function isValidSandboxCode(rawCode) {
+    const s = String(rawCode || '').trim().toUpperCase().replace(/^\[|\]$/g, '');
+    if (!/^[A-Z0-9]{5}$/.test(s)) return false;
+    const v0 = SBX_CHARS.indexOf(s[0]);
+    const v1 = SBX_CHARS.indexOf(s[1]);
+    const v2 = SBX_CHARS.indexOf(s[2]);
+    const v3 = SBX_CHARS.indexOf(s[3]);
+    const v4 = SBX_CHARS.indexOf(s[4]);
+    if (v0 < 0 || v1 < 0 || v2 < 0) return false;
+    const h1 = (v0 * 31 + v1 * 17 + v2 * 13 + 34) % 36;
+    const h2 = (v0 * 19 + v1 * 43 + v2 * 29 + h1 * 7 + 22) % 36;
+    return v3 === h1 && v4 === h2;
+  }
+  function generateSandboxCode(seed3) {
+    const s = (typeof seed3 === 'string' && /^[A-Z0-9]{3}$/i.test(seed3))
+      ? seed3.toUpperCase()
+      : (SBX_CHARS[Math.floor(Math.random() * 36)] + SBX_CHARS[Math.floor(Math.random() * 36)] + SBX_CHARS[Math.floor(Math.random() * 36)]);
+    const v0 = SBX_CHARS.indexOf(s[0]);
+    const v1 = SBX_CHARS.indexOf(s[1]);
+    const v2 = SBX_CHARS.indexOf(s[2]);
+    const h1 = (v0 * 31 + v1 * 17 + v2 * 13 + 34) % 36;
+    const h2 = (v0 * 19 + v1 * 43 + v2 * 29 + h1 * 7 + 22) % 36;
+    return s + SBX_CHARS[h1] + SBX_CHARS[h2];
+  }
+  window.__ES_VERIFY_CODE = isValidSandboxCode;
+  window.__ES_GEN_CODE = generateSandboxCode;
+
   function loadSave() {
     const def = {
       coins: 35, cleared: [], realmProgress: {}, unlockedElements: ['water'], completedTrials: [],
@@ -2445,7 +2480,8 @@
       xp: 0, elMastery: {}, achievements: [],
       dailyStreak: 0, lastDailyDate: '', dailyChestDate: '', dailyChalsDate: '', dailyChals: [],
       dojoTrialsDone: [], wifiWins: 0, totalWins: 0,
-      v33Save: true, v34Save: true, v35Save: true
+      sandboxCodeVerified: false, sandboxCodeUsed: '',
+      v33Save: true, v34Save: true, v35Save: true, v38Save: true
     };
     try {
       const raw = localStorage.getItem(SAVE_KEY) || localStorage.getItem('elemental_shadows_save_v1');
@@ -2459,6 +2495,7 @@
       }
       const realmProgress = (d.realmProgress && typeof d.realmProgress === 'object') ? { ...d.realmProgress } : {};
       cleared.forEach(cid => { realmProgress[cid] = 6; });
+      const codeVerified = Boolean(d.sandboxCodeVerified && isValidSandboxCode(d.sandboxCodeUsed));
       return {
         coins: typeof d.coins === 'number' ? d.coins : 35,
         cleared,
@@ -2480,7 +2517,9 @@
         avatarUnlocked: Boolean(d.avatarUnlocked || cleared.includes(12)),
         endlessBest: typeof d.endlessBest === 'number' ? d.endlessBest : 0,
         allySelected: d.allySelected || '',
-        sandboxUnlockAll: Boolean(d.sandboxUnlockAll),
+        sandboxCodeVerified: codeVerified,
+        sandboxCodeUsed: codeVerified ? String(d.sandboxCodeUsed).trim().toUpperCase() : '',
+        sandboxUnlockAll: Boolean(codeVerified && d.sandboxUnlockAll),
         playerTag: ['smart', 'always', 'minimal'].includes(d.playerTag) ? d.playerTag : 'smart',
         xp: typeof d.xp === 'number' ? d.xp : (cleared.length * 140),
         elMastery: (d.elMastery && typeof d.elMastery === 'object') ? { ...d.elMastery } : {},
@@ -2495,7 +2534,8 @@
         totalWins: typeof d.totalWins === 'number' ? d.totalWins : cleared.length,
         v33Save: true,
         v34Save: true,
-        v35Save: true
+        v35Save: true,
+        v38Save: true
       };
     } catch { return def; }
   }
@@ -2937,7 +2977,7 @@
 
   // ===== 13-TIER 1.5x GRANDMASTER-SLAYER ENCHANTMENT SEALS (Expensive & Game-Changing vs Realm Bosses!) =====
   const ENCHANT_CATALOG = [
-    { id: 'none', name: 'Unsealed Steel', col: '#d8ccb8', prim: '#8a7a64', tier: 0, cost: 0, allDmgBonus: 0, bossDmgBonus: 0, siphonResist: 0, speed: 3, power: 1, reachPip: 3, ico: SVG_ICONS.default, bonus: 'Pure steel without a Master-Slayer Seal. Forge Seals to shatter Realm Grandmasters!' },
+    { id: 'none', name: 'Unsealed Steel', col: '#d8ccb8', prim: '#8a7a64', tier: 0, cost: 0, allDmgBonus: 0, bossDmgBonus: 0, siphonResist: 0, speed: 3, power: 1, reachPip: 3, ico: SVG_ICONS.unsealed_steel, bonus: 'Pure steel without a Master-Slayer Seal. Forge Seals to shatter Realm Grandmasters!' },
     { id: 'frost_edge', name: 'Frost-Edge Seal', col: '#78eeff', prim: '#0c9ae0', tier: 1, cost: 240, allDmgBonus: 0.08, bossDmgBonus: 0.24, siphonResist: 0.10, speed: 4, power: 3, reachPip: 4, ico: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5L4.2 16.5"/></svg>`, bonus: 'T1 · +24% vs Masters · +8% All DMG · Chills enemies solid on heavy hits.' },
     { id: 'scorched_ember', name: 'Scorched-Ember Seal', col: '#ff7b24', prim: '#d9260a', tier: 2, cost: 360, allDmgBonus: 0.10, bossDmgBonus: 0.28, siphonResist: 0.12, speed: 4, power: 3, reachPip: 3, ico: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2 4 6 6.2 6 11a6 6 0 1 1-12 0c0-2.7 1.4-5 3-6.6-.2 2.2 1 3.6 2.5 3.6 0-3 .5-5.8.5-8z"/></svg>`, bonus: 'T2 · +28% vs Masters · +10% All DMG · Heavy blows ignite searing burn-over-time.' },
     { id: 'gale_tempest', name: 'Gale-Tempest Seal', col: '#6ee7d2', prim: '#0d9488', tier: 3, cost: 540, allDmgBonus: 0.12, bossDmgBonus: 0.32, siphonResist: 0.15, speed: 5, power: 3, reachPip: 4, ico: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3M3 18h8"/></svg>`, bonus: 'T3 · +32% vs Masters · +12% All DMG · Strikes restore +5% chi & disrupt boss stance.' },
@@ -2949,7 +2989,7 @@
     { id: 'ferric_rend', name: 'Iron-Breaker Seal', col: '#e2e8f0', prim: '#475569', tier: 9, cost: 6155, allDmgBonus: 0.28, bossDmgBonus: 0.66, siphonResist: 0.34, speed: 4, power: 5, reachPip: 5, ico: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M12 4v16"/><circle cx="12" cy="12" r="7"/></svg>`, bonus: 'T9 · +66% vs Masters · +28% All DMG · Rips +45% Guard Poise & pierces boss armor.' },
     { id: 'verdant_siphon', name: 'Elder-Fang Seal', col: '#86efac', prim: '#15803d', tier: 10, cost: 9230, allDmgBonus: 0.30, bossDmgBonus: 0.72, siphonResist: 0.38, speed: 5, power: 5, reachPip: 4, ico: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19c2-7 7-12 14-14-1 7-6 12-14 14z" fill="currentColor" fill-opacity="0.25"/></svg>`, bonus: 'T10 · +72% vs Masters · +30% All DMG · Leeches +5% HP & poisons Grandmasters on hit.' },
     { id: 'solar_glass', name: 'Vitrified-Sun Seal', col: '#fef08a', prim: '#a16207', tier: 11, cost: 13845, allDmgBonus: 0.33, bossDmgBonus: 0.78, siphonResist: 0.42, speed: 5, power: 5, reachPip: 5, ico: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12,2 21,19 3,19" fill="currentColor" fill-opacity="0.22"/><circle cx="12" cy="13" r="2.4" fill="currentColor"/></svg>`, bonus: 'T11 · +78% vs Masters · +33% All DMG · Blinds & shocks bosses with +24% solar burst.' },
-    { id: 'astral_bane', name: 'Astral-Bane Seal', col: '#f9a8d4', prim: '#be185d', tier: 12, cost: 20770, allDmgBonus: 0.36, bossDmgBonus: 0.84, siphonResist: 0.46, speed: 5, power: 5, reachPip: 5, ico: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg>`, bonus: 'T12 · +84% vs Masters · +36% All DMG · Drains boss chi & resists 46% Bending Theft.' },
+    { id: 'astral_bane', name: 'Astral-Bane Seal', col: '#f9a8d4', prim: '#be185d', tier: 12, cost: 20770, allDmgBonus: 0.36, bossDmgBonus: 0.84, siphonResist: 0.46, speed: 5, power: 5, reachPip: 5, ico: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12,2 15,9 22,12 15,15 12,22 9,15 2,12 9,9" fill="currentColor" fill-opacity="0.24"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg>`, bonus: 'T12 · +84% vs Masters · +36% All DMG · Drains boss chi & resists 46% Bending Theft.' },
     { id: 'eclipse_sovereign', name: 'Eclipse-Breaker Seal', col: '#fde047', prim: '#6d28d9', tier: 13, cost: 31155, allDmgBonus: 0.40, bossDmgBonus: 0.92, siphonResist: 0.55, speed: 5, power: 5, reachPip: 5, ico: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7" fill="currentColor" fill-opacity="0.25"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2.2 2.2M16.8 16.8L19 19M19 5l-2.2 2.2M7.2 16.8L5 19"/></svg>`, bonus: 'T13 · +92% vs Masters · +40% All DMG · Ultimate Shadow Avatar counter: +55% Siphon Resist, leech & poise crush!' }
   ];
 
@@ -4667,8 +4707,23 @@
         spawnSparks(f.x, f.y - 90, f.el.primary, f.el.core, 1.3); pushCallout('SHADOW STEP!', f.el.glow, f.x, f.y - 185);
         return;
       }
+      // Fluid Roll Counter-Attack Cancel: exit the second half of any combat roll directly into a strike or bending art!
+      if (canCtrl && f.sf >= 10) {
+        const sb = consumeBtn(f, ['subbend']);
+        if (sb && triggerSubBend()) { f.facing = opp.x >= f.x ? 1 : -1; return; }
+        if (f.magic >= 35) {
+          const mb = consumeBtn(f, ['magic']);
+          if (mb && triggerBend(mb)) { f.facing = opp.x >= f.x ? 1 : -1; return; }
+        }
+        const atk = consumeBtn(f, ['weapon', 'punch', 'kick']);
+        if (atk) {
+          f.facing = opp.x >= f.x ? 1 : -1;
+          dispatchAttack(f, atk, opp, dist, startMul);
+          return;
+        }
+      }
       f.vx *= isIceFloor ? 0.96 : 0.93; applyPhys(f, false);
-      if (f.sf >= 20) { f.state = 'idle'; f.sf = 0; f.acroCd = 16; f.facing = opp.x >= f.x ? 1 : -1; }
+      if (f.sf >= 19) { f.state = 'idle'; f.sf = 0; f.acroCd = 12; f.facing = opp.x >= f.x ? 1 : -1; }
       return;
     }
     if (f.state === 'somersault_fwd' || f.state === 'somersault_back') {
@@ -4680,7 +4735,7 @@
           if (mb && triggerBend(mb)) return;
         }
         // Somersault aerial attack cancel into flying kick, air weapon, or air slam!
-        if (f.y < GROUND_Y - 28 && f.sf >= 6) {
+        if (f.y < GROUND_Y - 28 && f.sf >= 5) {
           const ab = consumeBtn(f, ['weapon', 'kick', 'punch']);
           if (ab) {
             const rA = relDir(f, ab.dir);
@@ -4694,7 +4749,7 @@
       applyPhys(f, true, f.statuses.lift ? 0.78 : (isTailwind ? 0.88 : 0.96));
       if (f.y >= GROUND_Y - 0.5 && f.vy >= 0 && f.sf > 4) {
         f.y = GROUND_Y; f.vy = 0; f.vx *= isIceFloor ? 0.68 : 0.38;
-        f.state = 'idle'; f.sf = 0; f.acroCd = 12;
+        f.state = 'idle'; f.sf = 0; f.acroCd = 10;
         f.facing = opp.x >= f.x ? 1 : -1;
         f.airJumpsLeft = (f.el.id === 'air' || f.el.id === 'spirit') ? 1 : 0;
         spawnDust(f.x, GROUND_Y, 0, 7, f.el.glow);
@@ -4738,7 +4793,7 @@
     }
     if (f.state === 'dash_fwd' || f.state === 'back_handspring') {
       f.vx *= isIceFloor ? 0.95 : 0.90; applyPhys(f, false);
-      if (canCtrl && f.sf >= 6 && f.state === 'dash_fwd') {
+      if (canCtrl && f.sf >= 5) {
         const atk = consumeBtn(f, ['weapon', 'punch', 'kick']);
         if (atk) { dispatchAttack(f, atk, opp, dist, startMul); return; }
       }
@@ -4841,9 +4896,10 @@
           if (mb && triggerBend(mb)) return;
         }
       }
-      // FREE-FLOW SHADOW FIGHT 2 / MORTAL KOMBAT CROSS-COMBOS (P -> K -> W + Same-Button Chains!)
+      // FREE-FLOW SHADOW FIGHT 2 / MORTAL KOMBAT CROSS-COMBOS (P -> K -> W + Same-Button Chains + Hit-Confirm Cancels!)
       const scaledCw = m.cw ? Math.max(f.ms + 1, Math.round(m.cw * (f.ms / Math.max(1, m.s || 1)))) : 0;
-      if (canCtrl && scaledCw && f.sf >= scaledCw && f.freezeRec === 0 && f.moveId !== 'magic_cast' && f.moveId !== 'quick_bend' && f.moveId !== 'sub_bend' && !m.isThrow) {
+      const canChainNow = (scaledCw && f.sf >= scaledCw) || (f.hitDone && f.sf >= f.ms + 1 && !m.finisher);
+      if (canCtrl && canChainNow && f.freezeRec === 0 && f.moveId !== 'magic_cast' && f.moveId !== 'quick_bend' && f.moveId !== 'sub_bend' && !m.isThrow) {
         const exp = m.wep ? 'weapon' : m.leg ? 'kick' : 'punch';
         const chainBtn = consumeBtn(f, [exp, 'weapon', 'kick', 'punch']);
         if (chainBtn) {
@@ -4851,25 +4907,31 @@
             const nxt = (f.disarmed && m.next.startsWith('weapon')) ? 'bare_2' : m.next;
             startMove(f, nxt, startMul); return;
           }
-          if (chainBtn.btn !== exp) {
+          if (chainBtn.btn !== exp || (f.hitDone && !m.next)) {
             const cr = relDir(f, chainBtn.dir);
             let nextCross = null;
             if (chainBtn.btn === 'kick') nextCross = cr.down ? 'low_sweep' : cr.up ? 'spin_jump_kick' : 'front_kick';
             else if (chainBtn.btn === 'weapon') nextCross = f.disarmed ? 'bare_heavy' : (cr.up ? 'weapon_over' : cr.down ? 'weapon_low' : 'weapon_1');
             else if (chainBtn.btn === 'punch') nextCross = cr.up ? 'uppercut' : 'cross';
-            if (nextCross) { startMove(f, nextCross, startMul); return; }
+            if (nextCross && nextCross !== f.moveId) { startMove(f, nextCross, startMul); return; }
           }
         }
       }
-      // Responsive Roll-Cancel & Block-Cancel out of late recovery (also enabled for Mobile Touch stick back / double-tap!)
-      if (canCtrl && f.sf >= f.ms + f.ma + 2 && f.freezeRec === 0 && f.moveId !== 'magic_cast') {
-        if ((f.held.has('block') || rel.back) && f.y >= GROUND_Y - 0.5) {
+      // Responsive Hit-Confirm & Late-Recovery Cancel into Block, Dash, 8-Way Somersault (Up-Fwd/Up-Back), or Combat Roll (Down-Fwd/Down-Back)!
+      const canMobilityCancel = (f.hitDone && f.sf >= f.ms + 2) || (f.sf >= f.ms + f.ma + 1);
+      if (canCtrl && canMobilityCancel && f.freezeRec === 0 && f.moveId !== 'magic_cast') {
+        if ((f.held.has('block') || (rel.back && !rel.up && !rel.down)) && f.y >= GROUND_Y - 0.5) {
           f.move = null; f.moveId = null; f.armor = 0; f.state = rel.down ? 'block_low' : 'block_high'; f.sf = 0; return;
         }
         const ev = consumeBtn(f, ['evade']);
-        if (ev) { startDash(f, relDir(f, ev.dir).fwd); return; }
+        if (ev) { f.move = null; f.moveId = null; f.armor = 0; startDash(f, relDir(f, ev.dir).fwd); return; }
         if (!isRooted && f.dblTap && simFrame - f.dblTap.f <= settings.buffer) {
-          const dt = f.dblTap; f.dblTap = null; startDash(f, dt.x === f.facing); return;
+          const dt = f.dblTap; f.dblTap = null; f.move = null; f.moveId = null; f.armor = 0; startDash(f, dt.x === f.facing); return;
+        }
+        if (!isRooted && f.acroCd <= 0 && f.y >= GROUND_Y - 0.5 && (rel.fwd || rel.back) && (rel.up || rel.down)) {
+          f.move = null; f.moveId = null; f.armor = 0;
+          if (rel.up) { startSomersault(f, rel.fwd); return; }
+          if (rel.down) { startCombatRoll(f, rel.fwd); return; }
         }
       }
       if (f.sf >= total) {
@@ -10169,7 +10231,7 @@
     g.restore();
   }
 
-  // ===== DISTINCT PER-ELEMENT MARTIAL SILHOUETTES, COLORED INNER ACCENTS & 9 GEAR ITEMS =====
+  // ===== DISTINCT PER-ELEMENT MARTIAL SILHOUETTES, COLORED INNER ACCENTS & 13 GEAR ITEMS =====
   function drawElementTorsoBack(g, elId, pal, sash, activeGear) {
     g.save();
     g.fillStyle = '#05070c';
@@ -10189,6 +10251,85 @@
       g.lineTo(-40 - Math.cos(sash) * 10, -54); g.lineTo(-16, -58);
       g.closePath(); g.fill();
       g.strokeStyle = pal.glow; g.lineWidth = 1.6; g.stroke();
+    } else if (activeGear === 'kasa') {
+      // Woven Ronin Straw Mino Rain-Cape across upper back
+      g.beginPath();
+      g.moveTo(-12, -54); g.lineTo(-28 - Math.cos(sash) * 8, -14);
+      g.lineTo(-18, -8); g.lineTo(-6, -40); g.closePath(); g.fill();
+      g.strokeStyle = pal.glow; g.lineWidth = 1.3; g.stroke();
+    } else if (activeGear === 'kitsune') {
+      // Twin fluttering Fox-Shrine tail ribbons streaming from shoulder blades
+      const kx = -18 - Math.cos(sash) * 42, ky = -6 + Math.sin(sash) * 20;
+      g.strokeStyle = pal.glow; g.lineWidth = 2.8; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(-11, -50); g.quadraticCurveTo(-28, -32, kx, ky); g.stroke();
+      g.strokeStyle = pal.core; g.lineWidth = 1.8;
+      g.beginPath(); g.moveTo(-10, -44); g.quadraticCurveTo(-24, -18, kx + 6, ky + 12); g.stroke();
+    } else if (activeGear === 'kabuto') {
+      // Oni Horagai War-Tassel & Twin Back Crest Plates
+      g.beginPath();
+      g.moveTo(-14, -56); g.lineTo(-30, -72); g.lineTo(-24, -44); g.lineTo(-12, -38);
+      g.closePath(); g.fill();
+      g.strokeStyle = pal.glow; g.lineWidth = 1.6; g.stroke();
+    } else if (activeGear === 'tengu') {
+      // Mountain Yamabushi Feather Pinions behind shoulders
+      g.beginPath();
+      g.moveTo(-12, -54); g.lineTo(-38, -68); g.lineTo(-28, -48);
+      g.lineTo(-42, -40); g.lineTo(-22, -30); g.lineTo(-10, -32);
+      g.closePath(); g.fill();
+      g.strokeStyle = pal.glow; g.lineWidth = 1.6; g.stroke();
+    } else if (activeGear === 'monk') {
+      // Sacred Prayer Scroll Cylinder strapped diagonally across upper back
+      g.save(); g.translate(-15, -42); g.rotate(-0.42);
+      g.fillStyle = '#05070c'; g.strokeStyle = pal.glow; g.lineWidth = 1.8;
+      g.beginPath(); g.roundRect(-5, -24, 10, 48, 3); g.fill(); g.stroke();
+      g.strokeStyle = pal.core; g.lineWidth = 1.4;
+      g.beginPath(); g.moveTo(-5, -14); g.lineTo(5, -14); g.moveTo(-5, 14); g.lineTo(5, 14); g.stroke();
+      g.restore();
+    } else if (activeGear === 'shogun_menpo') {
+      // Twin Crossed Shogun War-Pennants (Uma-Jirushi) rising behind shoulders
+      g.strokeStyle = pal.glow; g.lineWidth = 2.0;
+      g.beginPath(); g.moveTo(-10, -46); g.lineTo(-34, -88); g.moveTo(-8, -46); g.lineTo(12, -88); g.stroke();
+      g.fillStyle = '#05070c';
+      g.beginPath(); g.moveTo(-34, -88); g.lineTo(-48, -76); g.lineTo(-24, -68); g.closePath(); g.fill(); g.stroke();
+    } else if (activeGear === 'storm_mantle') {
+      // Raijin Floating Lightning Ribbon Scarf & Thunder Drum Arc on back
+      const rx = -24 - Math.cos(sash) * 46, ry = -20 + Math.sin(sash) * 22;
+      g.strokeStyle = pal.glow; g.lineWidth = 3.2; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(-12, -54); g.bezierCurveTo(-38, -78, -42, -32, rx, ry); g.stroke();
+      g.strokeStyle = pal.core; g.lineWidth = 1.4; g.stroke();
+    } else if (activeGear === 'dragon_helm') {
+      // Imperial Scaled Dragon Cape & Dorsal Spine Crest
+      const dx = -20 - Math.cos(sash) * 48, dy = 18 + Math.sin(sash) * 22;
+      g.beginPath();
+      g.moveTo(-13, -56); g.lineTo(-28, -48); g.lineTo(-22, -36); g.lineTo(-34, -22);
+      g.lineTo(dx, dy); g.lineTo(-8, -24); g.closePath(); g.fill();
+      g.strokeStyle = pal.glow; g.lineWidth = 1.7; g.stroke();
+    } else if (activeGear === 'obsidian_plate') {
+      // Volcanic Basalt Dorsal Spikes erupting from back armor
+      g.fillStyle = '#05070c'; g.strokeStyle = pal.glow; g.lineWidth = 1.9;
+      g.beginPath();
+      g.moveTo(-12, -56); g.lineTo(-38, -82); g.lineTo(-22, -52);
+      g.lineTo(-44, -56); g.lineTo(-24, -36); g.lineTo(-36, -24); g.lineTo(-10, -24);
+      g.closePath(); g.fill(); g.stroke();
+    } else if (activeGear === 'celestial_halo') {
+      // Floating Astral Hagoromo Silk Mantle & Twin Orbiting Lotus Orbs
+      g.strokeStyle = pal.glow; g.lineWidth = 3.6; g.lineCap = 'round';
+      g.beginPath();
+      g.moveTo(-26 - Math.cos(sash) * 16, -2);
+      g.bezierCurveTo(-42, -58, -10, -92, 14, -80);
+      g.bezierCurveTo(34, -68, 30, -26, 20, -6);
+      g.stroke();
+      g.fillStyle = pal.core;
+      g.beginPath(); g.arc(-28, -58, 3.6, 0, Math.PI * 2); g.arc(24, -56, 3.6, 0, Math.PI * 2); g.fill();
+    } else if (activeGear === 'crown') {
+      // Supreme Avatar Eclipse Sovereign Wings & Radiant Sun-Wheel Halo behind torso
+      g.strokeStyle = pal.core; g.lineWidth = 2.2;
+      g.beginPath(); g.arc(-4, -44, 34, 0, Math.PI * 2); g.stroke();
+      g.fillStyle = '#05070c'; g.strokeStyle = pal.glow; g.lineWidth = 1.8;
+      g.beginPath();
+      g.moveTo(-12, -54); g.lineTo(-48, -84); g.lineTo(-34, -52);
+      g.lineTo(-52, -32); g.lineTo(-24, -22); g.lineTo(-10, -24);
+      g.closePath(); g.fill(); g.stroke();
     } else if (elId === 'air') {
       // Air Nomad flowing shoulder capelet shawl
       const cx = -16 - Math.cos(sash) * 34, cy = -10 + Math.sin(sash) * 16;
@@ -10240,9 +10381,91 @@
   function drawElementTorsoAccents(g, elId, pal, activeGear) {
     g.save();
     g.fillStyle = '#05070c';
-    // 1) Element & Gear Shoulder Armor Silhouettes (changes actual body contour!)
-    if (activeGear === 'sode' || elId === 'metal') {
-      // Tiered lamellar steel / Samurai Sode shoulder plates
+    // 1) Distinct Per-Gear & Per-Element Shoulder / Chest Armor Silhouettes (every Armor tier changes body contour!)
+    if (activeGear === 'sode') {
+      // Tier 5 Samurai Sode: Tiered lamellar steel shoulder plates
+      for (const sx of [-13, 12]) {
+        g.fillStyle = '#05070c'; g.strokeStyle = pal.glow; g.lineWidth = 1.5;
+        g.beginPath(); g.roundRect(sx - 6, -57, 12, 16, 2); g.fill(); g.stroke();
+        g.beginPath(); g.moveTo(sx - 6, -51); g.lineTo(sx + 6, -51); g.moveTo(sx - 6, -46); g.lineTo(sx + 6, -46); g.stroke();
+      }
+    } else if (activeGear === 'kasa') {
+      // Tier 1 Ronin Kasa: Crossed bamboo chest-straps & woven shoulder guard
+      g.strokeStyle = pal.glow; g.lineWidth = 1.7;
+      g.beginPath(); g.moveTo(-12, -52); g.lineTo(11, -18); g.moveTo(11, -52); g.lineTo(-12, -18); g.stroke();
+    } else if (activeGear === 'kitsune') {
+      // Tier 2 Kitsune: Curved shrine shoulder crescents & glowing fox-bell collar
+      g.fillStyle = '#05070c'; g.strokeStyle = pal.glow; g.lineWidth = 1.5;
+      g.beginPath(); g.moveTo(-17, -52); g.quadraticCurveTo(-12, -62, -4, -54); g.closePath(); g.fill(); g.stroke();
+      g.beginPath(); g.moveTo(18, -52); g.quadraticCurveTo(13, -62, 5, -54); g.closePath(); g.fill(); g.stroke();
+      g.fillStyle = pal.core; g.beginPath(); g.arc(2, -48, 3.0, 0, Math.PI * 2); g.fill();
+    } else if (activeGear === 'kabuto') {
+      // Tier 3 Oni Kabuto: Spiked crescent shoulder guards & armored breastplate rim
+      g.fillStyle = '#05070c'; g.strokeStyle = pal.glow; g.lineWidth = 1.6;
+      g.beginPath(); g.moveTo(-19, -50); g.lineTo(-14, -63); g.lineTo(-4, -54); g.closePath(); g.fill(); g.stroke();
+      g.beginPath(); g.moveTo(20, -50); g.lineTo(15, -63); g.lineTo(5, -54); g.closePath(); g.fill(); g.stroke();
+      g.beginPath(); g.moveTo(-11, -34); g.lineTo(0, -28); g.lineTo(12, -34); g.stroke();
+    } else if (activeGear === 'tengu') {
+      // Tier 4 Tengu: Yamabushi pom-pom shoulder cords (Yuigesa) & winged pauldrons
+      g.strokeStyle = pal.glow; g.lineWidth = 1.6;
+      g.beginPath(); g.moveTo(-16, -54); g.lineTo(-22, -62); g.lineTo(-6, -56); g.stroke();
+      g.beginPath(); g.moveTo(17, -54); g.lineTo(23, -62); g.lineTo(7, -56); g.stroke();
+      g.fillStyle = pal.core;
+      for (const py of [-44, -30]) {
+        g.beginPath(); g.arc(-7, py, 2.4, 0, Math.PI * 2); g.arc(8, py, 2.4, 0, Math.PI * 2); g.fill();
+      }
+    } else if (activeGear === 'cloak') {
+      // Tier 6 Shadow Cloak: High cowled mantle collar & twin clasp brooches
+      g.fillStyle = '#05070c'; g.strokeStyle = pal.glow; g.lineWidth = 1.6;
+      g.beginPath(); g.moveTo(-16, -48); g.lineTo(-14, -60); g.lineTo(15, -60); g.lineTo(17, -48); g.closePath(); g.fill(); g.stroke();
+      g.fillStyle = pal.core;
+      g.beginPath(); g.arc(-6, -51, 2.4, 0, Math.PI * 2); g.arc(7, -51, 2.4, 0, Math.PI * 2); g.fill();
+    } else if (activeGear === 'shogun_menpo') {
+      // Tier 8 Shogun Menpo: Heavy Do-Maru cuirass plates & fanged shoulder crests
+      g.fillStyle = '#05070c'; g.strokeStyle = pal.glow; g.lineWidth = 1.7;
+      for (const sx of [-15, 14]) {
+        g.beginPath(); g.moveTo(sx - 7, -46); g.lineTo(sx - 5, -61); g.lineTo(sx + 6, -58); g.lineTo(sx + 6, -45); g.closePath(); g.fill(); g.stroke();
+      }
+      g.beginPath(); g.moveTo(-12, -40); g.lineTo(13, -40); g.moveTo(-11, -31); g.lineTo(12, -31); g.stroke();
+    } else if (activeGear === 'storm_mantle') {
+      // Tier 9 Raijin Thunder Mantle: Cloud-scroll pauldrons & electric chest tomoe emblem
+      g.fillStyle = '#05070c'; g.strokeStyle = pal.glow; g.lineWidth = 1.7;
+      g.beginPath(); g.arc(-14, -53, 7, 0, Math.PI * 2); g.fill(); g.stroke();
+      g.beginPath(); g.arc(15, -53, 7, 0, Math.PI * 2); g.fill(); g.stroke();
+      g.strokeStyle = pal.core; g.lineWidth = 1.5;
+      g.beginPath(); g.arc(1, -38, 5.5, 0, Math.PI * 2); g.stroke();
+    } else if (activeGear === 'dragon_helm') {
+      // Tier 10 Imperial Dragon: Twin dragon-claw pauldrons & scaled golden plastron
+      g.fillStyle = '#05070c'; g.strokeStyle = pal.glow; g.lineWidth = 1.8;
+      g.beginPath(); g.moveTo(-21, -48); g.lineTo(-25, -64); g.lineTo(-14, -58); g.lineTo(-8, -65); g.lineTo(-4, -52); g.closePath(); g.fill(); g.stroke();
+      g.beginPath(); g.moveTo(22, -48); g.lineTo(26, -64); g.lineTo(15, -58); g.lineTo(9, -65); g.lineTo(5, -52); g.closePath(); g.fill(); g.stroke();
+      g.strokeStyle = pal.core; g.lineWidth = 1.5;
+      g.beginPath(); g.moveTo(-8, -44); g.lineTo(1, -35); g.lineTo(10, -44); g.moveTo(-7, -34); g.lineTo(1, -25); g.lineTo(9, -34); g.stroke();
+    } else if (activeGear === 'obsidian_plate') {
+      // Tier 11 Obsidian Warlord Plate: Jagged twin-spiked volcanic fortress pauldrons & magma core chestplate
+      g.fillStyle = '#05070c'; g.strokeStyle = pal.glow; g.lineWidth = 2.0;
+      g.beginPath(); g.moveTo(-22, -44); g.lineTo(-28, -66); g.lineTo(-15, -56); g.lineTo(-11, -68); g.lineTo(-3, -48); g.closePath(); g.fill(); g.stroke();
+      g.beginPath(); g.moveTo(23, -44); g.lineTo(29, -66); g.lineTo(16, -56); g.lineTo(12, -68); g.lineTo(4, -48); g.closePath(); g.fill(); g.stroke();
+      g.fillStyle = pal.core;
+      g.beginPath(); g.moveTo(1, -46); g.lineTo(7, -36); g.lineTo(1, -26); g.lineTo(-5, -36); g.closePath(); g.fill();
+    } else if (activeGear === 'celestial_halo') {
+      // Tier 12 Celestial Sovereign: Floating lotus-petal shoulder guards & astral mandala chest seal
+      g.fillStyle = '#05070c'; g.strokeStyle = pal.core; g.lineWidth = 1.7;
+      g.beginPath(); g.moveTo(-20, -54); g.quadraticCurveTo(-14, -66, -4, -54); g.quadraticCurveTo(-14, -48, -20, -54); g.fill(); g.stroke();
+      g.beginPath(); g.moveTo(21, -54); g.quadraticCurveTo(15, -66, 5, -54); g.quadraticCurveTo(15, -48, 21, -54); g.fill(); g.stroke();
+      g.strokeStyle = pal.glow; g.lineWidth = 1.6;
+      g.beginPath(); g.arc(1, -38, 6.5, 0, Math.PI * 2); g.stroke();
+      g.fillStyle = pal.core; g.beginPath(); g.arc(1, -38, 2.5, 0, Math.PI * 2); g.fill();
+    } else if (activeGear === 'crown') {
+      // Tier 13 Avatar Eclipse Crown: Royal winged sovereign pauldrons & radiant eclipse chest sun-crest
+      g.fillStyle = '#05070c'; g.strokeStyle = pal.core; g.lineWidth = 1.9;
+      g.beginPath(); g.moveTo(-22, -48); g.lineTo(-27, -67); g.lineTo(-14, -58); g.lineTo(-4, -54); g.closePath(); g.fill(); g.stroke();
+      g.beginPath(); g.moveTo(23, -48); g.lineTo(28, -67); g.lineTo(15, -58); g.lineTo(5, -54); g.closePath(); g.fill(); g.stroke();
+      g.strokeStyle = pal.glow; g.lineWidth = 1.8;
+      g.beginPath(); g.arc(1, -38, 7.2, 0, Math.PI * 2); g.stroke();
+      g.fillStyle = '#05070c'; g.beginPath(); g.arc(1, -38, 4.2, 0, Math.PI * 2); g.fill();
+    } else if (elId === 'metal') {
+      // Tiered lamellar steel shoulder plates
       for (const sx of [-13, 12]) {
         g.fillStyle = '#05070c'; g.strokeStyle = pal.glow; g.lineWidth = 1.5;
         g.beginPath(); g.roundRect(sx - 6, -57, 12, 16, 2); g.fill(); g.stroke();
@@ -11095,51 +11318,60 @@
       },
       clearTransients: () => { fx2dRings.length = 0; fx2dSky.a = 0; },
       setEnabled: () => { if (fxCanvas) fxCanvas.style.display = 'none'; },
-      syncQuality: () => {}
+      syncQuality: () => {},
+      getStats: () => ({ enabled: false })
     });
     if (!fxCanvas || typeof window.THREE === 'undefined') return make2DFallback();
-    const T = window.THREE;
-    const mobileGpu = isAndroidOrTouch();
-    let renderer, ctxLost = false;
-    try {
-      renderer = new T.WebGLRenderer({
-        canvas: fxCanvas, alpha: true,
-        antialias: !mobileGpu,
-        preserveDrawingBuffer: false,
-        powerPreference: mobileGpu ? 'default' : 'high-performance'
-      });
-    } catch {
-      fxCanvas.style.display = 'none';
-      return make2DFallback();
-    }
 
-    fxCanvas.addEventListener('webglcontextlost', (e) => {
-      e.preventDefault();
-      ctxLost = true;
-      fxCanvas.style.display = 'none';
-    }, false);
-    fxCanvas.addEventListener('webglcontextrestored', () => {
-      ctxLost = false;
-      if (settings.fx3d) { fxCanvas.style.display = 'block'; syncQuality(); }
-    }, false);
+    // Crash-Prevention Lazy WebGL Boot: Do NOT allocate a WebGLRenderer or compile shaders on Android startup when settings.fx3d is false!
+    let inner3d = null;
+    let initFailed = false;
+    const initInner3D = () => {
+      if (inner3d) return inner3d;
+      if (initFailed) return null;
+      const T = window.THREE;
+      const mobileGpu = isAndroidOrTouch();
+      let renderer, ctxLost = false;
+      try {
+        renderer = new T.WebGLRenderer({
+          canvas: fxCanvas, alpha: true,
+          antialias: !mobileGpu,
+          preserveDrawingBuffer: false,
+          powerPreference: mobileGpu ? 'default' : 'high-performance'
+        });
+      } catch {
+        initFailed = true;
+        fxCanvas.style.display = 'none';
+        return null;
+      }
 
-    const FOV = 36;
-    const CAM_Z = (H * 0.5) / Math.tan((FOV * 0.5) * Math.PI / 180); // ~1107.965 -> 1:1 pixel sync at z = 0
-    const FLOOR_Y3D = H * 0.5 - GROUND_Y; // -222
-    const to3X = (wx) => wx - W * 0.5;
-    const to3Y = (wy) => H * 0.5 - wy;
+      fxCanvas.addEventListener('webglcontextlost', (e) => {
+        e.preventDefault();
+        ctxLost = true;
+        fxCanvas.style.display = 'none';
+      }, false);
+      fxCanvas.addEventListener('webglcontextrestored', () => {
+        ctxLost = false;
+        if (settings.fx3d) { fxCanvas.style.display = 'block'; syncQuality(); }
+      }, false);
 
-    renderer.setClearColor(0x000000, 0);
-    renderer.outputColorSpace = T.SRGBColorSpace;
-    const syncQuality = () => {
-      if (ctxLost) return;
-      const maxDpr = mobileGpu ? (settings.vfx === 'low' ? 1.0 : 1.25) : (settings.vfx === 'low' ? 1.25 : 1.5);
-      const dpr = Math.min(maxDpr, Math.max(1, window.devicePixelRatio || 1));
-      renderer.setPixelRatio(dpr);
-      renderer.setSize(W, H, false);
-    };
-    syncQuality();
-    window.addEventListener('resize', syncQuality);
+      const FOV = 36;
+      const CAM_Z = (H * 0.5) / Math.tan((FOV * 0.5) * Math.PI / 180);
+      const FLOOR_Y3D = H * 0.5 - GROUND_Y;
+      const to3X = (wx) => wx - W * 0.5;
+      const to3Y = (wy) => H * 0.5 - wy;
+
+      renderer.setClearColor(0x000000, 0);
+      renderer.outputColorSpace = T.SRGBColorSpace;
+      const syncQuality = () => {
+        if (ctxLost) return;
+        const maxDpr = mobileGpu ? (settings.vfx === 'low' ? 1.0 : 1.25) : (settings.vfx === 'low' ? 1.25 : 1.5);
+        const dpr = Math.min(maxDpr, Math.max(1, window.devicePixelRatio || 1));
+        renderer.setPixelRatio(dpr);
+        renderer.setSize(W, H, false);
+      };
+      syncQuality();
+      window.addEventListener('resize', syncQuality);
 
     const scene = new T.Scene();
     const camera = new T.PerspectiveCamera(FOV, W / H, 40, 4000);
@@ -11839,15 +12071,69 @@
       renderer.render(scene, camera);
     };
 
+      inner3d = {
+        render, spawnFloorRing, spawnBurst, flashSky, clearTransients, setEnabled, syncQuality,
+        getStats: () => ({
+          revision: T.REVISION, enabled: settings.fx3d, biome: lastBiome,
+          activeRings: rings.filter(r => r.active).length,
+          activeShards: shards.filter(s => s.active).length,
+          activeRibbons: slashRibbons.filter(s => s.mesh.visible).length,
+          canvasW: fxCanvas.width, canvasH: fxCanvas.height,
+          webglAllocated: true
+        })
+      };
+      return inner3d;
+    };
+
+    const fb2d = make2DFallback();
+    if (settings.fx3d) {
+      initInner3D();
+    } else {
+      fxCanvas.style.display = 'none';
+    }
+
     const api = {
-      render, spawnFloorRing, spawnBurst, flashSky, clearTransients, setEnabled, syncQuality,
-      getStats: () => ({
-        revision: T.REVISION, enabled: settings.fx3d, biome: lastBiome,
-        activeRings: rings.filter(r => r.active).length,
-        activeShards: shards.filter(s => s.active).length,
-        activeRibbons: slashRibbons.filter(s => s.mesh.visible).length,
-        canvasW: fxCanvas.width, canvasH: fxCanvas.height
-      })
+      render: (now) => {
+        if (!settings.fx3d) return;
+        const d3 = inner3d || initInner3D();
+        if (d3) d3.render(now);
+      },
+      spawnFloorRing: (x2d, colHex, maxR, dur) => {
+        if (!settings.fx3d) { fb2d.spawnFloorRing(x2d, colHex, maxR, dur); return; }
+        const d3 = inner3d || initInner3D();
+        if (d3) d3.spawnFloorRing(x2d, colHex, maxR, dur); else fb2d.spawnFloorRing(x2d, colHex, maxR, dur);
+      },
+      spawnBurst: (x2d, y2d, colHex, count, spd) => {
+        if (!settings.fx3d) { fb2d.spawnBurst(x2d, y2d, colHex, count, spd); return; }
+        const d3 = inner3d || initInner3D();
+        if (d3) d3.spawnBurst(x2d, y2d, colHex, count, spd); else fb2d.spawnBurst(x2d, y2d, colHex, count, spd);
+      },
+      flashSky: (colHex, alpha) => {
+        if (!settings.fx3d) { fb2d.flashSky(colHex, alpha); return; }
+        const d3 = inner3d || initInner3D();
+        if (d3) d3.flashSky(colHex, alpha); else fb2d.flashSky(colHex, alpha);
+      },
+      clearTransients: () => {
+        fb2d.clearTransients();
+        if (inner3d) inner3d.clearTransients();
+      },
+      setEnabled: (v) => {
+        settings.fx3d = Boolean(v);
+        if (settings.fx3d) {
+          const d3 = inner3d || initInner3D();
+          if (d3) d3.setEnabled(true);
+        } else {
+          if (inner3d) inner3d.setEnabled(false);
+          else if (fxCanvas) fxCanvas.style.display = 'none';
+        }
+      },
+      syncQuality: () => {
+        if (inner3d) inner3d.syncQuality();
+      },
+      getStats: () => {
+        if (inner3d) return inner3d.getStats();
+        return { enabled: settings.fx3d, webglAllocated: false, canvasW: fxCanvas.width, canvasH: fxCanvas.height };
+      }
     };
     window.__ES_FX3D = api;
     return api;
@@ -13546,7 +13832,15 @@
         <div class="trow"><div><div class="slabel">Music (BGM)</div></div><button class="tsw ${settings.musicOn?'on':''}" id="t-bgm">${settings.musicOn?'ON':'OFF'}</button></div>
         <div class="trow"><div><div class="slabel">Sound Effects (SFX)</div></div><button class="tsw ${settings.sfxOn?'on':''}" id="t-sfx">${settings.sfxOn?'ON':'OFF'}</button></div>
         <div class="trow"><div><div class="slabel">Haptic Vibration</div></div><button class="tsw ${settings.hapticsOn?'on':''}" id="t-hap">${settings.hapticsOn?'ON':'OFF'}</button></div>
-        <div class="trow"><div><div class="slabel">Unlock All Elements (Sandbox)</div></div><button class="tsw ${PROG.sandboxUnlockAll?'on':''}" id="t-sbx">${PROG.sandboxUnlockAll?'ON':'OFF'}</button></div>
+        ${PROG.sandboxCodeVerified ? `
+        <div class="trow"><div><div class="slabel">Unlock All Elements (Sandbox) <span style="color:#7cf0bd;font-size:10px;letter-spacing:.08em">[${PROG.sandboxCodeUsed || 'UNLOCKED'}]</span></div></div><button class="tsw ${PROG.sandboxUnlockAll?'on':''}" id="t-sbx">${PROG.sandboxUnlockAll?'ON':'OFF'}</button></div>` : `
+        <div class="trow" style="flex-wrap:wrap;gap:6px">
+          <div><div class="slabel">Unlock All Elements (Sandbox) <span id="sbx-code-msg" style="color:var(--gold-light);font-size:10px;letter-spacing:.06em">[5-CHAR CODE LOCKED]</span></div></div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <input type="text" id="sbx-code-in" maxlength="5" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" style="width:74px;padding:5px 7px;border-radius:6px;border:1px solid rgba(232,192,124,0.45);background:rgba(10,8,6,0.88);color:#fff6dc;font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-align:center">
+            <button class="tsw" id="t-sbx">UNLOCK</button>
+          </div>
+        </div>`}
         <div class="trow"><div><div class="slabel">Hitbox Debug Overlay</div></div><button class="tsw ${settings.debug?'on':''}" id="t-dbg">${settings.debug?'ON':'OFF'}</button></div>
         <div class="sgroup"><div class="slabel">Audio Volume <span>${Math.round(settings.volume*100)}%</span></div><input type="range" id="r-vol" min="0" max="1" step="0.05" value="${settings.volume}"></div>
       `;
@@ -13618,7 +13912,30 @@
     const tsfx = pauseModal.querySelector('#t-sfx'); if (tsfx) tsfx.onclick = () => { toggleSfx(); renderPause(); };
     const tfx3d = pauseModal.querySelector('#t-fx3d'); if (tfx3d) tfx3d.onclick = () => { settings.fx3d = !settings.fx3d; if (FX3D) FX3D.setEnabled(settings.fx3d); renderPause(); };
     const thap = pauseModal.querySelector('#t-hap'); if (thap) thap.onclick = () => { settings.hapticsOn = !settings.hapticsOn; if (settings.hapticsOn) haptic('medium'); renderPause(); };
-    const tsbx = pauseModal.querySelector('#t-sbx'); if (tsbx) tsbx.onclick = () => { PROG.sandboxUnlockAll = !PROG.sandboxUnlockAll; saveProg(); renderPause(); };
+    const sbxIn = pauseModal.querySelector('#sbx-code-in');
+    const tryUnlockSbx = () => {
+      if (PROG.sandboxCodeVerified) {
+        PROG.sandboxUnlockAll = !PROG.sandboxUnlockAll;
+        saveProg(); renderPause();
+        return;
+      }
+      const val = (sbxIn ? sbxIn.value : '').trim().toUpperCase().replace(/^\[|\]$/g, '');
+      if (isValidSandboxCode(val)) {
+        PROG.sandboxCodeVerified = true;
+        PROG.sandboxCodeUsed = val;
+        PROG.sandboxUnlockAll = true;
+        saveProg();
+        sfx.gong(); haptic('heavy');
+        renderPause();
+      } else {
+        const msg = pauseModal.querySelector('#sbx-code-msg');
+        if (msg) { msg.textContent = '[INVALID 5-CHAR CODE]'; msg.style.color = '#ff6b6b'; }
+        if (sbxIn) { sbxIn.style.borderColor = '#ff6b6b'; sbxIn.focus(); }
+        sfx.block(); haptic('light');
+      }
+    };
+    const tsbx = pauseModal.querySelector('#t-sbx'); if (tsbx) tsbx.onclick = tryUnlockSbx;
+    if (sbxIn) sbxIn.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); tryUnlockSbx(); } };
   }
 
   // ===== QUICK DUEL / DOJO ALLY SPARRING / DAILY TRIAL / ENDLESS SHADOW TOWER PICKER =====
@@ -13945,21 +14262,36 @@
       g.fillStyle = bg; g.fillRect(0, 0, w, h);
     }
 
-    // Glowing gold/cyan paths connecting Stages 1 -> 12 -> 13 (Eclipse Citadel)
+    // Glowing gold/cyan sequential path connecting Stages 1 -> 2 -> ... -> 12 (Spirit) -> 13 (Final Realm · Eclipse Throne)
     g.save();
     for (let i = 0; i < CAMPAIGN_STAGES.length - 1; i++) {
       const a = CAMPAIGN_STAGES[i], b = CAMPAIGN_STAGES[i + 1];
+      const ax = a.mx * w, ay = a.my * h, bx = b.mx * w, by = b.my * h;
       const lit = PROG.cleared.includes(a.id);
-      g.strokeStyle = 'rgba(10, 7, 5, 0.72)'; g.lineWidth = lit ? 4.4 : 3;
+      const isFinalLink = b.isFinal;
+      g.strokeStyle = 'rgba(10, 7, 5, 0.78)'; g.lineWidth = lit ? 4.6 : 3.2;
       g.setLineDash(lit ? [] : [5, 5]);
-      g.beginPath(); g.moveTo(a.mx * w, a.my * h); g.lineTo(b.mx * w, b.my * h); g.stroke();
-      g.strokeStyle = lit ? 'rgba(244, 194, 88, 0.94)' : 'rgba(218, 198, 168, 0.36)';
-      g.lineWidth = lit ? 2.2 : 1.5;
-      g.beginPath(); g.moveTo(a.mx * w, a.my * h); g.lineTo(b.mx * w, b.my * h); g.stroke();
+      g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by); g.stroke();
+      const lineCol = lit ? 'rgba(244, 194, 88, 0.96)' : (isFinalLink ? 'rgba(246, 189, 88, 0.58)' : 'rgba(218, 198, 168, 0.42)');
+      g.strokeStyle = lineCol;
+      g.lineWidth = lit ? 2.4 : 1.65;
+      g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by); g.stroke();
+      // Directional arrowhead at segment midpoint so the sequential progression is crystal clear
+      g.setLineDash([]);
+      const mx = (ax + bx) * 0.5, my = (ay + by) * 0.5;
+      const ang = Math.atan2(by - ay, bx - ax);
+      const ah = isFinalLink ? 6.2 : 5.0;
+      g.save();
+      g.translate(mx, my); g.rotate(ang);
+      g.fillStyle = lit ? '#ffe6a8' : (isFinalLink ? '#f6bd58' : 'rgba(232, 198, 150, 0.68)');
+      g.beginPath();
+      g.moveTo(ah, 0); g.lineTo(-ah * 0.85, -ah * 0.72); g.lineTo(-ah * 0.42, 0); g.lineTo(-ah * 0.85, ah * 0.72);
+      g.closePath(); g.fill();
+      g.restore();
     }
     g.restore();
 
-    // Stage Master Seals with glowing active rings & dark chamfered region label pills!
+    // Stage Master Seals with glowing active rings, ordinal step badges & dark chamfered region label pills!
     CAMPAIGN_STAGES.forEach(s => {
       const x = s.mx * w, y = s.my * h;
       const el = ELEMENTS[s.el];
@@ -13987,6 +14319,17 @@
       const symCol = unlocked ? (cleared ? '#f8e2b5' : pinCol) : '#8c7e6e';
       g.fillStyle = symCol; g.strokeStyle = symCol;
       drawMapCrestSymbol(g, s.el, x, y, rad * 0.72, Boolean(s.isFinal));
+
+      // Sequential step badge on top-left rim of each pin (1..12, XIII for Final)
+      const bx = x - rad * 0.78, by = y - rad * 0.78;
+      g.fillStyle = s.isFinal ? '#b82924' : (cleared ? '#23532c' : '#18110c');
+      g.strokeStyle = selected ? '#fff3d4' : (s.isFinal ? '#ffe6a8' : 'rgba(232, 192, 124, 0.65)');
+      g.lineWidth = 1.1;
+      g.beginPath(); g.arc(bx, by, 6.8, 0, Math.PI * 2); g.fill(); g.stroke();
+      g.fillStyle = '#fff6dc';
+      g.font = '800 7.5px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(String(s.id + 1), bx, by + 0.4);
+      g.textBaseline = 'alphabetic';
 
       // Dark chamfered label pill underneath every realm pin
       g.font = '700 9.5px "Palatino Linotype", Georgia, serif'; g.textAlign = 'center';
@@ -14295,22 +14638,24 @@
       g.drawImage(silBuf, -300 * drawSc, -450 * drawSc, drawW, drawH);
       g.restore();
 
-      // Unified crisp outer elemental rim + pitch-black silhouette (NO joint seams!)
+      // Unified crisp outer elemental rim + pitch-black silhouette (NO joint seams, cropped region for zero lag!)
       g.save();
       rctx.save();
       rctx.globalCompositeOperation = 'source-over';
-      rctx.clearRect(0, 0, rimBuf.width, rimBuf.height);
-      rctx.drawImage(silBuf, 0, 0);
+      rctx.clearRect(SIL_RX, SIL_RY, SIL_RW, SIL_RH);
+      rctx.drawImage(silBuf, SIL_RX, SIL_RY, SIL_RW, SIL_RH, SIL_RX, SIL_RY, SIL_RW, SIL_RH);
       rctx.globalCompositeOperation = 'source-in';
       rctx.fillStyle = sealGlow;
-      rctx.fillRect(0, 0, rimBuf.width, rimBuf.height);
+      rctx.fillRect(SIL_RX, SIL_RY, SIL_RW, SIL_RH);
       rctx.restore();
       g.globalAlpha = 0.84;
       const sp = Math.max(1.5, 2.2 * drawSc);
       g.drawImage(rimBuf, dx - sp, dy, drawW, drawH);
       g.drawImage(rimBuf, dx + sp, dy, drawW, drawH);
-      g.drawImage(rimBuf, dx, dy - sp, drawW, drawH);
-      g.drawImage(rimBuf, dx, dy + sp * 0.6, drawW, drawH);
+      if (!isAndroidOrTouch()) {
+        g.drawImage(rimBuf, dx, dy - sp, drawW, drawH);
+        g.drawImage(rimBuf, dx, dy + sp * 0.6, drawW, drawH);
+      }
       g.globalAlpha = 1;
       g.drawImage(silBuf, dx, dy, drawW, drawH);
       g.restore();
