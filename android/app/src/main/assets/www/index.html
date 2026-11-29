@@ -511,15 +511,17 @@
     .backdrop.center { justify-content: center; align-items: center; padding: clamp(8px, 1.4vw, 16px); }
     #pause-modal { z-index: 37; }
     .drawer {
-      width: min(410px, 92vw); height: 100%;
+      width: min(436px, 92vw); height: 100%;
       background: linear-gradient(180deg, rgba(26, 20, 15, 0.98), rgba(14, 10, 8, 0.99));
       border-left: 1.5px solid var(--ink-border);
-      display: flex; flex-direction: column; padding: 18px 20px; gap: 12px;
+      display: flex; flex-direction: column; padding: 14px 16px; gap: 9px;
     }
-    .drawer-head { display: flex; justify-content: space-between; align-items: start; }
-    .drawer-head h2 { font-family: var(--font-head); font-size: 18px; letter-spacing: 0.12em; color: var(--gold-light); }
-    .drawer-head p { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
-    .xbtn { width: 32px; height: 32px; border-radius: 4px; border: 1px solid var(--ink-border); background: rgba(244, 234, 216, 0.06); color: var(--text-main); cursor: pointer; }
+    .drawer-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-shrink: 0; }
+    .drawer-head h2 { font-family: var(--font-head); font-size: 17px; letter-spacing: 0.12em; color: var(--gold-light); }
+    .drawer-head p { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .drawer .pill-row { gap: 4px; flex-wrap: nowrap; flex-shrink: 0; }
+    .drawer .pill-row .pill { flex: 1 1 auto; text-align: center; padding: 5px 5.5px; font-size: 9.5px; letter-spacing: 0.04em; white-space: nowrap; }
+    .xbtn { width: 32px; height: 32px; padding: 0; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; border-radius: 4px; border: 1px solid var(--ink-border); background: rgba(244, 234, 216, 0.06); color: var(--text-main); cursor: pointer; }
     .pill-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .pill {
       font-family: var(--font-head); font-size: 12px; font-weight: 700;
@@ -537,7 +539,7 @@
     .tabs {
       display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px;
       background: rgba(12, 9, 7, 0.8); padding: 3px; border-radius: 5px;
-      border: 1px solid var(--ink-border-soft);
+      border: 1px solid var(--ink-border-soft); flex-shrink: 0;
     }
     .tab {
       padding: 6px 12px; border: none; border-radius: 3px; background: transparent;
@@ -548,7 +550,7 @@
       background: linear-gradient(180deg, rgba(168, 56, 28, 0.78), rgba(112, 34, 18, 0.9));
       color: #fff5e0; box-shadow: inset 0 0 0 1px rgba(246, 204, 128, 0.45);
     }
-    .drawer-body { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 11px; padding-right: 4px; }
+    .drawer-body { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 9px; padding-right: 4px; }
     .sgroup { display: flex; flex-direction: column; gap: 6px; }
     .slabel { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--text-main); }
     .slabel span { color: var(--gold); }
@@ -556,7 +558,7 @@
     .sbtn { padding: 6px 5px; border-radius: 4px; border: 1px solid rgba(218, 178, 112, 0.24); background: rgba(20, 15, 11, 0.88); color: var(--text-muted); font-size: 11px; font-weight: 600; cursor: pointer; }
     .sbtn.active { background: rgba(214, 140, 44, 0.24); border-color: var(--gold); color: #fff3d6; }
     input[type=range] { width: 100%; accent-color: var(--gold); cursor: pointer; }
-    .trow { display: flex; align-items: center; justify-content: space-between; background: rgba(24, 18, 14, 0.82); padding: 9px 11px; border-radius: 5px; border: 1px solid var(--ink-border-soft); }
+    .trow { display: flex; align-items: center; justify-content: space-between; background: rgba(24, 18, 14, 0.82); padding: 8px 11px; border-radius: 5px; border: 1px solid var(--ink-border-soft); }
     .tsw { min-width: 52px; padding: 5px 10px; border-radius: 4px; border: 1px solid rgba(218, 178, 112, 0.3); background: rgba(14, 10, 8, 0.92); color: var(--text-muted); font-size: 11px; font-weight: 700; cursor: pointer; }
     .tsw.on { background: rgba(214, 140, 44, 0.28); border-color: var(--gold); color: #fff3d6; }
     .mrow { background: rgba(18, 14, 10, 0.86); border: 1px solid var(--ink-border-soft); border-radius: 5px; padding: 8px 10px; }
@@ -623,14 +625,15 @@
 
     /* ===== SHADOW FIGHT 2 3-COLUMN ARMORY SHOWCASE (Zero Squashing, Auto-Fit Full Weapon!) ===== */
     .armory-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0;
-      border-bottom: 1px solid var(--ink-border-soft); padding-bottom: 7px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0;
+      border-bottom: 1px solid var(--ink-border-soft); padding-bottom: 7px; flex-wrap: nowrap;
     }
-    .armory-head-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
-    .armory-head .tabs { gap: 3px; padding: 3px; }
-    .armory-head .tab { padding: 4px 8px; font-size: clamp(10px, 1.15vw, 12px); }
+    .armory-head-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; overflow: hidden; }
+    .armory-head .tabs { grid-auto-columns: auto; gap: 2px; padding: 2px; max-width: 100%; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+    .armory-head .tabs::-webkit-scrollbar { display: none; }
+    .armory-head .tab { padding: 4px 6.5px; font-size: clamp(9.5px, 1.05vw, 11.5px); white-space: nowrap; }
     .armory-head .pill-row { flex-wrap: nowrap; flex-shrink: 0; gap: 6px; }
-    .armory-head h1 { font-family: var(--font-head); font-size: clamp(13px, 1.6vw, 19px); letter-spacing: 0.11em; color: var(--gold-light); white-space: nowrap; }
+    .armory-head h1 { font-family: var(--font-head); font-size: clamp(11.5px, 1.35vw, 17px); letter-spacing: 0.08em; color: var(--gold-light); white-space: nowrap; flex-shrink: 0; }
     .armory-showcase {
       flex: 1; min-height: 0;
       display: grid; grid-template-columns: minmax(175px, 0.92fr) 1.4fr minmax(185px, 0.92fr);
@@ -769,7 +772,7 @@
       .md-desc { font-size: 10.5px; line-height: 1.25; }
       .md-trial { padding: 5px 8px; font-size: 10px; margin-top: 4px !important; }
       .armory-head { padding-bottom: 6px; }
-      .armory-head h1 { font-size: 14px; }
+      .armory-head h1 { font-size: 12.5px; }
       .armory-showcase { grid-template-columns: minmax(156px, 0.92fr) 1.38fr minmax(168px, 0.92fr); gap: 8px; }
       .item-row { padding: 6px 7px; gap: 7px; }
       .ir-ico { width: 26px; height: 26px; padding: 4px; }
@@ -899,11 +902,16 @@
     .ornate-frame::after { bottom: 4px; right: 4px; border-width: 0 2px 2px 0; }
     .wm-detail {
       padding: clamp(10px, 1.6vw, 18px); display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+      min-height: 0; overflow: hidden;
       background-image:
         radial-gradient(circle at 20% 100%, rgba(214, 174, 106, 0.06) 0, rgba(214, 174, 106, 0.06) 24px, transparent 25px),
         radial-gradient(circle at 50% 100%, rgba(214, 174, 106, 0.06) 0, rgba(214, 174, 106, 0.06) 24px, transparent 25px),
         radial-gradient(circle at 80% 100%, rgba(214, 174, 106, 0.06) 0, rgba(214, 174, 106, 0.06) 24px, transparent 25px),
         linear-gradient(180deg, rgba(20, 15, 12, 0.95), rgba(11, 8, 7, 0.98));
+    }
+    .wm-detail > div:first-child {
+      flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-right: 3px;
+      scrollbar-width: thin; scrollbar-color: rgba(230, 169, 60, 0.42) transparent;
     }
     .wm-stars { display: flex; gap: 4px; align-items: center; margin: 4px 0; }
     .wm-stars svg { width: clamp(13px, 1.4vw, 17px); height: clamp(13px, 1.4vw, 17px); color: var(--gold); }
@@ -936,7 +944,7 @@
     .wm-div { display: flex; align-items: center; gap: 8px; margin: 6px 0; opacity: 0.7; }
     .wm-div::before, .wm-div::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(218,178,112,0.55), transparent); }
     .wm-div span { width: 6px; height: 6px; background: var(--gold); transform: rotate(45deg); }
-    .wm-actions { display: grid; grid-template-columns: 1fr 1.25fr; gap: 8px; margin-top: auto; }
+    .wm-actions { display: grid; grid-template-columns: 1fr 1.35fr; gap: 8px; margin-top: auto; flex-shrink: 0; padding-top: 4px; }
     .pill.with-ico { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
     .pill.with-ico svg { width: 15px; height: 15px; flex-shrink: 0; display: block; }
     .wm-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0; }
@@ -967,7 +975,6 @@
     .combo.c1 { top: 162px; left: 16px; }
     .combo.c2 { top: 162px; right: 16px; left: auto; }
     .p2 .fname .boss-tag, .p2 .fname .minion-tag { margin-left: 0; margin-right: 6px; }
-    .wm-detail { overflow-y: auto; -webkit-overflow-scrolling: touch; }
     .bend-dir-pill { min-width: 24px; width: auto; padding: 0 6px; font-size: 9px; letter-spacing: 0.06em; white-space: nowrap; }
     .b-magic .mt { font-size: 6.8px; letter-spacing: 0.01em; max-width: 96%; overflow: hidden; white-space: nowrap; }
 
@@ -1058,12 +1065,24 @@
       .mm-nav { max-width: 242px; gap: 5px; }
       .mm-btn { padding: 5px 11px; gap: 8px; }
       .mm-btn .mm-ico { width: 22px; height: 22px; }
-      .wm-screen { padding: 7px 12px; gap: 6px; }
+      .wm-screen { padding: 6px 11px; gap: 5px; }
+      .wm-topbar { padding-bottom: 4px; }
       .wm-brand h1 { font-size: 13.5px; }
-      .wm-body { grid-template-columns: 1.46fr 1fr; gap: 10px; }
-      .wm-detail { padding: 8px 11px; gap: 4px; }
+      .wm-body { grid-template-columns: 1.46fr 1fr; gap: 9px; }
+      .wm-detail { padding: 7px 10px; gap: 4px; }
+      .wm-stars { margin: 2px 0; }
+      .wm-stars svg { width: 11px; height: 11px; }
+      .gauntlet-box { margin: 3px 0; padding: 4px 7px; }
+      .gpip { padding: 2.5px 1px; font-size: 8.5px; }
+      .g-meta { margin-top: 3px; font-size: 9.5px; }
+      .wm-gear-rec { padding: 3px 7px; margin: 2px 0; font-size: 9.5px; }
+      .wm-gear-rec b { font-size: 8.8px; }
+      .md-desc { font-size: 9.8px; line-height: 1.22; }
+      .md-trial { padding: 4px 7px; font-size: 9.2px; }
+      .md-trial b { font-size: 8.8px; margin-bottom: 1px; }
       .wm-div { margin: 2px 0; }
-      .wm-actions .pill { padding: 6px 8px; font-size: 10.5px; }
+      .wm-actions { gap: 6px; padding-top: 3px; }
+      .wm-actions .pill { padding: 6px 8px; font-size: 10px; }
       .el-chip { padding: 3px 6.5px; font-size: 9.8px; gap: 4px; }
       .el-chip svg { width: 11px; height: 11px; }
       .el-strip { gap: 4px; padding-right: 4px; -webkit-mask-image: none; mask-image: none; }
@@ -1385,7 +1404,7 @@
       </nav>
       <div class="mm-daily-bar" id="mm-daily-bar"></div>
       <div class="mm-foot">
-        <span>Offline Solo &amp; 2P Wi-Fi Duet · 13 Realms · 12 Disciplines · 12 Weapons</span>
+        <span>Offline Solo &amp; 2P Wi-Fi Duet · 13 Realms · 12 Disciplines · 13 Weapons</span>
         <span id="mm-avatar-badge"></span>
       </div>
     </div>
@@ -2438,36 +2457,112 @@
     }
   ];
 
-  const SBX_CHARS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  function isValidSandboxCode(rawCode) {
-    const s = String(rawCode || '').trim().toUpperCase().replace(/^\[|\]$/g, '');
-    if (!/^[A-Z0-9]{5}$/.test(s)) return false;
-    const v0 = SBX_CHARS.indexOf(s[0]);
-    const v1 = SBX_CHARS.indexOf(s[1]);
-    const v2 = SBX_CHARS.indexOf(s[2]);
-    const v3 = SBX_CHARS.indexOf(s[3]);
-    const v4 = SBX_CHARS.indexOf(s[4]);
-    if (v0 < 0 || v1 < 0 || v2 < 0) return false;
-    const h1 = (v0 * 31 + v1 * 17 + v2 * 13 + 34) % 36;
-    const h2 = (v0 * 19 + v1 * 43 + v2 * 29 + h1 * 7 + 22) % 36;
-    return v3 === h1 && v4 === h2;
+  const PACK_ID_STORAGE_KEY = 'elemental_shadows_pack_id_v1';
+  const SBX_SAFE32 = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+  function esKeyedHash(str, salt) {
+    let h = (0x811C9DC5 ^ (salt >>> 0)) >>> 0;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    h ^= h >>> 16;
+    h = Math.imul(h, 0x85EBCA6B) >>> 0;
+    h ^= h >>> 13;
+    h = Math.imul(h, 0xC2B2AE35) >>> 0;
+    h ^= h >>> 16;
+    return h >>> 0;
   }
-  function generateSandboxCode(seed3) {
-    const s = (typeof seed3 === 'string' && /^[A-Z0-9]{3}$/i.test(seed3))
-      ? seed3.toUpperCase()
-      : (SBX_CHARS[Math.floor(Math.random() * 36)] + SBX_CHARS[Math.floor(Math.random() * 36)] + SBX_CHARS[Math.floor(Math.random() * 36)]);
-    const v0 = SBX_CHARS.indexOf(s[0]);
-    const v1 = SBX_CHARS.indexOf(s[1]);
-    const v2 = SBX_CHARS.indexOf(s[2]);
-    const h1 = (v0 * 31 + v1 * 17 + v2 * 13 + 34) % 36;
-    const h2 = (v0 * 19 + v1 * 43 + v2 * 29 + h1 * 7 + 22) % 36;
-    return s + SBX_CHARS[h1] + SBX_CHARS[h2];
+  function normalizePackId(rawId) {
+    let s = String(rawId || '').trim().toUpperCase().replace(/[\s\[\]]+/g, '');
+    if (s.startsWith('ES-')) s = s.slice(3);
+    else if (s.length === 8 && s.startsWith('ES')) s = s.slice(2);
+    return s.replace(/[^A-Z0-9]/g, '');
   }
+  function verifyGamePackId(rawId) {
+    const clean = normalizePackId(rawId);
+    if (clean.length !== 6) return { valid: false, clean: '', formatted: '', edition: '' };
+    for (let i = 0; i < 6; i++) {
+      if (SBX_SAFE32.indexOf(clean[i]) < 0) return { valid: false, clean: '', formatted: '', edition: '' };
+    }
+    const core = clean.slice(0, 4);
+    const ksum = clean.slice(4, 6);
+    const chk = esKeyedHash(core, 0x39A4D54);
+    const expKsum = SBX_SAFE32[chk & 31] + SBX_SAFE32[(chk >>> 5) & 31];
+    if (ksum !== expKsum) return { valid: false, clean: '', formatted: '', edition: '' };
+    const firstIdx = SBX_SAFE32.indexOf(core[0]);
+    return {
+      valid: true,
+      clean,
+      formatted: 'ES-' + clean,
+      edition: (firstIdx % 2 === 0) ? 'ANDROID APK' : 'WEB BUILD'
+    };
+  }
+  function createFreshGamePackId() {
+    let core = '';
+    try {
+      if (window.AndroidHaptics && typeof window.AndroidHaptics.getPackSeed === 'function') {
+        const nativeSeed = String(window.AndroidHaptics.getPackSeed() || '').trim().toUpperCase();
+        if (nativeSeed.length === 4 && [...nativeSeed].every(ch => SBX_SAFE32.indexOf(ch) >= 0)) {
+          core = nativeSeed;
+        }
+      }
+    } catch {}
+    if (!core) {
+      const rnd = new Uint8Array(4);
+      if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+        window.crypto.getRandomValues(rnd);
+      } else {
+        for (let i = 0; i < 4; i++) rnd[i] = Math.floor(Math.random() * 256);
+      }
+      const isApkAsset = location.hostname === 'appassets.androidplatform.net';
+      const c0Idx = isApkAsset ? ((rnd[0] & 15) * 2) : ((rnd[0] & 15) * 2 + 1);
+      core = SBX_SAFE32[c0Idx] + SBX_SAFE32[rnd[1] & 31] + SBX_SAFE32[rnd[2] & 31] + SBX_SAFE32[rnd[3] & 31];
+    }
+    const chk = esKeyedHash(core, 0x39A4D54);
+    return 'ES-' + core + SBX_SAFE32[chk & 31] + SBX_SAFE32[(chk >>> 5) & 31];
+  }
+  function getOrInitPersistentPackId(savedId) {
+    const fromSave = verifyGamePackId(savedId);
+    if (fromSave.valid) {
+      try { localStorage.setItem(PACK_ID_STORAGE_KEY, fromSave.formatted); } catch {}
+      return fromSave.formatted;
+    }
+    try {
+      const fromStore = verifyGamePackId(localStorage.getItem(PACK_ID_STORAGE_KEY));
+      if (fromStore.valid) return fromStore.formatted;
+    } catch {}
+    const fresh = createFreshGamePackId();
+    try { localStorage.setItem(PACK_ID_STORAGE_KEY, fresh); } catch {}
+    return fresh;
+  }
+  function deriveUnlockCodeForGameId(rawGameId) {
+    const v = verifyGamePackId(rawGameId);
+    if (!v.valid) return '';
+    const hA = esKeyedHash('UNLOCK_A:' + v.clean, 0x7E5A4D54);
+    const hB = esKeyedHash('UNLOCK_B:' + v.clean, 0x2C91F08B);
+    return (
+      SBX_SAFE32[hA & 31] +
+      SBX_SAFE32[(hA >>> 6) & 31] +
+      SBX_SAFE32[(hA >>> 12) & 31] +
+      SBX_SAFE32[hB & 31] +
+      SBX_SAFE32[(hB >>> 7) & 31]
+    );
+  }
+  function isValidSandboxCode(rawCode, rawGameId) {
+    const code = String(rawCode || '').trim().toUpperCase().replace(/[\s\[\]-]+/g, '');
+    if (code.length !== 5) return false;
+    const targetId = rawGameId || (typeof PROG === 'object' && PROG ? PROG.gameId : '');
+    const expected = deriveUnlockCodeForGameId(targetId);
+    return Boolean(expected && code === expected);
+  }
+  window.__ES_VERIFY_PACK = verifyGamePackId;
   window.__ES_VERIFY_CODE = isValidSandboxCode;
-  window.__ES_GEN_CODE = generateSandboxCode;
+  window.__ES_GET_PACK_ID = () => (typeof PROG === 'object' && PROG ? PROG.gameId : '');
 
   function loadSave() {
+    const initialPackId = getOrInitPersistentPackId('');
     const def = {
+      gameId: initialPackId,
       coins: 35, cleared: [], realmProgress: {}, unlockedElements: ['water'], completedTrials: [],
       upgrades: { edge: 0, body: 0, flow: 0 },
       ownedGear: ['none'], equippedGear: 'none',
@@ -2481,12 +2576,13 @@
       dailyStreak: 0, lastDailyDate: '', dailyChestDate: '', dailyChalsDate: '', dailyChals: [],
       dojoTrialsDone: [], wifiWins: 0, totalWins: 0,
       sandboxCodeVerified: false, sandboxCodeUsed: '',
-      v33Save: true, v34Save: true, v35Save: true, v38Save: true
+      v33Save: true, v34Save: true, v35Save: true, v38Save: true, v39Save: true
     };
     try {
       const raw = localStorage.getItem(SAVE_KEY) || localStorage.getItem('elemental_shadows_save_v1');
       if (!raw) return def;
       const d = JSON.parse(raw);
+      const gameId = getOrInitPersistentPackId(d.gameId);
       let cleared = Array.isArray(d.cleared) ? d.cleared.slice() : [];
       // Migrate v3.2 saves where stage 8 was Final Boss (now stage 12) so returning players can challenge Stages 8-11 fresh!
       if (!d.v33Save && cleared.includes(8) && d.avatarUnlocked) {
@@ -2495,8 +2591,9 @@
       }
       const realmProgress = (d.realmProgress && typeof d.realmProgress === 'object') ? { ...d.realmProgress } : {};
       cleared.forEach(cid => { realmProgress[cid] = 6; });
-      const codeVerified = Boolean(d.sandboxCodeVerified && isValidSandboxCode(d.sandboxCodeUsed));
+      const codeVerified = Boolean(d.sandboxCodeVerified && isValidSandboxCode(d.sandboxCodeUsed, gameId));
       return {
+        gameId,
         coins: typeof d.coins === 'number' ? d.coins : 35,
         cleared,
         realmProgress,
@@ -2518,7 +2615,7 @@
         endlessBest: typeof d.endlessBest === 'number' ? d.endlessBest : 0,
         allySelected: d.allySelected || '',
         sandboxCodeVerified: codeVerified,
-        sandboxCodeUsed: codeVerified ? String(d.sandboxCodeUsed).trim().toUpperCase() : '',
+        sandboxCodeUsed: codeVerified ? String(d.sandboxCodeUsed).trim().toUpperCase().replace(/[\s\[\]-]+/g, '') : '',
         sandboxUnlockAll: Boolean(codeVerified && d.sandboxUnlockAll),
         playerTag: ['smart', 'always', 'minimal'].includes(d.playerTag) ? d.playerTag : 'smart',
         xp: typeof d.xp === 'number' ? d.xp : (cleared.length * 140),
@@ -2535,13 +2632,15 @@
         v33Save: true,
         v34Save: true,
         v35Save: true,
-        v38Save: true
+        v38Save: true,
+        v39Save: true
       };
     } catch { return def; }
   }
   const PROG = loadSave();
   settings.playerTag = PROG.playerTag || 'smart';
   function saveProg() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(PROG)); } catch {} }
+  saveProg();
 
   // ===== v3.5 ENGAGEMENT SYSTEMS: RANKS, MASTERY, DAILY STREAK/CHALLENGES, ACHIEVEMENTS & DOJO TRIALS =====
   const WARRIOR_RANKS = [
@@ -3410,8 +3509,8 @@
     bendingWaves = []; hazards = []; particles = []; ghosts = []; droppedWeapons = []; rockWalls = []; decoyClones = [];
     if (FX3D) FX3D.clearTransients();
     braziers = [
-      { x: ARENA_L + 22, intact: true, hitFlash: 0 },
-      { x: ARENA_R - 22, intact: true, hitFlash: 0 }
+      { x: ARENA_L + 135, intact: true, hitFlash: 0 },
+      { x: ARENA_R - 135, intact: true, hitFlash: 0 }
     ];
     bladeClash = null; bladeClashCd = 0;
     hitstop = 0; slowMoFrames = 0; dramaticZoom = 0; ultDimFrames = 0; stormFlashFrames = 0; inkFlashF = 0;
@@ -8662,10 +8761,13 @@
     keepFeetAboveFloor(f, d);
     f.dpose = d;
 
-    const tt = 0.25 - Math.max(-0.95, Math.min(0.95, dx * 0.09)) + Math.sin(f.sf * 0.16) * 0.16;
-    f.pTailV = (f.pTailV + (tt - f.pTail) * 0.22) * 0.76; f.pTail += f.pTailV;
-    const ts = 0.38 - Math.max(-0.95, Math.min(0.95, dx * 0.08)) + Math.cos(f.sf * 0.14) * 0.15;
-    f.sashV = (f.sashV + (ts - f.sash) * 0.18) * 0.78; f.sash += f.sashV;
+    const localDx = dx * f.facing;
+    const tt = 0.28 + Math.max(-0.32, Math.min(0.56, localDx * 0.08)) + Math.sin(f.sf * 0.16) * 0.12;
+    f.pTailV = (f.pTailV + (tt - f.pTail) * 0.22) * 0.76;
+    f.pTail = Math.max(-0.04, Math.min(0.88, f.pTail + f.pTailV));
+    const ts = 0.38 + Math.max(-0.34, Math.min(0.58, localDx * 0.075)) + Math.cos(f.sf * 0.14) * 0.12;
+    f.sashV = (f.sashV + (ts - f.sash) * 0.18) * 0.78;
+    f.sash = Math.max(0.04, Math.min(0.95, f.sash + f.sashV));
   }
 
   // ===== REALISTIC BÉZIER-SCULPTED HUMAN MUSCLE & GI LIMBS =====
@@ -10817,7 +10919,7 @@
     sctx.translate(0, 32); sctx.rotate(p.be); drawHumanForearm(sctx);
     sctx.translate(0, 32);
     if (f.gauntletsF > 0) drawStoneGauntlet(sctx);
-    sctx.rotate(-0.4); drawWeaponShape(sctx, wSpec.wType, wepRim, wepCore, false);
+    sctx.rotate(((p.bs + p.be) < -1.35) ? 0.82 : -0.35); drawWeaponShape(sctx, wSpec.wType, wepRim, wepCore, false);
     sctx.restore();
 
     sctx.fillStyle = '#05070c';
@@ -11115,7 +11217,7 @@
     sctx.fillStyle = '#050609';
     sctx.save(); sctx.translate(-5, -52); sctx.rotate(st.bs - swingAmt * 0.35); drawHumanUpperArm(sctx);
     sctx.translate(0, 32); sctx.rotate(st.be); drawHumanForearm(sctx);
-    sctx.translate(0, 32); sctx.rotate(-0.4); if (wType) drawWeaponShape(sctx, wType, rim, core, false); sctx.restore();
+    sctx.translate(0, 32); sctx.rotate(((st.bs - swingAmt * 0.35 + st.be) < -1.35) ? 0.82 : -0.35); if (wType) drawWeaponShape(sctx, wType, rim, core, false); sctx.restore();
     sctx.fillStyle = '#050609'; drawHumanTorso(sctx);
     drawElementTorsoAccents(sctx, elId, pal, gearId);
     // Head + Element Signature + Master Headgear
@@ -13832,12 +13934,19 @@
         <div class="trow"><div><div class="slabel">Music (BGM)</div></div><button class="tsw ${settings.musicOn?'on':''}" id="t-bgm">${settings.musicOn?'ON':'OFF'}</button></div>
         <div class="trow"><div><div class="slabel">Sound Effects (SFX)</div></div><button class="tsw ${settings.sfxOn?'on':''}" id="t-sfx">${settings.sfxOn?'ON':'OFF'}</button></div>
         <div class="trow"><div><div class="slabel">Haptic Vibration</div></div><button class="tsw ${settings.hapticsOn?'on':''}" id="t-hap">${settings.hapticsOn?'ON':'OFF'}</button></div>
+        <div class="trow" style="flex-wrap:wrap;gap:6px">
+          <div><div class="slabel" style="justify-content:flex-start;gap:6px">Game Download Pack ID <span style="color:var(--gold-light);font-size:10px;letter-spacing:.06em">(For Code Generator)</span></div></div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span id="pack-id-val" style="padding:4px 8px;border-radius:6px;border:1px solid rgba(232,192,124,0.45);background:rgba(10,8,6,0.92);color:#ffe6a8;font-family:monospace;font-weight:900;font-size:12px;letter-spacing:.12em;user-select:all">${PROG.gameId}</span>
+            <button class="tsw" id="btn-copy-packid">COPY ID</button>
+          </div>
+        </div>
         ${PROG.sandboxCodeVerified ? `
         <div class="trow"><div><div class="slabel">Unlock All Elements (Sandbox) <span style="color:#7cf0bd;font-size:10px;letter-spacing:.08em">[${PROG.sandboxCodeUsed || 'UNLOCKED'}]</span></div></div><button class="tsw ${PROG.sandboxUnlockAll?'on':''}" id="t-sbx">${PROG.sandboxUnlockAll?'ON':'OFF'}</button></div>` : `
         <div class="trow" style="flex-wrap:wrap;gap:6px">
           <div><div class="slabel">Unlock All Elements (Sandbox) <span id="sbx-code-msg" style="color:var(--gold-light);font-size:10px;letter-spacing:.06em">[5-CHAR CODE LOCKED]</span></div></div>
           <div style="display:flex;gap:6px;align-items:center">
-            <input type="text" id="sbx-code-in" maxlength="5" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false" style="width:74px;padding:5px 7px;border-radius:6px;border:1px solid rgba(232,192,124,0.45);background:rgba(10,8,6,0.88);color:#fff6dc;font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-align:center">
+            <input type="text" id="sbx-code-in" maxlength="7" placeholder="5-CHAR" autocapitalize="characters" autocomplete="off" spellcheck="false" style="width:78px;padding:5px 7px;border-radius:6px;border:1px solid rgba(232,192,124,0.45);background:rgba(10,8,6,0.88);color:#fff6dc;font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-align:center">
             <button class="tsw" id="t-sbx">UNLOCK</button>
           </div>
         </div>`}
@@ -13851,7 +13960,7 @@
         ['12 Compendium Advanced Sub-Bendings', 'Tap SUB (or Key I / O) at 45%+ Meter (35% with Scroll)', 'Water = Blood Bending; Fire = Plasma Combustion; Earth = Tectonic Gravity Fault; Air = Vacuum Sphere; Ice = Thermal Extraction; Lightning = Neural EMP Pulse; Shadow = Dimensional Rift; Lava = Volcanic Eruption; Metal = Metal Transmutation; Nature = Primal Chimera Beast; Sand = Vitrified Glass Forge; Spirit = Soul Rend!'],
         ['Story Mode 6-Bout Realm Gauntlet & Shadow Avatar', '5 Tribe Warriors (5 Weapons) -> Realm Grandmaster Boss', 'Conquer all 13 cultural realms! Defeat 5 distinct tribe warriors wielding different weapons to unlock each Realm Grandmaster Boss. In Realm 13, survive 5 Elite Eclipse Generals and defeat THE SHADOW AVATAR before his Bending-Theft bar reaches 100% and seals your bending!'],
         ['Fighter Identity & Alt Clan Mirror Mode', 'Grounded YOU Ring · Cross-Up Tag · Distinct Silhouettes', 'Every Element has a unique martial silhouette, colored obi/trim accents, and grounded YOU ring (solid gold ring + forward chevron vs dashed rival ring). Realm Bosses wear unique Grandmaster Regalia!'],
-        ['Armory Forge Weapons, Enchants & Gear', 'Armory -> 12 Weapons · 5 Enchants · 9 Silhouette Masks/Gear', 'Forge Hook Swords, Thorn Nagamaki, Twin Scimitars, War Fans, Kitsune/Tengu Masks, Iron Sode Pauldrons, Monk Beads, and 3D Volumetric Weapon Enchantment Seals!']
+        ['Armory Forge Weapons, Enchants & Gear', 'Armory -> 13 Weapons · 13 Enchants · 13 Armors', 'Forge Hook Swords, Thorn Nagamaki, Twin Scimitars, War Fans, Eclipse Odachi, Kitsune/Tengu/Oni Masks, Iron Sode Pauldrons, Monk Beads, and 13 Master-Slayer Enchantment Seals!']
       ];
       body = mvs.map(([n, i, d]) => `<div class="mrow"><b>${n}</b><small>${i}</small><span>${d}</span></div>`).join('');
     }
@@ -13870,7 +13979,7 @@
       </div>`);
     pauseModal.innerHTML = `
       <aside class="drawer">
-        <div class="drawer-head"><div><h2>${match.inMenu ? 'SETTINGS' : (isWifi ? 'WI-FI DUET MENU' : 'PAUSED')}</h2><p>${match.inMenu ? 'Audio, controls &amp; display' : (isWifi ? 'Live connection active' : 'Round preserved')}</p></div><button class="xbtn" id="p-x" aria-label="Close"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
+        <div class="drawer-head"><div><h2>${match.inMenu ? 'SETTINGS' : (isWifi ? 'WI-FI DUET MENU' : 'PAUSED')}</h2><p>${match.inMenu ? `Audio, controls &amp; display · Pack ID: ${PROG.gameId}` : (isWifi ? `Live connection · Pack ID: ${PROG.gameId}` : `Round preserved · Pack ID: ${PROG.gameId}`)}</p></div><button class="xbtn" id="p-x" aria-label="Close"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
         ${navRow}
         <div class="tabs"><button class="tab ${pTab==='controls'?'active':''}" data-pt="controls">Controls</button><button class="tab ${pTab==='graphics'?'active':''}" data-pt="graphics">Audio &amp; AI</button><button class="tab ${pTab==='moves'?'active':''}" data-pt="moves">Move Guide</button></div>
         <div class="drawer-body">${body}</div>
@@ -13912,6 +14021,29 @@
     const tsfx = pauseModal.querySelector('#t-sfx'); if (tsfx) tsfx.onclick = () => { toggleSfx(); renderPause(); };
     const tfx3d = pauseModal.querySelector('#t-fx3d'); if (tfx3d) tfx3d.onclick = () => { settings.fx3d = !settings.fx3d; if (FX3D) FX3D.setEnabled(settings.fx3d); renderPause(); };
     const thap = pauseModal.querySelector('#t-hap'); if (thap) thap.onclick = () => { settings.hapticsOn = !settings.hapticsOn; if (settings.hapticsOn) haptic('medium'); renderPause(); };
+    const btnCopyPid = pauseModal.querySelector('#btn-copy-packid');
+    if (btnCopyPid) btnCopyPid.onclick = async () => {
+      let copied = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(PROG.gameId);
+          copied = true;
+        }
+      } catch {}
+      if (!copied) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = PROG.gameId;
+          ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          copied = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch {}
+      }
+      btnCopyPid.textContent = copied ? 'COPIED' : 'ID READY';
+      btnCopyPid.classList.add('on');
+      sfx.bend(); haptic('light');
+    };
     const sbxIn = pauseModal.querySelector('#sbx-code-in');
     const tryUnlockSbx = () => {
       if (PROG.sandboxCodeVerified) {
@@ -13919,8 +14051,8 @@
         saveProg(); renderPause();
         return;
       }
-      const val = (sbxIn ? sbxIn.value : '').trim().toUpperCase().replace(/^\[|\]$/g, '');
-      if (isValidSandboxCode(val)) {
+      const val = (sbxIn ? sbxIn.value : '').trim().toUpperCase().replace(/[\s\[\]-]+/g, '');
+      if (isValidSandboxCode(val, PROG.gameId)) {
         PROG.sandboxCodeVerified = true;
         PROG.sandboxCodeUsed = val;
         PROG.sandboxUnlockAll = true;
@@ -13929,9 +14061,9 @@
         renderPause();
       } else {
         const msg = pauseModal.querySelector('#sbx-code-msg');
-        if (msg) { msg.textContent = '[INVALID 5-CHAR CODE]'; msg.style.color = '#ff6b6b'; }
+        if (msg) { msg.textContent = `[INVALID FOR ${PROG.gameId}]`; msg.style.color = '#ff6b6b'; }
         if (sbxIn) { sbxIn.style.borderColor = '#ff6b6b'; sbxIn.focus(); }
-        sfx.block(); haptic('light');
+        sfx.deny(); haptic('light');
       }
     };
     const tsbx = pauseModal.querySelector('#t-sbx'); if (tsbx) tsbx.onclick = tryUnlockSbx;
@@ -14608,12 +14740,12 @@
         br, swingAmt
       });
 
-      // Weapon-aware auto-fit framing so even Naginata, Thorn Nagamaki, Bo Staff, and Titan Warhammer are 100% visible!
-      const isLong = ['liquid_staff', 'naginata', 'thorn_nagamaki', 'great_hammer', 'heavy_cleaver'].includes(prevWep);
-      const boxW = isLong ? 345 : 275;
+      // Weapon-aware auto-fit framing so even Eclipse Odachi, Naginata, Thorn Nagamaki, Bo Staff, and Titan Warhammer are 100% visible!
+      const isLong = ['liquid_staff', 'naginata', 'thorn_nagamaki', 'great_hammer', 'heavy_cleaver', 'eclipse_odachi'].includes(prevWep);
+      const boxW = prevWep === 'eclipse_odachi' ? 390 : (isLong ? 345 : 275);
       const boxH = 268;
       const drawSc = Math.min((cw * 0.90) / boxW, (ch * 0.84) / boxH);
-      const footX = cw * (isLong ? 0.40 : 0.46);
+      const footX = cw * (prevWep === 'eclipse_odachi' ? 0.35 : (isLong ? 0.40 : 0.46));
       const drawW = silBuf.width * drawSc, drawH = silBuf.height * drawSc;
       const dx = footX - 300 * drawSc, dy = floorY - 450 * drawSc;
 
@@ -16338,19 +16470,22 @@
     const rawDt = (now - lastT) / 1000; lastT = now;
     const dt = Math.min(0.1, Math.max(0, rawDt));
     if (rawDt > 0.001) curFps = curFps * 0.9 + (1 / rawDt) * 0.1;
+    let steps = 0;
     if (!match.paused) {
       const ts = slowMoFrames > 0 ? 0.36 : 1;
       if (slowMoFrames > 0) slowMoFrames = Math.max(0, slowMoFrames - dt * 60);
-      acc += dt * ts;
-      let steps = 0;
+      const simDt = (slowMoFrames <= 0 && rawDt >= 0.014 && rawDt <= 0.0205) ? (1 / 60 + 1e-6) : dt;
+      acc += simDt * ts;
       while (acc >= 1 / 60 && steps < 3) {
         stepSim();
         if (WIFI && WIFI.isHostInMatch()) WIFI.onHostStep();
         acc -= 1 / 60;
         steps++;
       }
-      if (acc >= 1 / 60) acc = 0;
+      if (slowMoFrames <= 0 && rawDt >= 0.014 && rawDt <= 0.0205 && steps === 1) acc = 0;
+      else if (acc >= 1 / 60) acc = 0;
     }
+    if (!match.inMenu && !match.paused && steps === 0 && slowMoFrames <= 0 && settings.fps !== 30) return;
     const rInt = settings.fps === 30 ? 1 / 30 : 0; rAcc += dt;
     if (rAcc >= rInt) { rAcc = rInt > 0 ? rAcc % rInt : 0; renderScene(); syncHud(); }
   }

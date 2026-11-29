@@ -66,7 +66,7 @@ jobs:
           mkdir -p out
           BT_DIR=$(ls -1d "${ANDROID_HOME:-$ANDROID_SDK_ROOT}"/build-tools/* | sort -V | tail -n1)
           # Strip any partial signature and produce a cleanly 4-byte aligned APK, then sign with V1+V2+V3!
-          "$BT_DIR/zipalign" -f -p 4 android/app/build/outputs/apk/release/app-release.apk out/ElementalShadows-v3.8.0-aligned.apk
+          "$BT_DIR/zipalign" -f -p 4 android/app/build/outputs/apk/release/app-release.apk out/ElementalShadows-v3.9.0-aligned.apk
           "$BT_DIR/apksigner" sign \
             --ks android/app/release.keystore \
             --ks-pass "env:KEYSTORE_PASSWORD" \
@@ -76,13 +76,13 @@ jobs:
             --v2-signing-enabled true \
             --v3-signing-enabled true \
             --v4-signing-enabled false \
-            --out out/ElementalShadows-v3.8.0-android.apk \
-            out/ElementalShadows-v3.8.0-aligned.apk
-          rm -f out/ElementalShadows-v3.8.0-aligned.apk
-          ls -lh out/ElementalShadows-v3.8.0-android.apk
-          "$BT_DIR/zipalign" -c 4 out/ElementalShadows-v3.8.0-android.apk
-          "$BT_DIR/aapt2" dump badging out/ElementalShadows-v3.8.0-android.apk | head -n 12
-          VERIFY_OUT=$("$BT_DIR/apksigner" verify --verbose --print-certs --min-sdk-version 21 out/ElementalShadows-v3.8.0-android.apk)
+            --out out/ElementalShadows-v3.9.0-android.apk \
+            out/ElementalShadows-v3.9.0-aligned.apk
+          rm -f out/ElementalShadows-v3.9.0-aligned.apk
+          ls -lh out/ElementalShadows-v3.9.0-android.apk
+          "$BT_DIR/zipalign" -c 4 out/ElementalShadows-v3.9.0-android.apk
+          "$BT_DIR/aapt2" dump badging out/ElementalShadows-v3.9.0-android.apk | head -n 12
+          VERIFY_OUT=$("$BT_DIR/apksigner" verify --verbose --print-certs --min-sdk-version 21 out/ElementalShadows-v3.9.0-android.apk)
           echo "$VERIFY_OUT"
           echo "$VERIFY_OUT" | grep -q "Verified using v1 scheme (JAR signing): true"
           echo "$VERIFY_OUT" | grep -q "Verified using v2 scheme (APK Signature Scheme v2): true"
@@ -95,42 +95,39 @@ jobs:
       - name: Upload APK workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ElementalShadows-v3.8.0-android-apk
-          path: out/ElementalShadows-v3.8.0-android.apk
+          name: ElementalShadows-v3.9.0-android-apk
+          path: out/ElementalShadows-v3.9.0-android.apk
           retention-days: 90
 
       - name: Publish GitHub Release with direct APK download
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="v3.8.0-android"
+          TAG="v3.9.0-android"
           NOTES=$(cat <<'EOF'
           Standalone 100% offline Android APK of **Elemental Shadows — The Hollow Avatar**.
 
-          > **Install Note:** Signed with our **permanent release keystore** using **ALL THREE Android signature schemes (V1 + V2 + V3)**, 4-byte `zipalign` verified, and bumped to `versionCode 18` (`v3.8.0`). Updates cleanly in-place over `v3.3.x` / `v3.4.0` / `v3.5.0` / `v3.6.0` / `v3.7.0` with zero conflicts and preserves all saved progress.
+          > **Install Note:** Signed with our **permanent release keystore** using **ALL THREE Android signature schemes (V1 + V2 + V3)**, 4-byte `zipalign` verified, and bumped to `versionCode 19` (`v3.9.0`). Updates cleanly in-place over `v3.3.x` / `v3.4.0` / `v3.5.0` / `v3.6.0` / `v3.7.0` / `v3.8.0` with zero conflicts and preserves all saved progress.
 
-          ### What's New in v3.8.0 (Android Crash Prevention, 5-Char Sandbox Code Lock + Generator, Sequential World Map Trail, Unique Armory Visuals & Fluid Combat)
-          - **Android Crash Prevention & Lazy WebGL Memory Architecture:**
-            - Hardened `MainActivity.java` with `WebView.setDataDirectorySuffix("es_dojo")`, `ApplicationContext`-scoped WebView instantiation (eliminating Activity context leaks), `LOAD_NO_CACHE`, `setSafeBrowsingEnabled(false)`, console IPC flooding suppression, and `onLowMemory()` / `onTrimMemory()` canvas cache reclamation.
-            - Wrapped Three.js `WebGLRenderer` in lazy on-demand initialization (`initInner3D`) so **zero WebGL context and zero GPU shader buffers are allocated at startup** on mobile/Android while keeping full 2D Canvas Bending FX active at locked 60 FPS.
-          - **5-Character Alphanumeric Code Lock for "Unlock All Elements (Sandbox)" + GitHub Code Generator:**
-            - Locked **Unlock All Elements (Sandbox)** by default in Settings -> Audio & AI behind a 5-character alphanumeric checksum code (e.g. `[A4D54]`).
-            - Added the standalone **Sandbox Unlock Code Generator** (`unlock-generator.html`) in the GitHub repository so players can generate and verify valid 5-character unlock codes offline.
-          - **Sequential World Map Tribe Line-Up Leading into Spirit Realm -> Final Realm:**
-            - Arranged all 13 Story Realms along a clean, non-crossing 3-row sequential progression (`1 Water -> 2 Fire -> 3 Air -> 4 Ice -> 5 Earth -> 6 Lightning -> 7 Shadow -> 8 Lava -> 9 Metal -> 10 Nature -> 11 Sand -> 12 Spirit -> 13 Final Realm`) with directional arrowheads and numbered step badges on every pin so **ONLY the 12th Realm (Spirit · Astral Sanctum) leads into the Final Realm (Eclipse Throne)**.
-          - **100% Distinct Weapons, Gear, Armor & Enchantment Visuals:**
-            - Gave every single Weapon (`T0–T13`), Armor/Headgear (`T0–T13`), and Enchantment Seal (`T0–T13`) a unique SVG icon in the Armory (custom art for *Eclipse Sovereign Odachi*, *Shogun Iron Menpo*, *Raijin Thunder Mantle*, *Imperial Dragon Helm*, *Obsidian Warlord Plate*, *Celestial Sovereign Halo*, *Unsealed Steel*, and *Astral-Bane Seal*).
-            - Added unique shoulder, chest, and back armor silhouette contours in `drawElementTorsoBack()` and `drawElementTorsoAccents()` for all 13 armor tiers so every armor visibly transforms both the head and body silhouette.
-          - **Fluid Combat Ability & Zero-Lag Armory Preview:**
-            - Added **Roll Counter-Attack Cancels** (exit the second half of any forward/backward roll directly into a strike or bending art), **Hit-Confirm Chain & Mobility Cancels** (chain on hit-confirm or cancel into 8-way Somersaults, Combat Rolls, Dash, or Block), and cropped offscreen rim blitting in `startArmoryPreview()` for zero-lag 60 FPS responsiveness.
+          ### What's New in v3.9.0 (Per-Pack Game ID + Verified 5-Char Unlock Code System, Visual & Silhouette Polish, Smooth 60Hz VSync Frame Pacing)
+          - **Unique Per-Download-Pack Game ID (`ES-XXXXXX`) + Verified Per-ID 5-Character Unlock Code:**
+            - Every downloaded/installed game pack now generates and persists a unique cryptographic **Game Download Pack ID** (`ES-XXXXXX`, backed natively on Android by `SharedPreferences` via `AndroidHaptics.getPackSeed()`) accessible directly in **Settings -> Audio & AI** (with a one-tap **COPY ID** button) and in the Settings header.
+            - Updated the **GitHub Unlock Code Generator** (`unlock-generator.html`) to verify the entered **Game Download Pack ID** (validating package authenticity + Android APK vs Web edition) and derive the exact **5-character alphanumeric Unlock Code** bound exclusively to that Game ID.
+            - **Unlock All Elements (Sandbox)** starts locked by default and only unlocks when the valid 5-character code matching that installation's `PROG.gameId` is entered.
+          - **Fighter Silhouette, UI & Armory Visual Polish:**
+            - **Fixed Left-Facing Ponytail & Obi Sash Physics:** Converted horizontal motion deltas in `animateFighter()` to fighter-local coordinates (`localDx = dx * f.facing`) with natural angle clamping so left-facing opponents (`p2`) never flip their ponytail upward above their head when retreating or taking knockback.
+            - **Fixed Off-Hand Dual-Weapon Guard Angle:** Adjusted secondary-hand wrist rotation in `drawFighter()` and `renderStaticSilhouetteToBuf()` so dual weapons (`twin_sai`, `dual_katana`, `hook_swords`, `twin_scimitars`) point cleanly forward in high-guard stances like Water.
+            - **Fixed Mobile Landscape Layout & Armory Framing:** Pinned World Map action buttons (`ARMORY` / `FIGHT`) at the bottom on compact `800x360` screens, eliminated Armory header tab overlap, auto-framed the long *Eclipse Sovereign Odachi* inside the Armory showcase box, centered modal close icons, and moved destructible arena braziers inside the veranda clear of touch controls.
+          - **Smooth 60Hz Lockstep Frame Pacing & Audio Polish:**
+            - Eliminated 60Hz VSync beat-frequency micro-stutter in `loop(now)` and skipped redundant redraws on 90Hz/120Hz displays when zero simulation steps elapsed, plus fixed invalid-code audio feedback (`sfx.deny()`).
           EOF
           )
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" out/ElementalShadows-v3.8.0-android.apk --clobber
+            gh release upload "$TAG" out/ElementalShadows-v3.9.0-android.apk --clobber
             gh release edit "$TAG" --notes "$NOTES"
           else
-            gh release create "$TAG" out/ElementalShadows-v3.8.0-android.apk \
+            gh release create "$TAG" out/ElementalShadows-v3.9.0-android.apk \
               --target "${{ github.sha }}" \
-              --title "Elemental Shadows v3.8.0 (Android APK — Crash Guard, 5-Char Sandbox Code Lock, Sequential World Map & Unique Armory)" \
+              --title "Elemental Shadows v3.9.0 (Android APK — Per-Pack Game ID + 5-Char Code Verification, Visual Polish & Smooth 60 FPS)" \
               --notes "$NOTES"
           fi

@@ -59,6 +59,33 @@ public class MainActivity extends Activity {
     private long lastBackHandledAt = 0L;
     private final Runnable backWatchdogRunnable = () -> backEvalPending = false;
 
+    private static final String PACK_PREFS = "es_pack_prefs";
+    private static final String PACK_SEED_KEY = "pack_seed_v1";
+    private static final String SAFE32 = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+
+    private String getOrCreateNativePackSeed() {
+        try {
+            android.content.SharedPreferences prefs = getApplicationContext()
+                    .getSharedPreferences(PACK_PREFS, Context.MODE_PRIVATE);
+            String existing = prefs.getString(PACK_SEED_KEY, null);
+            if (existing != null && existing.length() == 4) {
+                return existing;
+            }
+            java.security.SecureRandom rng = new java.security.SecureRandom();
+            StringBuilder sb = new StringBuilder(4);
+            // Even index on first char marks authentic Android APK download pack
+            sb.append(SAFE32.charAt((rng.nextInt(16)) * 2));
+            sb.append(SAFE32.charAt(rng.nextInt(32)));
+            sb.append(SAFE32.charAt(rng.nextInt(32)));
+            sb.append(SAFE32.charAt(rng.nextInt(32)));
+            String created = sb.toString();
+            prefs.edit().putString(PACK_SEED_KEY, created).apply();
+            return created;
+        } catch (Throwable ignored) {
+            return "";
+        }
+    }
+
     private class HapticBridge {
         @JavascriptInterface
         public void pulse(int ms, int amp) {
@@ -74,6 +101,11 @@ public class MainActivity extends Activity {
                     vibrator.vibrate(d);
                 }
             } catch (Throwable ignored) { }
+        }
+
+        @JavascriptInterface
+        public String getPackSeed() {
+            return getOrCreateNativePackSeed();
         }
     }
 
