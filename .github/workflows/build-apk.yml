@@ -82,7 +82,7 @@ jobs:
           ls -lh out/ElementalShadows-v3.6.0-android.apk
           "$BT_DIR/zipalign" -c 4 out/ElementalShadows-v3.6.0-android.apk
           "$BT_DIR/aapt2" dump badging out/ElementalShadows-v3.6.0-android.apk | head -n 12
-          VERIFY_OUT=$("$BT_DIR/apksigner" verify --verbose --print-certs out/ElementalShadows-v3.6.0-android.apk)
+          VERIFY_OUT=$("$BT_DIR/apksigner" verify --verbose --print-certs --min-sdk-version 21 out/ElementalShadows-v3.6.0-android.apk)
           echo "$VERIFY_OUT"
           echo "$VERIFY_OUT" | grep -q "Verified using v1 scheme (JAR signing): true"
           echo "$VERIFY_OUT" | grep -q "Verified using v2 scheme (APK Signature Scheme v2): true"
