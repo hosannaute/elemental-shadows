@@ -2402,7 +2402,7 @@
 
   function loadSave() {
     const def = {
-      coins: 90, cleared: [], realmProgress: {}, unlockedElements: ['water'], completedTrials: [],
+      coins: 35, cleared: [], realmProgress: {}, unlockedElements: ['water'], completedTrials: [],
       upgrades: { edge: 0, body: 0, flow: 0 },
       ownedGear: ['none'], equippedGear: 'none',
       ownedWeapons: ['default'], equippedWeapon: 'default',
@@ -2429,7 +2429,7 @@
       const realmProgress = (d.realmProgress && typeof d.realmProgress === 'object') ? { ...d.realmProgress } : {};
       cleared.forEach(cid => { realmProgress[cid] = 6; });
       return {
-        coins: typeof d.coins === 'number' ? d.coins : 90,
+        coins: typeof d.coins === 'number' ? d.coins : 35,
         cleared,
         realmProgress,
         unlockedElements: Array.isArray(d.unlockedElements) && d.unlockedElements.length ? d.unlockedElements : ['water'],
@@ -2490,24 +2490,24 @@
   function getElMasteryLevel(elId) { return Math.min(10, 1 + Math.floor(getElMasteryXp(elId) / 120)); }
 
   const ACHIEVEMENTS = [
-    { id: 'first_blood', name: 'First Blood', desc: 'Win your first battle in any mode.', reward: 25 },
-    { id: 'realm_1', name: 'Tide Breaker', desc: 'Defeat Grandmaster Mizu and conquer Realm 1.', reward: 35 },
-    { id: 'realm_6', name: 'Halfway Path', desc: 'Conquer 6 elemental realms in Story Mode.', reward: 55 },
-    { id: 'shadow_fall', name: 'Eclipse Ended', desc: 'Vanquish THE SHADOW AVATAR in Realm 13.', reward: 90 },
-    { id: 'seal_breaker', name: 'Seal Breaker', desc: 'Shatter the Shadow Avatar\'s Bending-Theft Seal with a Parry or Guard Break.', reward: 60 },
-    { id: 'untouched_seal', name: 'Unbroken Spirit', desc: 'Defeat THE SHADOW AVATAR without losing your bending.', reward: 75 },
-    { id: 'parry_ace', name: 'Iron Reflex', desc: 'Land 3 Perfect Parries in a single match.', reward: 35 },
-    { id: 'combo_king', name: 'Flow State', desc: 'Chain a 6-hit combo in live combat.', reward: 35 },
-    { id: 'shogun_rank', name: 'Shogun Style', desc: 'Achieve Style Rank S or AVATAR in a match.', reward: 40 },
-    { id: 'executioner', name: 'Final Stroke', desc: 'Finish an opponent with an Elemental Execution.', reward: 30 },
-    { id: 'brazier_surge', name: 'Shrine Spark', desc: 'Shatter an Arena Brazier to claim Elemental Surge.', reward: 25 },
-    { id: 'tower_5', name: 'Tower Climber', desc: 'Reach Wave 5 in the Shadow Tower.', reward: 40 },
-    { id: 'tower_10', name: 'Tower Warlord', desc: 'Reach Wave 10 in the Shadow Tower.', reward: 65 },
-    { id: 'arsenal_3', name: 'Forged Steel', desc: 'Own 3 or more Armory weapons.', reward: 35 },
-    { id: 'arsenal_all', name: 'Grand Arsenal', desc: 'Collect all 12 Armory weapons.', reward: 100 },
-    { id: 'mastery_5', name: 'True Disciple', desc: 'Reach Mastery Lv.5 with any Element.', reward: 40 },
-    { id: 'dojo_3', name: 'Scroll Scholar', desc: 'Complete 3 Elemental Dojo Combo Trials.', reward: 45 },
-    { id: 'wifi_rival', name: 'Local Rival', desc: 'Win a 2-Player Wi-Fi Duet match.', reward: 40 }
+    { id: 'first_blood', name: 'First Blood', desc: 'Win your first battle in any mode.', reward: 12 },
+    { id: 'realm_1', name: 'Tide Breaker', desc: 'Defeat Grandmaster Mizu and conquer Realm 1.', reward: 18 },
+    { id: 'realm_6', name: 'Halfway Path', desc: 'Conquer 6 elemental realms in Story Mode.', reward: 28 },
+    { id: 'shadow_fall', name: 'Eclipse Ended', desc: 'Vanquish THE SHADOW AVATAR in Realm 13.', reward: 45 },
+    { id: 'seal_breaker', name: 'Seal Breaker', desc: 'Shatter the Shadow Avatar\'s Bending-Theft Seal with a Parry or Guard Break.', reward: 30 },
+    { id: 'untouched_seal', name: 'Unbroken Spirit', desc: 'Defeat THE SHADOW AVATAR without losing your bending.', reward: 38 },
+    { id: 'parry_ace', name: 'Iron Reflex', desc: 'Land 3 Perfect Parries in a single match.', reward: 16 },
+    { id: 'combo_king', name: 'Flow State', desc: 'Chain a 6-hit combo in live combat.', reward: 16 },
+    { id: 'shogun_rank', name: 'Shogun Style', desc: 'Achieve Style Rank S or AVATAR in a match.', reward: 20 },
+    { id: 'executioner', name: 'Final Stroke', desc: 'Finish an opponent with an Elemental Execution.', reward: 15 },
+    { id: 'brazier_surge', name: 'Shrine Spark', desc: 'Shatter an Arena Brazier to claim Elemental Surge.', reward: 12 },
+    { id: 'tower_5', name: 'Tower Climber', desc: 'Reach Wave 5 in the Shadow Tower.', reward: 20 },
+    { id: 'tower_10', name: 'Tower Warlord', desc: 'Reach Wave 10 in the Shadow Tower.', reward: 35 },
+    { id: 'arsenal_3', name: 'Forged Steel', desc: 'Own 3 or more Armory weapons.', reward: 18 },
+    { id: 'arsenal_all', name: 'Grand Arsenal', desc: 'Collect all 12 Armory weapons.', reward: 50 },
+    { id: 'mastery_5', name: 'True Disciple', desc: 'Reach Mastery Lv.5 with any Element.', reward: 20 },
+    { id: 'dojo_3', name: 'Scroll Scholar', desc: 'Complete 3 Elemental Dojo Combo Trials.', reward: 22 },
+    { id: 'wifi_rival', name: 'Local Rival', desc: 'Win a 2-Player Wi-Fi Duet match.', reward: 20 }
   ];
   function unlockAchievement(id) {
     if (!id || PROG.achievements.includes(id)) return null;
@@ -2522,15 +2522,15 @@
   }
 
   const DAILY_CHAL_POOL = [
-    { id: 'dc_wins', type: 'win', target: 2, label: 'Win 2 Matches', reward: 40 },
-    { id: 'dc_story', type: 'story', target: 1, label: 'Clear 1 Story Bout', reward: 35 },
-    { id: 'dc_parry', type: 'parry', target: 3, label: 'Land 3 Perfect Parries', reward: 45 },
-    { id: 'dc_sub', type: 'sub', target: 2, label: 'Use Advanced Sub-Bend 2x', reward: 35 },
-    { id: 'dc_ult', type: 'ult', target: 1, label: 'Unleash 1 Ultimate Art', reward: 35 },
-    { id: 'dc_tower', type: 'tower', target: 1, label: 'Clear 1 Shadow Tower Wave', reward: 40 },
-    { id: 'dc_combo', type: 'combo4', target: 2, label: 'Land 2 Combos of 4+ Hits', reward: 40 }
+    { id: 'dc_wins', type: 'win', target: 2, label: 'Win 2 Matches', reward: 18 },
+    { id: 'dc_story', type: 'story', target: 1, label: 'Clear 1 Story Bout', reward: 16 },
+    { id: 'dc_parry', type: 'parry', target: 3, label: 'Land 3 Perfect Parries', reward: 22 },
+    { id: 'dc_sub', type: 'sub', target: 2, label: 'Use Advanced Sub-Bend 2x', reward: 16 },
+    { id: 'dc_ult', type: 'ult', target: 1, label: 'Unleash 1 Ultimate Art', reward: 16 },
+    { id: 'dc_tower', type: 'tower', target: 1, label: 'Clear 1 Shadow Tower Wave', reward: 20 },
+    { id: 'dc_combo', type: 'combo4', target: 2, label: 'Land 2 Combos of 4+ Hits', reward: 20 }
   ];
-  const DAILY_CHEST_REWARDS = [25, 35, 45, 55, 65, 80, 120];
+  const DAILY_CHEST_REWARDS = [10, 14, 18, 22, 28, 35, 50];
   function getTodayKey() { return new Date().toISOString().slice(0, 10); }
   function syncDailyState() {
     const today = getTodayKey();
@@ -2636,27 +2636,45 @@
       const mn = minions[safeBout];
       const role = WARRIOR_ROLES[safeBout] || WARRIOR_ROLES[0];
       const isFinalLegion = Boolean(st.isFinal);
-      // Steep progressive scaling: each Warrior gets harder within a realm, AND each Tribe gets much stronger than the previous!
+      // Brutal progressive scaling: Warriors escalate steeply from 1 -> 5 AND every Tribe is significantly deadlier than the previous!
       const boutProg = safeBout / 4; // 0.0 -> 1.0
-      const hpFrac = isFinalLegion
-        ? (0.94 + boutProg * 0.16)
-        : (0.78 + boutProg * 0.24 + realmTier * 0.14);
-      const dmgFrac = isFinalLegion
-        ? (0.94 + boutProg * 0.14)
-        : (0.80 + boutProg * 0.22 + realmTier * 0.16);
-      const scaleAi = (v, boost, floor, cap) => Math.max(floor, Math.min(cap, Number((v * (isFinalLegion ? (0.94 + boutProg * 0.10) : (0.82 + boutProg * 0.22)) + boost).toFixed(2))));
+      const roleHpMod = role.id === 'scout' ? 0.95 : (role.id === 'enforcer' ? 1.12 : 1.0);
+      const roleDmgMod = role.id === 'ambush' ? 1.10 : (role.id === 'guardian' ? 1.06 : 1.0);
+      const rawHp = isFinalLegion
+        ? (2.55 + boutProg * 0.48)
+        : ((0.98 + realmTier * 1.38 + boutProg * (0.28 + realmTier * 0.22)) * roleHpMod);
+      const rawDmg = isFinalLegion
+        ? (2.38 + boutProg * 0.44)
+        : ((0.94 + realmTier * 1.24 + boutProg * (0.24 + realmTier * 0.18)) * roleDmgMod);
+      const rawDef = isFinalLegion
+        ? (1.68 + boutProg * 0.18)
+        : (1.04 + realmTier * 0.62 + boutProg * 0.12);
+      const rawMagGain = isFinalLegion
+        ? (1.92 + boutProg * 0.26)
+        : (1.18 + realmTier * 0.72 + boutProg * 0.20);
+      const clamp01 = (v, lo, hi) => Number(Math.max(lo, Math.min(hi, v)).toFixed(2));
       const mAi = {
         ...st.ai,
-        react: Math.max(5, Math.min(20, Math.round(st.ai.react - 4 - realmTier * 6 + (isFinalLegion ? (3 - safeBout) : (6 - safeBout * 1.3))))),
-        guard: scaleAi(st.ai.guard, 0.08 + realmTier * 0.10, 0.28, 0.88),
-        parry: scaleAi(st.ai.parry, 0.04 + realmTier * 0.08, 0.06, 0.56),
-        agg: scaleAi(st.ai.agg, 0.16 + realmTier * 0.12 + (role.id === 'scout' ? 0.08 : 0), 0.48, 0.94),
-        combo: scaleAi(st.ai.combo, 0.14 + realmTier * 0.12, 0.36, 0.92),
-        mag: scaleAi(st.ai.mag, 0.10 + realmTier * 0.12, 0.34, 0.92),
-        punish: scaleAi(st.ai.punish, 0.12 + realmTier * 0.12, 0.30, 0.90),
-        quickBend: scaleAi(st.ai.quickBend, 0.08 + realmTier * 0.12, 0.16, 0.82),
-        superCancel: isFinalLegion ? scaleAi(st.ai.superCancel, 0.12, 0.35, 0.65) : (safeBout >= 2 ? scaleAi(st.ai.superCancel, 0.08 + realmTier * 0.10, 0.10, 0.48) : 0),
-        kdPause: Math.max(4, Math.round(st.ai.kdPause * 0.55) + (isFinalLegion ? Math.max(0, 3 - safeBout) : Math.max(0, 5 - safeBout)))
+        react: isFinalLegion
+          ? Math.max(3, Math.round(4 - boutProg * 1.2))
+          : Math.max(3, Math.round(9 - realmTier * 5.2 - boutProg * 2.5)),
+        guard: clamp01((isFinalLegion ? 0.78 : 0.38) + boutProg * 0.20 + realmTier * 0.28, 0.36, 0.88),
+        parry: clamp01((isFinalLegion ? 0.46 : 0.12) + boutProg * 0.14 + realmTier * 0.30, 0.12, 0.60),
+        agg: clamp01((isFinalLegion ? 0.91 : 0.68) + boutProg * 0.14 + realmTier * 0.16 + (role.id === 'scout' ? 0.05 : 0), 0.68, 0.96),
+        combo: clamp01((isFinalLegion ? 0.88 : 0.58) + boutProg * 0.18 + realmTier * 0.20, 0.56, 0.95),
+        thr: clamp01((isFinalLegion ? 0.62 : 0.32) + boutProg * 0.14 + realmTier * 0.22, 0.30, 0.74),
+        mag: clamp01((isFinalLegion ? 0.88 : 0.58) + boutProg * 0.18 + realmTier * 0.22, 0.56, 0.96),
+        punish: clamp01((isFinalLegion ? 0.84 : 0.52) + boutProg * 0.18 + realmTier * 0.24, 0.50, 0.94),
+        antiAir: clamp01((isFinalLegion ? 0.80 : 0.44) + boutProg * 0.16 + realmTier * 0.28, 0.42, 0.88),
+        adapt: clamp01((isFinalLegion ? 0.78 : 0.40) + boutProg * 0.16 + realmTier * 0.28, 0.38, 0.86),
+        evade: clamp01((isFinalLegion ? 0.70 : 0.36) + boutProg * 0.16 + realmTier * 0.24, 0.34, 0.80),
+        quickBend: clamp01((isFinalLegion ? 0.82 : 0.44) + boutProg * 0.20 + realmTier * 0.28, 0.42, 0.92),
+        subBend: clamp01((isFinalLegion ? 0.78 : 0.34) + boutProg * 0.22 + realmTier * 0.34, 0.32, 0.88),
+        superCancel: clamp01((isFinalLegion ? 0.58 : 0.18) + boutProg * 0.18 + realmTier * 0.32, 0.16, 0.70),
+        reflect: clamp01((isFinalLegion ? 0.56 : 0.24) + boutProg * 0.14 + realmTier * 0.24, 0.22, 0.68),
+        wallJuggle: clamp01((isFinalLegion ? 0.78 : 0.44) + boutProg * 0.18 + realmTier * 0.26, 0.42, 0.86),
+        kdPause: isFinalLegion ? 0 : Math.max(0, Math.round(5 - boutProg * 3 - realmTier * 5)),
+        brutalWarrior: true
       };
       const guardianDialogue = safeBout === 4 ? [
         { who: mn.name, line: `${role.taunt} Best me, and ${st.title} awaits beyond these gates.` },
@@ -2682,11 +2700,11 @@
         gear: mn.gear || 'none',
         bossScale: isFinalLegion ? 1.05 : (role.id === 'enforcer' ? 1.04 : 1.0),
         bossRegalia: isFinalLegion ? 'eclipse_general' : '',
-        hpMult: Number((st.hpMult * hpFrac * (role.id === 'scout' ? 0.92 : role.id === 'enforcer' ? 1.08 : 1.0)).toFixed(2)),
-        dmgMult: Number((st.dmgMult * dmgFrac * (role.id === 'ambush' ? 1.08 : 1.0)).toFixed(2)),
-        defMult: Number((1 + (st.defMult - 1) * hpFrac + realmTier * 0.14).toFixed(2)),
-        magicGain: Number((st.magicGain * (0.90 + boutProg * 0.18)).toFixed(2)),
-        bounty: Math.round(32 + st.id * 10 + safeBout * 7 + (isFinalLegion ? 28 : 0)),
+        hpMult: Number(rawHp.toFixed(2)),
+        dmgMult: Number(rawDmg.toFixed(2)),
+        defMult: Number(rawDef.toFixed(2)),
+        magicGain: Number(rawMagGain.toFixed(2)),
+        bounty: Math.round(14 + st.id * 5 + safeBout * 3 + (isFinalLegion ? 14 : 0)),
         ruleId: role.id === 'enforcer' ? 'enforcer_armor' : (role.id === 'hazard' ? st.ruleId : ''),
         ruleName: role.id === 'enforcer' ? 'Heavy Poise Armor' : (role.id === 'hazard' ? st.ruleName : ''),
         hazardActive: role.id === 'hazard',
@@ -2698,19 +2716,28 @@
         ai: mAi
       };
     }
-    // REALM GRANDMASTERS & SHADOW AVATAR: Way more aggressive, sharper reactions, stronger stats scaling up every realm!
+    // REALM GRANDMASTERS & SHADOW AVATAR: Unpitiful, merciless, impatient, violent, extreme power usage, zero knockdown mercy!
+    const clampB = (v, hi) => Number(Math.min(hi, v).toFixed(2));
     const bossAi = {
       ...st.ai,
-      react: Math.max(4, Math.round(st.ai.react * 0.56) - Math.floor(st.id * 0.35)),
-      guard: Math.min(0.92, Number((st.ai.guard + 0.14 + realmTier * 0.12).toFixed(2))),
-      parry: Math.min(0.68, Number((st.ai.parry + 0.10 + realmTier * 0.12).toFixed(2))),
-      agg: Math.min(0.97, Number((st.ai.agg + 0.24 + realmTier * 0.14).toFixed(2))),
-      combo: Math.min(0.96, Number((st.ai.combo + 0.22 + realmTier * 0.14).toFixed(2))),
-      mag: Math.min(0.95, Number((st.ai.mag + 0.18 + realmTier * 0.14).toFixed(2))),
-      punish: Math.min(0.94, Number((st.ai.punish + 0.20 + realmTier * 0.14).toFixed(2))),
-      quickBend: Math.min(0.88, Number((st.ai.quickBend + 0.18 + realmTier * 0.16).toFixed(2))),
-      superCancel: Math.min(0.75, Number(((st.ai.superCancel || 0.12) + 0.16 + realmTier * 0.18).toFixed(2))),
-      kdPause: Math.max(3, Math.round(st.ai.kdPause * 0.38))
+      react: Math.max(2, Math.round(5 - realmTier * 3)),
+      guard: clampB(0.62 + realmTier * 0.30, 0.92),
+      parry: clampB(0.28 + realmTier * 0.44, 0.72),
+      agg: clampB(0.88 + realmTier * 0.11, 0.99),
+      combo: clampB(0.82 + realmTier * 0.16, 0.98),
+      thr: clampB(0.46 + realmTier * 0.36, 0.82),
+      mag: clampB(0.84 + realmTier * 0.15, 0.99),
+      punish: clampB(0.76 + realmTier * 0.22, 0.98),
+      antiAir: clampB(0.68 + realmTier * 0.27, 0.95),
+      adapt: clampB(0.66 + realmTier * 0.28, 0.94),
+      evade: clampB(0.54 + realmTier * 0.34, 0.88),
+      quickBend: clampB(0.72 + realmTier * 0.24, 0.96),
+      subBend: clampB(0.68 + realmTier * 0.27, 0.95),
+      superCancel: clampB(0.46 + realmTier * 0.42, 0.88),
+      reflect: clampB(0.48 + realmTier * 0.34, 0.82),
+      wallJuggle: clampB(0.72 + realmTier * 0.24, 0.96),
+      kdPause: 0,
+      brutalBoss: true
     };
     return {
       ...st,
@@ -2720,11 +2747,11 @@
       isRealmBoss: true,
       isFinalLegion: false,
       toWin: 3,
-      hpMult: Number((st.hpMult * (1.14 + realmTier * 0.22)).toFixed(2)),
-      dmgMult: Number((st.dmgMult * (1.14 + realmTier * 0.22)).toFixed(2)),
-      defMult: Number((st.defMult + 0.08 + realmTier * 0.18).toFixed(2)),
-      magicGain: Number((st.magicGain * (1.12 + realmTier * 0.12)).toFixed(2)),
-      bounty: Math.round(75 + st.id * 20 + (st.isFinal ? 120 : 0)),
+      hpMult: Number((1.48 + realmTier * 1.95 + (st.isFinal ? 0.35 : 0)).toFixed(2)),
+      dmgMult: Number((1.32 + realmTier * 1.48 + (st.isFinal ? 0.28 : 0)).toFixed(2)),
+      defMult: Number((1.16 + realmTier * 0.72 + (st.isFinal ? 0.14 : 0)).toFixed(2)),
+      magicGain: Number((1.55 + realmTier * 0.95 + (st.isFinal ? 0.35 : 0)).toFixed(2)),
+      bounty: Math.round(35 + st.id * 11 + (st.isFinal ? 60 : 0)),
       hazardActive: true,
       weapon: 'default',
       ai: bossAi
@@ -3079,7 +3106,7 @@
     if (match.tutorialStep >= TUTORIAL_STEPS.length) {
       match.tutorialDone = true;
       let sub = 'ALL 4 BASICS MASTERED';
-      if (!PROG.dojoLessonDone) { PROG.dojoLessonDone = true; PROG.coins += 100; saveProg(); sub = '+100 BONUS COINS EARNED'; }
+      if (!PROG.dojoLessonDone) { PROG.dojoLessonDone = true; PROG.coins += 40; saveProg(); sub = '+40 BONUS COINS EARNED'; }
       showBanner('DOJO LESSON COMPLETE!', sub, '#fde047', 110, true);
     } else {
       pushCallout('STEP COMPLETE!', '#4ade80', p1.x, p1.y - 210);
@@ -3121,7 +3148,7 @@
       let bonus = 0;
       if (!PROG.dojoTrialsDone.includes(elId)) {
         PROG.dojoTrialsDone.push(elId);
-        bonus = 45;
+        bonus = 20;
         PROG.coins += bonus;
         awardXpAndMastery(elId, 60, 80);
         if (PROG.dojoTrialsDone.length >= 3) unlockAchievement('dojo_3');
@@ -3233,6 +3260,18 @@
     }
     resetFighter(p1, false); resetFighter(p2, match.mode === 'endless');
     p1.brazierBuffF = 0; p2.brazierBuffF = 0;
+    if (match.mode === 'campaign' && match.boss) {
+      const rTier = (match.boss.stageId || 0) / 12;
+      if (match.boss.isRealmBoss || !match.boss.isMinion) {
+        const startMag = match.boss.isFinal
+          ? (match.round >= 2 ? 68 : 42)
+          : Math.round((match.round >= 2 ? 42 : 24) + rTier * 26);
+        p2.magic = Math.max(p2.magic, Math.min(85, startMag));
+      } else if (match.boss.isMinion) {
+        const wMag = Math.round(12 + (match.boss.boutIdx || 0) * 5 + rTier * 24);
+        p2.magic = Math.max(p2.magic, Math.min(55, wMag));
+      }
+    }
     bendingWaves = []; hazards = []; particles = []; ghosts = []; droppedWeapons = []; rockWalls = []; decoyClones = [];
     if (FX3D) FX3D.clearTransients();
     braziers = [
@@ -5361,10 +5400,21 @@
     if (match.theftBeamF > 0) match.theftBeamF--;
     if (!canFight || !match.boss || p2.state === 'ko' || p2.state === 'victory') return;
     p2.bossTimer++;
-    // Realm Grandmaster & Shadow Avatar Phase-2 Awakening ("Eclipse Surge") at 35% HP (or <45% from Round 2+)!
-    if (!match.boss.isMinion && !p2.phase2Used && p2.hp > 0 && (p2.hp / p2.maxHp <= 0.35 || (p2.hp / p2.maxHp < 0.45 && (match.round >= 2 || match.p1W >= 1)))) {
+    // Relentless elemental power surge for Story Mode enemies so Warriors & Grandmasters constantly unleash powers!
+    if (match.mode === 'campaign' && !p2.statuses.chilock) {
+      const rTier = (match.boss.stageId || 0) / 12;
+      if (match.boss.isRealmBoss || !match.boss.isMinion) {
+        const baseSurge = (0.13 + rTier * 0.11 + (match.boss.isFinal ? 0.04 : 0)) * (p2.phase2 ? 1.45 : 1.0);
+        p2.magic = Math.min(100, p2.magic + baseSurge);
+      } else if (match.boss.isMinion) {
+        const wSurge = 0.055 + rTier * 0.055 + (match.boss.boutIdx || 0) * 0.008;
+        p2.magic = Math.min(100, p2.magic + wSurge);
+      }
+    }
+    // Realm Grandmaster & Shadow Avatar Phase-2 Awakening ("Eclipse Surge") at <=45% HP (or <52% from Round 2+)!
+    if (!match.boss.isMinion && !p2.phase2Used && p2.hp > 0 && (p2.hp / p2.maxHp <= 0.45 || (p2.hp / p2.maxHp < 0.52 && (match.round >= 2 || match.p1W >= 1)))) {
       p2.phase2 = true; p2.phase2Used = true; p2.inv = 28; p2.avatarFlash = 48;
-      p2.poise = p2.maxPoise; p2.magic = Math.min(100, p2.magic + 55);
+      p2.poise = p2.maxPoise; p2.magic = Math.min(100, p2.magic + 70);
       p1.vx = (p1.x >= p2.x ? 1 : -1) * 18;
       match.awakening = {
         f: 48, max: 48,
@@ -5567,19 +5617,24 @@
       pressBtn(p2, 'evade'); return;
     }
 
-    // 2) Multi-hit Combo Chaining & High-Dan Super-Cancel / Quick-Bend Cancel
+    // 2) Multi-hit Combo Chaining & High-Dan Super-Cancel / Sub-Bend Cancel / Quick-Bend Cancel
     if (p2.state === 'attack' && p2.move) {
-      if (p2.hitDone && p2.moveId !== 'magic_cast' && p2.moveId !== 'quick_bend' && p2.magic >= 100 && p2.sf === p2.ms + 2 && Math.random() < (cfg.superCancel || 0)) {
+      const notArt = p2.moveId !== 'magic_cast' && p2.moveId !== 'quick_bend' && p2.moveId !== 'sub_bend';
+      if (p2.hitDone && notArt && p2.magic >= 100 && p2.sf === p2.ms + 2 && Math.random() < (cfg.superCancel || 0) * (p2.phase2 ? 1.25 : 1.0)) {
         const pick = Math.random();
         setDir(p2, pick < 0.34 ? 0 : toP1, pick < 0.34 ? -1 : pick < 0.68 ? 1 : 0);
         pressBtn(p2, 'magic'); return;
       }
-      if (p2.hitDone && p2.moveId !== 'magic_cast' && p2.moveId !== 'quick_bend' && p2.magic >= 35 && p2.magic < 100 && p2.sf === p2.ms + 2 && Math.random() < (cfg.quickBend || 0) * 0.45) {
+      if (p2.hitDone && notArt && p2.magic >= 45 && p2.sf === p2.ms + 2 && Math.random() < (cfg.subBend || (cfg.superCancel || 0) * 0.7) * (cfg.brutalBoss ? 0.82 : 0.48)) {
+        setDir(p2, toP1, 0);
+        pressBtn(p2, 'subbend'); return;
+      }
+      if (p2.hitDone && notArt && p2.magic >= 35 && p2.magic < 100 && p2.sf === p2.ms + 2 && Math.random() < (cfg.quickBend || 0) * (cfg.brutalBoss ? 0.72 : 0.52)) {
         const pickDir = sty.qbBias[Math.floor(Math.random() * sty.qbBias.length)];
         setDir(p2, pickDir === 'fwd' ? toP1 : pickDir === 'back' ? away : 0, pickDir === 'up' ? -1 : pickDir === 'down' ? 1 : 0);
         pressBtn(p2, 'magic'); return;
       }
-      if (p2.move.next && p2.sf === p2.move.cw + 1 && Math.random() < cfg.combo && dist < 195) {
+      if (p2.move.next && p2.sf === p2.move.cw + 1 && Math.random() < cfg.combo && dist < 210) {
         pressBtn(p2, p2.move.wep ? 'weapon' : p2.move.leg ? 'kick' : 'punch'); return;
       }
     }
@@ -5595,17 +5650,17 @@
     if (threatWave && aiCd <= 6) {
       // Master Volt uses Iroh Lightning Redirection; Master Umbra Eclipse-Swaps behind projectiles; Master Terra raises Stone Wall!
       if (p2.el.id === 'lightning' && p2.magic >= 35 && Math.random() < (cfg.reflect || 0.35) + 0.25) {
-        setDir(p2, toP1, 0); pressBtn(p2, 'magic'); aiCd = Math.max(6, cfg.react); return;
+        setDir(p2, toP1, 0); pressBtn(p2, 'magic'); aiCd = Math.max(4, cfg.react); return;
       }
       if (p2.el.id === 'shadow' && p2.magic >= 35 && Math.random() < (cfg.evade || 0.35) + 0.2) {
-        setDir(p2, toP1, 0); pressBtn(p2, 'magic'); aiCd = Math.max(6, cfg.react); return;
+        setDir(p2, toP1, 0); pressBtn(p2, 'magic'); aiCd = Math.max(4, cfg.react); return;
       }
       if (p2.el.id === 'earth' && p2.magic >= 35 && rockWalls.length === 0 && Math.random() < 0.65) {
-        setDir(p2, away, 0); pressBtn(p2, 'magic'); aiCd = Math.max(8, cfg.react); return;
+        setDir(p2, away, 0); pressBtn(p2, 'magic'); aiCd = Math.max(6, cfg.react); return;
       }
       if (Math.random() < (cfg.reflect || 0)) {
         p2.guardFrame = simFrame;
-        aiGuard = 10; setDir(p2, away, 0); aiCd = Math.max(4, Math.round(cfg.react * 0.7));
+        aiGuard = 10; setDir(p2, away, 0); aiCd = Math.max(3, Math.round(cfg.react * 0.6));
         return;
       } else if (Math.random() < (cfg.evade || 0)) {
         setDir(p2, toP1, 0); pressBtn(p2, 'evade'); aiCd = cfg.react; return;
@@ -5616,77 +5671,99 @@
       if (Math.random() < cfg.guard) {
         if (Math.random() < (cfg.parry || 0)) p2.guardFrame = simFrame;
         const blockLow = p1.move.h === 'low' && !p1.move.overhead;
-        aiGuard = 14; setDir(p2, away, blockLow ? 1 : 0); aiCd = Math.max(3, Math.round(cfg.react * 0.7));
+        aiGuard = cfg.brutalBoss ? 10 : 13; setDir(p2, away, blockLow ? 1 : 0); aiCd = Math.max(2, Math.round(cfg.react * 0.6));
         return;
       } else if (Math.random() < (cfg.evade || 0) * 0.45) {
-        setDir(p2, away, 0); pressBtn(p2, 'evade'); aiCd = cfg.react; return;
+        setDir(p2, cfg.brutalBoss ? toP1 : away, 0); pressBtn(p2, 'evade'); aiCd = cfg.react; return;
       }
     }
 
     // 4) Wall-Splat Follow-Up Juggle & Cryo-Shatter Execution!
-    if (p1.frozenPrisonF > 0 && dist < 240) {
+    if (p1.frozenPrisonF > 0 && dist < 260) {
       // Master Frost (or any Ice boss) aggressively smashes Cryo-Frozen players for CRYO SHATTER!
       if (dist > p2.el.reach + 20) { setDir(p2, toP1, 0); return; }
       setDir(p2, toP1, 0); pressBtn(p2, 'weapon');
-      aiCd = Math.max(5, Math.round(cfg.react * 0.5));
+      aiCd = Math.max(3, Math.round(cfg.react * 0.45));
       return;
     }
-    if (p1.wallSplatted && p1.state === 'hitstun' && dist < 175 && Math.random() < (cfg.wallJuggle || 0)) {
+    if (p1.wallSplatted && p1.state === 'hitstun' && dist < 185 && Math.random() < (cfg.wallJuggle || 0)) {
       setDir(p2, 0, -1);
       pressBtn(p2, dist < 110 ? 'punch' : 'weapon');
-      aiCd = Math.max(5, Math.round(cfg.react * 0.6));
+      aiCd = Math.max(3, Math.round(cfg.react * 0.5));
       return;
     }
 
+    // Knockdown behavior: gentle pause ONLY if kdPause > 0; brutal Grandmasters & elite Warriors rush in with ZERO mercy!
     if ((p1.state === 'grounded' || p1.state === 'knockdown_air') && cfg.kdPause > 0 && p1.sf < cfg.kdPause) {
       setDir(p2, dist < 160 ? away : 0, 0);
       return;
     }
-    if (aiCd > 0) { aiCd--; setDir(p2, aiDir, 0); return; }
-    aiCd = cfg.react + Math.floor(Math.random() * Math.max(3, Math.round(cfg.react * 0.6)));
+    if ((p1.state === 'grounded' || p1.state === 'knockdown_air') && (cfg.brutalBoss || cfg.kdPause === 0)) {
+      if (dist > 155) {
+        if (p2.magic >= 45 && dist < 380 && Math.random() < (cfg.brutalBoss ? 0.14 : 0.06)) {
+          setDir(p2, toP1, 0); pressBtn(p2, 'subbend'); aiCd = Math.max(3, cfg.react); return;
+        }
+        setDir(p2, toP1, 0);
+        if (dist > 235 && Math.random() < 0.25) pressBtn(p2, 'evade');
+        return;
+      }
+    }
+    if (aiCd > 0) { aiCd--; setDir(p2, cfg.brutalBoss ? toP1 : aiDir, 0); return; }
+    const baseCd = cfg.brutalBoss
+      ? Math.max(1, Math.round(cfg.react * (p2.phase2 ? 0.55 : 0.78)))
+      : (cfg.brutalWarrior ? Math.max(2, Math.round(cfg.react * 0.88)) : cfg.react);
+    aiCd = baseCd + Math.floor(Math.random() * Math.max(2, Math.round(baseCd * (cfg.brutalBoss ? 0.32 : 0.52))));
 
     // 4b) Element-Specific Archetype Tactics (Mizu Octopus/Heal, Zephyr Wall-Jump/Scooter, Terra Wall!)
     if (p2.el.id === 'water') {
-      if (p2.octopusGrabReady && dist < 215 && Math.random() < 0.75) { setDir(p2, toP1, 0); pressBtn(p2, 'weapon'); return; }
-      if (p2.hp / p2.maxHp < 0.48 && dist > 235 && p2.magic >= 35 && Math.random() < 0.48) { setDir(p2, away, 0); pressBtn(p2, 'magic'); return; }
+      if (p2.octopusGrabReady && dist < 215 && Math.random() < 0.80) { setDir(p2, toP1, 0); pressBtn(p2, 'weapon'); return; }
+      if (p2.hp / p2.maxHp < 0.48 && dist > 235 && p2.magic >= 35 && Math.random() < 0.50) { setDir(p2, away, 0); pressBtn(p2, 'magic'); return; }
     } else if (p2.el.id === 'air') {
       if ((p2.x < ARENA_L + 105 || p2.x > ARENA_R - 105) && Math.random() < 0.58) { setDir(p2, away, -1); return; }
-      if (dist > 220 && p2.magic >= 35 && p2.airScooterF <= 0 && Math.random() < 0.45) { setDir(p2, toP1, 0); pressBtn(p2, 'magic'); return; }
-    } else if (p2.el.id === 'earth' && dist > 250 && p2.magic >= 35 && rockWalls.length === 0 && Math.random() < 0.38) {
+      if (dist > 220 && p2.magic >= 35 && p2.airScooterF <= 0 && Math.random() < 0.50) { setDir(p2, toP1, 0); pressBtn(p2, 'magic'); return; }
+    } else if (p2.el.id === 'earth' && dist > 250 && p2.magic >= 35 && rockWalls.length === 0 && Math.random() < 0.42) {
       setDir(p2, away, 0); pressBtn(p2, 'magic'); return;
     }
 
     // 5) Anti-Air Reflex
-    if (p1.y < GROUND_Y - 46 && dist < 180 && Math.random() < (cfg.antiAir || 0.3)) {
-      if (p2.magic >= 100 && Math.random() < 0.45) { setDir(p2, 0, -1); pressBtn(p2, 'magic'); }
+    if (p1.y < GROUND_Y - 46 && dist < 195 && Math.random() < (cfg.antiAir || 0.3)) {
+      if (p2.magic >= 100 && Math.random() < (cfg.brutalBoss ? 0.72 : 0.48)) { setDir(p2, 0, -1); pressBtn(p2, 'magic'); }
+      else if (p2.magic >= 45 && Math.random() < (cfg.brutalBoss ? 0.55 : 0.25)) { setDir(p2, toP1, 0); pressBtn(p2, 'subbend'); }
       else if (dist < 115) { setDir(p2, 0, -1); pressBtn(p2, 'punch'); }
       else { setDir(p2, away, -1); pressBtn(p2, 'kick'); }
       return;
     }
 
     // 6) Whiff Punishing
-    if (p1.state === 'attack' && p1.move && p1.sf >= p1.ms + p1.ma && dist < p2.el.reach + 65 && Math.random() < cfg.punish) {
+    if (p1.state === 'attack' && p1.move && p1.sf >= p1.ms + p1.ma && dist < p2.el.reach + 80 && Math.random() < cfg.punish) {
+      if (cfg.brutalBoss && p2.magic >= 100 && Math.random() < 0.55) { setDir(p2, toP1, 0); pressBtn(p2, 'magic'); return; }
+      if (cfg.brutalBoss && p2.magic >= 45 && Math.random() < 0.45) { setDir(p2, toP1, 0); pressBtn(p2, 'subbend'); return; }
       setDir(p2, toP1, 0);
       pressBtn(p2, dist < 110 ? 'punch' : 'weapon');
       return;
     }
 
-    // 7) 100% Ultimate Art, Secret Sub-Bending Art (45%), OR 35% Element-Authentic Quick-Bend!
-    if (p2.magic >= 100 && dist > 95 && dist < 500 && Math.random() < cfg.mag * 0.62) {
+    // 7) 100% Ultimate Art, Compendium Advanced Sub-Bend (45%), OR 35% Element-Authentic Quick-Bend!
+    // Merciless Grandmasters & brutal Warriors NEVER hold back their extreme elemental powers at any range!
+    const ultChance = cfg.mag * (cfg.brutalBoss ? (p2.phase2 ? 0.96 : 0.88) : (cfg.brutalWarrior ? 0.78 : 0.62));
+    if (p2.magic >= 100 && dist < 560 && (cfg.brutalBoss || cfg.brutalWarrior || dist > 95) && Math.random() < ultChance) {
       const [w0, w1] = sty.magStyle;
       const pick = Math.random();
       if (pick < w0) setDir(p2, toP1, 0);
       else if (pick < w0 + w1) setDir(p2, 0, -1);
-      else if (dist < 420) setDir(p2, 0, 1);
+      else if (dist < 440) setDir(p2, 0, 1);
       else setDir(p2, toP1, 0);
       pressBtn(p2, 'magic'); return;
     }
-    if (p2.magic >= 45 && dist > 95 && dist < 440 && Math.random() < (cfg.quickBend || 0.15) * (p2.phase2 ? 0.52 : 0.26)) {
+    const subChance = (cfg.subBend !== undefined ? cfg.subBend : (cfg.quickBend || 0.15) * 0.55)
+      * (cfg.brutalBoss ? (p2.phase2 ? 0.95 : 0.84) : (cfg.brutalWarrior ? 0.68 : (p2.phase2 ? 0.52 : 0.30)));
+    if (p2.magic >= 45 && dist < 480 && (cfg.brutalBoss || cfg.brutalWarrior || dist > 95) && Math.random() < subChance) {
       setDir(p2, toP1, 0);
       pressBtn(p2, 'subbend');
       return;
     }
-    if (p2.magic >= 35 && p2.magic < 100 && dist > 85 && dist < 440 && Math.random() < (cfg.quickBend || 0.15) * 0.52) {
+    const qbChance = (cfg.quickBend || 0.15) * (cfg.brutalBoss ? 0.82 : (cfg.brutalWarrior ? 0.68 : 0.52));
+    if (p2.magic >= 35 && p2.magic < 100 && dist > 70 && dist < 460 && Math.random() < qbChance) {
       const pickDir = sty.qbBias[Math.floor(Math.random() * sty.qbBias.length)];
       setDir(p2, pickDir === 'fwd' ? toP1 : pickDir === 'back' ? away : 0, pickDir === 'up' ? -1 : pickDir === 'down' ? 1 : 0);
       pressBtn(p2, 'magic');
@@ -5694,49 +5771,56 @@
       return;
     }
 
-    if (p1.state === 'grounded' && dist < 138 && Math.random() < cfg.agg * 0.62) { setDir(p2, 0, 1); pressBtn(p2, 'kick'); return; }
+    if (p1.state === 'grounded' && dist < 155 && Math.random() < (cfg.brutalBoss ? 0.90 : cfg.agg * 0.72)) {
+      if (cfg.brutalBoss && Math.random() < 0.45) { setDir(p2, 0, -1); pressBtn(p2, 'weapon'); }
+      else { setDir(p2, 0, 1); pressBtn(p2, 'kick'); }
+      return;
+    }
 
-    // 8) Close-Range Grapple & Mixups
-    if (dist < 94) {
+    // 8) Close-Range Grapple & Relentless Mixups (Zero passive retreat for brutal bosses!)
+    if (dist < 98) {
       const r = Math.random();
-      const throwBoost = (aiMem.blocks >= 4 && Math.random() < (cfg.adapt || 0.3)) ? 0.35 : 0;
-      if (r < cfg.thr * 0.48 + throwBoost) { setDir(p2, toP1, 0); pressBtn(p2, 'punch'); }
-      else if (r < 0.58) { setDir(p2, away, 1); pressBtn(p2, 'punch'); }
-      else if (r < 0.75) { setDir(p2, 0, -1); pressBtn(p2, 'punch'); }
-      else if (r < 0.90) { setDir(p2, 0, 0); pressBtn(p2, 'punch'); }
+      const throwBoost = (aiMem.blocks >= 3 && Math.random() < (cfg.adapt || 0.3)) ? 0.35 : 0;
+      if (r < cfg.thr * 0.50 + throwBoost) { setDir(p2, toP1, 0); pressBtn(p2, 'punch'); }
+      else if (r < 0.56) { setDir(p2, away, 1); pressBtn(p2, 'punch'); }
+      else if (r < 0.74) { setDir(p2, 0, -1); pressBtn(p2, cfg.brutalBoss ? 'weapon' : 'punch'); }
+      else if (r < 0.92 || cfg.brutalBoss) { setDir(p2, toP1, 0); pressBtn(p2, Math.random() < 0.55 ? 'weapon' : 'punch'); }
       else { aiDir = away; setDir(p2, away, 0); }
       return;
     }
 
-    // 9) Mid-Range Element Personality Footsies (Air hit-and-run jumps, Earth turtle-punish, Fire rushdown!)
-    if (p2.el.id === 'air' && dist > 140 && dist < 310 && Math.random() < sty.jump * 0.35) {
+    // 9) Mid-Range Violent Rushdown & Element Personality Footsies
+    if (p2.el.id === 'air' && dist > 140 && dist < 310 && Math.random() < sty.jump * 0.42) {
       setDir(p2, toP1, -1); return;
     }
-    if (dist < p2.el.reach + 48) {
-      if (aiMem.lows >= 4 && Math.random() < (cfg.adapt || 0.3) * 0.65) {
+    if (dist < p2.el.reach + 56) {
+      if (aiMem.lows >= 3 && Math.random() < (cfg.adapt || 0.3) * 0.72) {
         setDir(p2, 0, -1); pressBtn(p2, 'kick'); return;
       }
-      if ((p1.state === 'crouch' || p1.state === 'block_low' || aiMem.blocks >= 4) && Math.random() < (cfg.adapt || 0.3) * 0.65) {
+      if ((p1.state === 'crouch' || p1.state === 'block_low' || aiMem.blocks >= 3) && Math.random() < (cfg.adapt || 0.3) * 0.72) {
         if (Math.random() < 0.55) { setDir(p2, 0, -1); pressBtn(p2, 'weapon'); }
         else { setDir(p2, away, -1); pressBtn(p2, 'kick'); }
         return;
       }
       const r = Math.random();
-      if (r < cfg.agg * sty.wepBias * 0.95) {
+      if (r < cfg.agg * sty.wepBias * (cfg.brutalBoss ? 1.05 : 0.96)) {
         const wd = Math.random();
-        setDir(p2, wd < 0.30 ? toP1 : wd < 0.50 ? away : 0, wd > 0.74 ? 1 : (wd > 0.60 ? -1 : 0));
+        setDir(p2, wd < 0.36 ? toP1 : wd < 0.50 ? away : 0, wd > 0.74 ? 1 : (wd > 0.58 ? -1 : 0));
         pressBtn(p2, 'weapon');
-      } else if (r < cfg.agg * 0.85) {
+      } else if (r < cfg.agg * (cfg.brutalBoss ? 0.98 : 0.88)) {
         const kd = Math.random();
         if (kd < 0.28) setDir(p2, away, -1);
-        else if (kd < 0.55) setDir(p2, toP1, 1);
+        else if (kd < 0.56) setDir(p2, toP1, 1);
         else if (kd < 0.78) setDir(p2, 0, 1);
         else setDir(p2, toP1, 0);
         pressBtn(p2, 'kick');
-      } else { aiDir = dist < sty.ideal - 25 ? away : toP1; setDir(p2, aiDir, 0); }
+      } else { aiDir = (cfg.brutalBoss || dist >= sty.ideal - 25) ? toP1 : away; setDir(p2, aiDir, 0); }
       return;
     }
-    if (dist > 260 && Math.random() < sty.dash * cfg.agg) { setDir(p2, toP1, 0); pressBtn(p2, 'evade'); return; }
+    // Impatient Gap-Closing Dash for brutal Warriors & Grandmasters!
+    if (dist > (cfg.brutalBoss ? 185 : 240) && Math.random() < Math.min(0.92, sty.dash * cfg.agg * (cfg.brutalBoss ? 1.55 : 1.15))) {
+      setDir(p2, toP1, 0); pressBtn(p2, 'evade'); return;
+    }
     aiDir = toP1; setDir(p2, toP1, 0);
   }
 
@@ -7261,8 +7345,8 @@
         const clearedWave = match.endlessWave;
         if (clearedWave > PROG.endlessBest) PROG.endlessBest = clearedWave;
         const mutMult = match.mutator ? 1.5 : 1;
-        const baseWaveCoins = Math.round((35 + clearedWave * 8) * mutMult);
-        const milestoneBonus = clearedWave === 5 ? 60 : clearedWave === 10 ? 100 : clearedWave === 15 ? 150 : clearedWave === 20 ? 250 : 0;
+        const baseWaveCoins = Math.round((14 + clearedWave * 3) * mutMult);
+        const milestoneBonus = clearedWave === 5 ? 25 : clearedWave === 10 ? 45 : clearedWave === 15 ? 70 : clearedWave === 20 ? 100 : 0;
         const waveCoins = baseWaveCoins + milestoneBonus;
         PROG.coins += waveCoins;
         awardXpAndMastery(p1.el.id, 30 + clearedWave * 4, 24);
@@ -7293,7 +7377,7 @@
         return;
       } else {
         match.screen = 'match_over'; match.winner = 'p2';
-        const wavePotential = Math.round(35 + (match.endlessWave || 1) * 8);
+        const wavePotential = Math.round(14 + (match.endlessWave || 1) * 3);
         const lossCoins = Math.max(1, Math.round(wavePotential * 0.1));
         PROG.coins += lossCoins;
         awardXpAndMastery(p1.el.id, 12, 10);
@@ -7314,7 +7398,7 @@
         const winName = getFighterDisplayName(match.winner);
         const fightSec = (performance.now() - (match.matchStartMs || 0)) / 1000;
         const eligibleCoins = fightSec >= 6;
-        const wifiWinCoins = 50;
+        const wifiWinCoins = 28;
         const hostReward = !eligibleCoins ? 0 : (match.winner === 'p1' ? wifiWinCoins : Math.max(1, Math.round(wifiWinCoins * 0.1)));
         if (WIFI && WIFI.recordSessionWin) WIFI.recordSessionWin(match.winner);
         PROG.coins += hostReward;
@@ -7348,11 +7432,11 @@
         return;
       }
 
-      // Tightened, balanced coin economy: winning earns purposeful progression coins; losing earns EXACTLY 1/10th!
-      const styleBonus = ({ D: 4, C: 8, B: 14, A: 20, S: 28, AVATAR: 38 }[match.styleRank] || 0);
-      const finisherBonus = match.eclipseFinished ? 25 : 0;
-      const baseWin = (match.boss && match.mode === 'campaign') ? (match.boss.isMinion ? 30 : 48) : 42;
-      let winPotential = baseWin + Math.min(24, (match.maxComboP1 || 0) * 2) + Math.min(20, (match.headHitsP1 || 0) * 4) + styleBonus + finisherBonus;
+      // Lean coin economy: Story stays tight so Fight Mode (Quick Duel / Daily Trial / Shadow Tower) fuels Armory upgrades; losing earns EXACTLY 1/10th!
+      const styleBonus = ({ D: 2, C: 4, B: 7, A: 10, S: 14, AVATAR: 20 }[match.styleRank] || 0);
+      const finisherBonus = match.eclipseFinished ? 12 : 0;
+      const baseWin = (match.boss && match.mode === 'campaign') ? (match.boss.isMinion ? 10 : 18) : 28;
+      let winPotential = baseWin + Math.min(10, (match.maxComboP1 || 0)) + Math.min(8, (match.headHitsP1 || 0) * 2) + styleBonus + finisherBonus;
       if (match.dailyTrial || match.mutator) winPotential = Math.round(winPotential * 1.5);
 
       let showMemoryStage = null;
@@ -7370,8 +7454,8 @@
         if (st.isMinion) {
           const nextBout = (st.boutIdx || 0) + 1;
           const isFirstBout = nextBout > curProg;
-          const boutBounty = isFirstBout ? st.bounty : Math.round(st.bounty * 0.35);
-          if (st.suddenDeath && isFirstBout) chestBonus = 45 + st.stageId * 8;
+          const boutBounty = isFirstBout ? st.bounty : Math.round(st.bounty * 0.25);
+          if (st.suddenDeath && isFirstBout) chestBonus = 18 + st.stageId * 4;
           winPotential += boutBounty + chestBonus;
           if (match.winner === 'p1') {
             reward = winPotential;
@@ -7385,18 +7469,19 @@
           } else {
             reward = Math.max(1, Math.round(winPotential * 0.1));
             gauntletCur = curProg;
-            subTxt = `${match.p1W} — ${match.p2W} · +${reward} COINS (1/10 CONSOLATION) · UPGRADE IN ARMORY!`;
+            subTxt = `${match.p1W} — ${match.p2W} · +${reward} COINS (1/10) · EARN COINS IN FIGHT MODE & UPGRADE!`;
           }
         } else {
           const firstClear = !PROG.cleared.includes(stageObj.id);
-          const bossBounty = firstClear ? stageObj.bounty : Math.round(stageObj.bounty * 0.35);
+          const bossBaseBounty = typeof st.bounty === 'number' ? st.bounty : Math.round(35 + stageObj.id * 11 + (stageObj.isFinal ? 60 : 0));
+          const bossBounty = firstClear ? bossBaseBounty : Math.round(bossBaseBounty * 0.25);
           winPotential += bossBounty;
           if (match.winner === 'p1') {
             if (!PROG.realmProgress || typeof PROG.realmProgress !== 'object') PROG.realmProgress = {};
             PROG.realmProgress[st.stageId] = 6;
             gauntletCur = 6;
             const rawTrial = checkRegionalTrial(stageObj);
-            const trialBonus = rawTrial ? Math.round(rawTrial * 0.45) : 0;
+            const trialBonus = rawTrial ? Math.round(rawTrial * 0.25) : 0;
             reward = winPotential + trialBonus;
             if (firstClear) {
               PROG.cleared.push(stageObj.id);
@@ -7417,7 +7502,7 @@
           } else {
             reward = Math.max(1, Math.round(winPotential * 0.1));
             gauntletCur = curProg;
-            subTxt = `${match.p1W} — ${match.p2W} · +${reward} COINS (1/10 CONSOLATION) · FORGE STRONGER STEEL!`;
+            subTxt = `${match.p1W} — ${match.p2W} · +${reward} COINS (1/10) · GRIND FIGHT MODE & FORGE STRONGER STEEL!`;
           }
         }
       } else {
@@ -12465,10 +12550,16 @@
       if (WIFI) WIFI.onAppResume();
     }
   };
-  window.onAndroidMemoryTrim = function () {
-    particles.length = 0;
-    ghosts.length = 0;
-    releaseIdleCanvases();
+  window.onAndroidMemoryTrim = function (level) {
+    try {
+      particles.length = 0;
+      ghosts.length = 0;
+      releaseIdleCanvases();
+      if ((Number(level) || 0) >= 10 && FX3D && FX3D.setEnabled) {
+        FX3D.setEnabled(false);
+        if (settings) settings.fx3d = false;
+      }
+    } catch {}
   };
   window.addEventListener('error', (e) => {
     try { if (e && e.preventDefault) e.preventDefault(); } catch {}
@@ -13178,7 +13269,7 @@
           <div class="pill-row">
             ${rosterMode === 'duel' ? `
               <button class="pill primary" id="r-daily" style="border-color:${dailyMut.col};color:#fff6dc">DAILY TRIAL: ${dailyMut.name} (1.5× COINS)</button>
-              <button class="pill" id="r-tower" ${!(PROG.cleared.includes(0) || PROG.avatarUnlocked || PROG.sandboxUnlockAll) ? 'disabled title="Clear Realm 1 to unlock Shadow Tower"' : ''}>SHADOW TOWER ${PROG.endlessBest ? `(Best ${PROG.endlessBest})` : (!(PROG.cleared.includes(0) || PROG.avatarUnlocked || PROG.sandboxUnlockAll) ? '(Clear Realm 1)' : '')}</button>` : `<button class="pill primary" id="r-tut">${PROG.dojoLessonDone ? 'REPLAY DOJO LESSON' : 'GUIDED LESSON (+100 COINS)'}</button>`}
+              <button class="pill" id="r-tower" ${!(PROG.cleared.includes(0) || PROG.avatarUnlocked || PROG.sandboxUnlockAll) ? 'disabled title="Clear Realm 1 to unlock Shadow Tower"' : ''}>SHADOW TOWER ${PROG.endlessBest ? `(Best ${PROG.endlessBest})` : (!(PROG.cleared.includes(0) || PROG.avatarUnlocked || PROG.sandboxUnlockAll) ? '(Clear Realm 1)' : '')}</button>` : `<button class="pill primary" id="r-tut">${PROG.dojoLessonDone ? 'REPLAY DOJO LESSON' : 'GUIDED LESSON (+40 COINS)'}</button>`}
             <button class="pill" id="r-theme">Arena: ${THEMES[themeIdx].label}</button>
           </div>
           <div class="pill-row">
@@ -14707,7 +14798,7 @@
         recordSessionWin(win);
         const fightSec = (performance.now() - (match.matchStartMs || 0)) / 1000;
         const eligibleCoins = fightSec >= 6;
-        const wifiWinCoins = 50;
+        const wifiWinCoins = 28;
         const clientReward = !eligibleCoins ? 0 : (win === 'p2' ? wifiWinCoins : Math.max(1, Math.round(wifiWinCoins * 0.1)));
         PROG.coins += clientReward;
         awardXpAndMastery(p2.el.id, win === 'p2' ? 45 : 15, win === 'p2' ? 35 : 12);

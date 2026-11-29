@@ -23,8 +23,11 @@ import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
+import android.webkit.JsPromptResult;
+import android.webkit.JsResult;
 import android.webkit.JavascriptInterface;
 import android.webkit.RenderProcessGoneDetail;
+import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
@@ -59,8 +62,8 @@ public class MainActivity extends Activity {
     private class HapticBridge {
         @JavascriptInterface
         public void pulse(int ms, int amp) {
-            if (vibrator == null || !vibrator.hasVibrator()) return;
             try {
+                if (vibrator == null || !vibrator.hasVibrator()) return;
                 int dur = Math.max(8, Math.min(220, ms));
                 int strength = Math.max(20, Math.min(255, amp));
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -78,30 +81,42 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            VibratorManager vm = (VibratorManager) getSystemService(Context.VIBRATOR_MANAGER_SERVICE);
-            if (vm != null) vibrator = vm.getDefaultVibrator();
-        } else {
-            @SuppressWarnings("deprecation")
-            Vibrator v = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
-            vibrator = v;
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                VibratorManager vm = (VibratorManager) getSystemService(Context.VIBRATOR_MANAGER_SERVICE);
+                if (vm != null) vibrator = vm.getDefaultVibrator();
+            } else {
+                @SuppressWarnings("deprecation")
+                Vibrator v = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
+                vibrator = v;
+            }
+        } catch (Throwable ignored) {
+            vibrator = null;
         }
 
-        Window window = getWindow();
-        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            WindowManager.LayoutParams lp = window.getAttributes();
-            lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
-            window.setAttributes(lp);
-        }
+        try {
+            Window window = getWindow();
+            if (window != null) {
+                window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                    WindowManager.LayoutParams lp = window.getAttributes();
+                    lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+                    window.setAttributes(lp);
+                }
+            }
+        } catch (Throwable ignored) { }
 
-        // Register Android 13-15 (targetSdk 35) Predictive Back callback (L-2)
+        // Register Android 13-16 (targetSdk 35) Predictive Back callback (L-2)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            backInvokedCallback = this::handleSystemBack;
-            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
-                    OnBackInvokedDispatcher.PRIORITY_DEFAULT,
-                    backInvokedCallback
-            );
+            try {
+                backInvokedCallback = this::handleSystemBack;
+                getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                        OnBackInvokedDispatcher.PRIORITY_DEFAULT,
+                        backInvokedCallback
+                );
+            } catch (Throwable ignored) {
+                backInvokedCallback = null;
+            }
         }
 
         assetLoader = new WebViewAssetLoader.Builder()
@@ -110,96 +125,135 @@ public class MainActivity extends Activity {
 
         wifiDuelManager = new WifiDuelManager(this);
         initWebView();
-        applyImmersiveFullscreen();
+        Window w = getWindow();
+        if (w != null && w.getDecorView() != null) {
+            w.getDecorView().post(this::applyImmersiveFullscreen);
+        } else {
+            applyImmersiveFullscreen();
+        }
     }
 
     @SuppressLint("SetJavaScriptEnabled")
     private void initWebView() {
-        WebView wv = new WebView(this);
-        wv.setBackgroundColor(Color.parseColor("#0b0908"));
-        wv.setOverScrollMode(View.OVER_SCROLL_NEVER);
-        wv.setHorizontalScrollBarEnabled(false);
-        wv.setVerticalScrollBarEnabled(false);
+        try {
+            WebView wv = new WebView(this);
+            wv.setBackgroundColor(Color.parseColor("#0b0908"));
+            wv.setOverScrollMode(View.OVER_SCROLL_NEVER);
+            wv.setHorizontalScrollBarEnabled(false);
+            wv.setVerticalScrollBarEnabled(false);
 
-        WebSettings settings = wv.getSettings();
-        settings.setJavaScriptEnabled(true);
-        settings.setDomStorageEnabled(true);
-        settings.setMediaPlaybackRequiresUserGesture(false);
-        settings.setUseWideViewPort(true);
-        settings.setLoadWithOverviewMode(true);
-        settings.setBuiltInZoomControls(false);
-        settings.setDisplayZoomControls(false);
-        settings.setSupportZoom(false);
-        settings.setAllowFileAccess(false);
-        settings.setAllowContentAccess(false);
-        settings.setCacheMode(WebSettings.LOAD_DEFAULT);
+            WebSettings settings = wv.getSettings();
+            settings.setJavaScriptEnabled(true);
+            settings.setDomStorageEnabled(true);
+            settings.setMediaPlaybackRequiresUserGesture(false);
+            settings.setUseWideViewPort(true);
+            settings.setLoadWithOverviewMode(true);
+            settings.setBuiltInZoomControls(false);
+            settings.setDisplayZoomControls(false);
+            settings.setSupportZoom(false);
+            settings.setAllowFileAccess(false);
+            settings.setAllowContentAccess(false);
+            settings.setCacheMode(WebSettings.LOAD_DEFAULT);
 
-        wv.addJavascriptInterface(new HapticBridge(), "AndroidHaptics");
-        wv.addJavascriptInterface(wifiDuelManager, "AndroidWifiDuel");
-
-        wv.setWebViewClient(new WebViewClient() {
-            @Override
-            public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
-                return assetLoader.shouldInterceptRequest(request.getUrl());
+            wv.addJavascriptInterface(new HapticBridge(), "AndroidHaptics");
+            if (wifiDuelManager != null) {
+                wv.addJavascriptInterface(wifiDuelManager, "AndroidWifiDuel");
             }
 
-            @Override
-            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                Uri uri = request.getUrl();
-                return uri == null || !"appassets.androidplatform.net".equals(uri.getHost());
-            }
-
-            @Override
-            public void onPageFinished(WebView view, String url) {
-                super.onPageFinished(view, url);
-                if (renderCrashCount > 0 && SystemClock.elapsedRealtime() - lastRenderCrashAt > 30000L) {
-                    renderCrashCount = 0;
-                }
-            }
-
-            @Override
-            @android.annotation.TargetApi(Build.VERSION_CODES.O)
-            public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
-                if (view != webView) return true;
-                long now = SystemClock.elapsedRealtime();
-                if (now - lastRenderCrashAt > 60000L) {
-                    renderCrashCount = 1;
-                } else {
-                    renderCrashCount++;
-                }
-                lastRenderCrashAt = now;
-                backEvalPending = false;
-                mainHandler.removeCallbacks(backWatchdogRunnable);
-                if (wifiDuelManager != null) wifiDuelManager.disconnect();
-                detachAndDestroyWebView();
-
-                if (isFinishing() || isDestroyed()) {
+            wv.setWebChromeClient(new WebChromeClient() {
+                @Override
+                public boolean onJsAlert(WebView view, String url, String message, JsResult result) {
+                    if (result != null) result.confirm();
                     return true;
                 }
-                if (renderCrashCount <= 4) {
-                    runOnUiThread(() -> {
-                        if (!isFinishing() && !isDestroyed()) {
-                            initWebView();
-                            applyImmersiveFullscreen();
-                        }
-                    });
-                } else {
-                    // Graceful native recovery screen when WebView crashes > 4 times in succession (L-5)
-                    runOnUiThread(() -> {
-                        if (!isFinishing() && !isDestroyed()) {
-                            showRenderRecoveryFallback();
-                            applyImmersiveFullscreen();
-                        }
-                    });
-                }
-                return true;
-            }
-        });
 
-        webView = wv;
-        wifiDuelManager.attachWebView(wv);
-        setContentView(wv);
-        wv.loadUrl(ENTRY_URL);
+                @Override
+                public boolean onJsConfirm(WebView view, String url, String message, JsResult result) {
+                    if (result != null) result.cancel();
+                    return true;
+                }
+
+                @Override
+                public boolean onJsPrompt(WebView view, String url, String message, String defaultValue, JsPromptResult result) {
+                    if (result != null) result.cancel();
+                    return true;
+                }
+            });
+
+            wv.setWebViewClient(new WebViewClient() {
+                @Override
+                public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+                    try {
+                        if (assetLoader == null || request == null || request.getUrl() == null) return null;
+                        return assetLoader.shouldInterceptRequest(request.getUrl());
+                    } catch (Throwable ignored) {
+                        return null;
+                    }
+                }
+
+                @Override
+                public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                    Uri uri = request != null ? request.getUrl() : null;
+                    return uri == null || !"appassets.androidplatform.net".equals(uri.getHost());
+                }
+
+                @Override
+                public void onPageFinished(WebView view, String url) {
+                    super.onPageFinished(view, url);
+                    if (renderCrashCount > 0 && SystemClock.elapsedRealtime() - lastRenderCrashAt > 30000L) {
+                        renderCrashCount = 0;
+                    }
+                }
+
+                @Override
+                @android.annotation.TargetApi(Build.VERSION_CODES.O)
+                public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+                    if (view != webView) return true;
+                    long now = SystemClock.elapsedRealtime();
+                    if (now - lastRenderCrashAt > 60000L) {
+                        renderCrashCount = 1;
+                    } else {
+                        renderCrashCount++;
+                    }
+                    lastRenderCrashAt = now;
+                    backEvalPending = false;
+                    mainHandler.removeCallbacks(backWatchdogRunnable);
+                    if (wifiDuelManager != null) wifiDuelManager.disconnect();
+                    detachAndDestroyWebView();
+
+                    if (isFinishing() || isDestroyed()) {
+                        return true;
+                    }
+                    if (renderCrashCount <= 4) {
+                        runOnUiThread(() -> {
+                            if (!isFinishing() && !isDestroyed()) {
+                                initWebView();
+                                applyImmersiveFullscreen();
+                            }
+                        });
+                    } else {
+                        // Graceful native recovery screen when WebView crashes > 4 times in succession (L-5)
+                        runOnUiThread(() -> {
+                            if (!isFinishing() && !isDestroyed()) {
+                                showRenderRecoveryFallback();
+                                applyImmersiveFullscreen();
+                            }
+                        });
+                    }
+                    return true;
+                }
+            });
+
+            webView = wv;
+            if (wifiDuelManager != null) wifiDuelManager.attachWebView(wv);
+            setContentView(wv);
+            wv.loadUrl(ENTRY_URL);
+        } catch (Throwable t) {
+            detachAndDestroyWebView();
+            if (!isFinishing() && !isDestroyed()) {
+                showRenderRecoveryFallback();
+            }
+        }
     }
 
     private void showRenderRecoveryFallback() {
@@ -300,23 +354,29 @@ public class MainActivity extends Activity {
     }
 
     private void applyImmersiveFullscreen() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            getWindow().setDecorFitsSystemWindows(false);
-            WindowInsetsController controller = getWindow().getInsetsController();
-            if (controller != null) {
-                controller.hide(WindowInsets.Type.statusBars() | WindowInsets.Type.navigationBars());
-                controller.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+        try {
+            Window w = getWindow();
+            if (w == null) return;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                w.setDecorFitsSystemWindows(false);
+                WindowInsetsController controller = w.getInsetsController();
+                if (controller != null) {
+                    controller.hide(WindowInsets.Type.statusBars() | WindowInsets.Type.navigationBars());
+                    controller.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                }
+            } else {
+                View decor = w.getDecorView();
+                if (decor == null) return;
+                @SuppressWarnings("deprecation")
+                int flags = View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                        | View.SYSTEM_UI_FLAG_FULLSCREEN
+                        | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                        | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                        | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                        | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN;
+                decor.setSystemUiVisibility(flags);
             }
-        } else {
-            @SuppressWarnings("deprecation")
-            int flags = View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
-                    | View.SYSTEM_UI_FLAG_FULLSCREEN
-                    | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                    | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                    | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN;
-            getWindow().getDecorView().setSystemUiVisibility(flags);
-        }
+        } catch (Throwable ignored) { }
     }
 
     @Override
@@ -329,14 +389,14 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         if (webView != null) {
-            webView.onResume();
-            webView.resumeTimers();
             try {
+                webView.onResume();
+                webView.resumeTimers();
                 webView.evaluateJavascript("window.onAndroidLifecycle && window.onAndroidLifecycle('resume')", null);
             } catch (Throwable ignored) { }
         }
         if (wifiDuelManager != null) {
-            wifiDuelManager.onResume();
+            try { wifiDuelManager.onResume(); } catch (Throwable ignored) { }
         }
         applyImmersiveFullscreen();
     }
@@ -349,11 +409,13 @@ public class MainActivity extends Activity {
             } catch (Throwable ignored) { }
         }
         if (wifiDuelManager != null) {
-            wifiDuelManager.onPause();
+            try { wifiDuelManager.onPause(); } catch (Throwable ignored) { }
         }
         if (webView != null) {
-            webView.onPause();
-            webView.pauseTimers();
+            try {
+                webView.onPause();
+                webView.pauseTimers();
+            } catch (Throwable ignored) { }
         }
         super.onPause();
     }

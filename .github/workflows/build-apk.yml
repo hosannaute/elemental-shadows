@@ -57,64 +57,78 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: gradle assembleRelease --no-daemon
 
+      - name: Align, V1+V2+V3 sign, and verify release APK
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          mkdir -p out
+          BT_DIR=$(ls -1d "${ANDROID_HOME:-$ANDROID_SDK_ROOT}"/build-tools/* | sort -V | tail -n1)
+          # Strip any partial signature and produce a cleanly 4-byte aligned APK, then sign with V1+V2+V3!
+          "$BT_DIR/zipalign" -f -p 4 android/app/build/outputs/apk/release/app-release.apk out/ElementalShadows-v3.6.0-aligned.apk
+          "$BT_DIR/apksigner" sign \
+            --ks android/app/release.keystore \
+            --ks-pass "env:KEYSTORE_PASSWORD" \
+            --ks-key-alias "$KEY_ALIAS" \
+            --key-pass "env:KEY_PASSWORD" \
+            --v1-signing-enabled true \
+            --v2-signing-enabled true \
+            --v3-signing-enabled true \
+            --v4-signing-enabled false \
+            --out out/ElementalShadows-v3.6.0-android.apk \
+            out/ElementalShadows-v3.6.0-aligned.apk
+          rm -f out/ElementalShadows-v3.6.0-aligned.apk
+          ls -lh out/ElementalShadows-v3.6.0-android.apk
+          "$BT_DIR/zipalign" -c 4 out/ElementalShadows-v3.6.0-android.apk
+          "$BT_DIR/aapt2" dump badging out/ElementalShadows-v3.6.0-android.apk | head -n 12
+          VERIFY_OUT=$("$BT_DIR/apksigner" verify --verbose --print-certs out/ElementalShadows-v3.6.0-android.apk)
+          echo "$VERIFY_OUT"
+          echo "$VERIFY_OUT" | grep -q "Verified using v1 scheme (JAR signing): true"
+          echo "$VERIFY_OUT" | grep -q "Verified using v2 scheme (APK Signature Scheme v2): true"
+          echo "$VERIFY_OUT" | grep -q "Verified using v3 scheme (APK Signature Scheme v3): true"
+
       - name: Remove temporary keystore from workspace
         if: always()
         run: rm -f android/app/release.keystore
 
-      - name: Prepare & verify APK deliverable
-        run: |
-          mkdir -p out
-          cp android/app/build/outputs/apk/release/app-release.apk out/ElementalShadows-v3.5.0-android.apk
-          ls -lh out/ElementalShadows-v3.5.0-android.apk
-          BT_DIR=$(ls -1d "${ANDROID_HOME:-$ANDROID_SDK_ROOT}"/build-tools/* | sort -V | tail -n1)
-          "$BT_DIR/zipalign" -c 4 out/ElementalShadows-v3.5.0-android.apk
-          "$BT_DIR/aapt2" dump badging out/ElementalShadows-v3.5.0-android.apk | head -n 10
-          "$BT_DIR/apksigner" verify --verbose --print-certs out/ElementalShadows-v3.5.0-android.apk
-
       - name: Upload APK workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ElementalShadows-v3.5.0-android-apk
-          path: out/ElementalShadows-v3.5.0-android.apk
+          name: ElementalShadows-v3.6.0-android-apk
+          path: out/ElementalShadows-v3.6.0-android.apk
           retention-days: 90
 
       - name: Publish GitHub Release with direct APK download
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="v3.5.0-android"
+          TAG="v3.6.0-android"
           NOTES=$(cat <<'EOF'
           Standalone 100% offline Android APK of **Elemental Shadows — The Hollow Avatar**.
 
-          > **Install Note:** Signed with our **permanent release keystore** (V1 + V2 + V3 signing, same signing key as `v3.3.x` / `v3.4.0`, bumped to `versionCode 15`). Installing `v3.5.0` directly over `v3.4.0` updates cleanly in-place with zero conflicts and preserves all saved story progress, armory unlocks, and settings.
+          > **Install Note:** Signed with our **permanent release keystore** using **ALL THREE Android signature schemes (V1 + V2 + V3)**, 4-byte `zipalign` verified, and bumped to `versionCode 16` (`v3.6.0`). Updates cleanly in-place over `v3.3.x` / `v3.4.0` / `v3.5.0` with zero conflicts and preserves all saved progress.
 
-          ### What's New in v3.5.0 (Combat Overhaul, Progressive Difficulty, Shadow Portal Drop & Engagement Update)
-          - **Steeper Progressive Story Difficulty & 5 Distinct Warrior Archetypes:**
-            - Each Realm's 5 Warriors now escalate steeply from Warrior 1 to Warrior 5 and from Realm 1 through Realm 13, giving Armory weapon/enchant/upgrade progression real impact: **Scout** (swift opener), **Hazard Specialist** (elemental arena hazards), **Ambush Elite** (1-round Sudden Death + Mid-Realm Chest), **Armored Enforcer** (heavy poise armor), and **Temple Guardian** (pre-boss dialogue & final test).
-            - **Way Tougher, More Aggressive Realm Grandmasters & Phase 2 Awakening:** Realm Bosses scale sharply in aggression, speed, defense, and damage, triggering a glowing **Phase 2 Awakening** at 35% HP.
-          - **Fixed Master 3-Round Win Rule:**
-            - Realm Grandmasters & the Shadow Avatar now strictly require **3 full round wins** (Best of 5), with a duplicate-conclusion guard and full match reset on `Pause -> RESTART`.
-          - **Tightened Coin Economy & Exact 1/10th Loss Consolation:**
-            - Rebalanced victory payouts so Armory weapons and upgrades feel earned; losing any bout now awards **exact 1/10th** of the bout's win payout as consolation.
-          - **Shadow Portal Bending (Void Suck -> Overhead Sky Portal Drop -> Ground Slam):**
-            - Both Shadow's **Dimensional Rift** (`SUB-BEND`) and **Dimensional Rift Drop** (`ULTIMATE`) now open a swirling ground void portal that **sucks the opponent in**, then rips open a **second portal high above** to drop and slam them violently into the arena floor!
-          - **Shadow Avatar "Shatter the Seal!" Comeback:**
-            - Landing a **Perfect Parry** or **Guard Shatter** while your bending is stolen breaks the siphon seal once per round, restoring your bending and granting +50 energy.
-          - **Engagement, Retention & Replayability (100% Offline):**
-            - **Daily Login Streak (Day 1–7 Chests)** & **3 Date-Seeded Daily Challenges** on the Main Menu.
-            - **Warrior Rank (`INITIATE` to `AVATAR`), Per-Element Mastery (Lv.1–10), & 18 Achievements** in the new **Chronicles** modal.
-            - **Early Shadow Tower Unlock** immediately after clearing Realm 1 (with milestone bonuses at Waves 5/10/15/20), **Interactive Arena Braziers** (5s Shrine Surge), **Dojo 3-Step Combo Trials**, and an upgraded **Post-Match Victory Summary Card** with Armory readiness prompts.
-          - **Wi-Fi Duet Rivalry, Party Modes & Native Low-Latency Fixes:**
-            - Added live **Session Rivalry Scoreboard & Win-Streak Crown**, **Party Modes** (`Standard`, `Random Master`, `Avatar Roulette`, `Mirror Match`), post-match **Duel Stats Card**, and a **`RESPECT`** emote stamp.
-            - Native Android **`WifiLock` (`WIFI_MODE_FULL_LOW_LATENCY`)**, zero-delay Host input RX dispatch, 60Hz Client interpolation & projectile extrapolation, expanded `600x560` silhouette buffers (zero clipping), instant mobile Magic cast/swipe responsiveness, and all v3.4 audit fixes (`G-1..G-8`, `W-1..W-3`, `V-1..V-4`, `R-1..R-3`).
+          ### What's New in v3.6.0 (Brutal Story Escalation, Tightened Economy & Bulletproof Android Packaging)
+          - **Merciless, Brutal Story Mode & Steep Tribe-by-Tribe Escalation:**
+            - **Aggressive Tribe Warriors (1 to 5):** Even Realm 1 Warriors now fight fiercely, chain combos, and actively unleash Quick-Bends, Advanced Sub-Bends, and Ultimates — escalating sharply from Warrior 1 to 5 AND steeply from Tribe 1 through Tribe 13.
+            - **Unpitiful, Impatient, Violent Realm Grandmasters & Shadow Avatar:** Grandmasters now have **zero knockdown mercy** (rushing wake-up okizeme instead of backing off), rapid reflexes, passive energy surge (starting Round 2+ already charged), Phase 2 Awakening at 45% HP, combo-into-Sub-Bend/Ultimate super-cancels, and relentless close- and long-range elemental power unleashes.
+            - **Built to Reward Upgrading:** Every Tribe demands stronger Armory weapons, enchants, gear, and stat upgrades to overcome.
+          - **Lean Coin Economy (Fight Mode as the Purposeful Grind):**
+            - Fixed the Boss first-clear coin leak and tightened Story, Daily Chest, Daily Challenge, Achievement, and Dojo coin payouts so coins are never overly abundant.
+            - Losing any bout still awards **exact 1/10th** consolation. When a Tribe or Grandmaster walls you in Story Mode, jump into **Fight Mode** (Quick Duel, Daily Trial 1.5x, or Shadow Tower) to earn coins and forge stronger steel in the Armory.
+          - **Android Packaging, Install & Crash-Prevention Fixes:**
+            - **True V1 + V2 + V3 APK Signing + 4-byte `zipalign` Verification:** Eliminates `"package appears to be invalid"` errors across Android 7 through Android 16 and OEM installers.
+            - **Complete API 24–25 Round Launcher Icons:** Added missing `ic_launcher_round.png` density fallbacks across `mipmap-mdpi` through `mipmap-xxxhdpi`.
+            - **Startup, WebView & Low-RAM Crash Hardening:** Protected `Vibrator`, Display Cutout, Predictive Back, `WindowInsetsController`, `WebView` initialization, `shouldInterceptRequest`, and JS dialog hooks in `MainActivity.java`; upgraded `onAndroidMemoryTrim` to disable Three.js 3D FX automatically on low-RAM Android devices to prevent WebView OOM kills.
           EOF
           )
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" out/ElementalShadows-v3.5.0-android.apk --clobber
+            gh release upload "$TAG" out/ElementalShadows-v3.6.0-android.apk --clobber
             gh release edit "$TAG" --notes "$NOTES"
           else
-            gh release create "$TAG" out/ElementalShadows-v3.5.0-android.apk \
+            gh release create "$TAG" out/ElementalShadows-v3.6.0-android.apk \
               --target "${{ github.sha }}" \
-              --title "Elemental Shadows v3.5.0 (Android APK — Combat Overhaul, Shadow Portal Drop & Engagement Update)" \
+              --title "Elemental Shadows v3.6.0 (Android APK — Brutal Story Mode, Lean Economy & V1+V2+V3 Packaging Fix)" \
               --notes "$NOTES"
           fi
