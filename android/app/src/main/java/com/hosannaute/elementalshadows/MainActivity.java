@@ -10,6 +10,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.HandlerThread;
 import android.os.Looper;
 import android.os.SystemClock;
 import android.os.VibrationEffect;
@@ -53,6 +54,15 @@ public class MainActivity extends Activity {
     private WebViewAssetLoader assetLoader;
     private OnBackInvokedCallback backInvokedCallback;
 
+    // Haptics run on a dedicated background thread so JS -> native calls never block
+    // the WebView JavaBridge thread on Binder IPC during chaotic combat / tap spam.
+    private HandlerThread hapticThread;
+    private volatile Handler hapticHandler;
+    private volatile boolean hasVibratorCached = false;
+    private volatile long lastPulseAt = 0L;
+    private volatile String cachedPackSeed = null;
+    private static final long HAPTIC_MIN_GAP_MS = 32L;
+
     private int renderCrashCount = 0;
     private long lastRenderCrashAt = 0L;
     private boolean backEvalPending = false;
@@ -90,22 +100,36 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void pulse(int ms, int amp) {
             try {
-                if (vibrator == null || !vibrator.hasVibrator()) return;
-                int dur = Math.max(8, Math.min(220, ms));
-                int strength = Math.max(20, Math.min(255, amp));
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    vibrator.vibrate(VibrationEffect.createOneShot(dur, strength));
-                } else {
-                    @SuppressWarnings("deprecation")
-                    long d = dur;
-                    vibrator.vibrate(d);
-                }
+                final Vibrator vib = vibrator;
+                final Handler h = hapticHandler;
+                if (vib == null || h == null || !hasVibratorCached) return;
+                long now = SystemClock.uptimeMillis();
+                if (now - lastPulseAt < HAPTIC_MIN_GAP_MS) return;
+                lastPulseAt = now;
+                final int dur = Math.max(8, Math.min(220, ms));
+                final int strength = Math.max(20, Math.min(255, amp));
+                h.post(() -> {
+                    try {
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                            vib.vibrate(VibrationEffect.createOneShot(dur, strength));
+                        } else {
+                            @SuppressWarnings("deprecation")
+                            long d = dur;
+                            vib.vibrate(d);
+                        }
+                    } catch (Throwable ignored) { }
+                });
             } catch (Throwable ignored) { }
         }
 
         @JavascriptInterface
         public String getPackSeed() {
-            return getOrCreateNativePackSeed();
+            String seed = cachedPackSeed;
+            if (seed == null || seed.isEmpty()) {
+                seed = getOrCreateNativePackSeed();
+                cachedPackSeed = seed;
+            }
+            return seed;
         }
     }
 
@@ -125,6 +149,20 @@ public class MainActivity extends Activity {
         } catch (Throwable ignored) {
             vibrator = null;
         }
+        try {
+            hasVibratorCached = vibrator != null && vibrator.hasVibrator();
+        } catch (Throwable ignored) {
+            hasVibratorCached = false;
+        }
+        try {
+            hapticThread = new HandlerThread("es-haptics");
+            hapticThread.setDaemon(true);
+            hapticThread.start();
+            hapticHandler = new Handler(hapticThread.getLooper());
+        } catch (Throwable ignored) {
+            hapticHandler = null;
+        }
+        cachedPackSeed = getOrCreateNativePackSeed();
 
         try {
             Window window = getWindow();
@@ -176,12 +214,14 @@ public class MainActivity extends Activity {
     @SuppressLint("SetJavaScriptEnabled")
     private void initWebView() {
         try {
-            // Use ApplicationContext so Chromium WebView never leaks the Activity or crashes on configuration/window changes
+            // Activity context: an ApplicationContext WebView crashes with BadTokenException when
+            // Chromium tries to show a popup / selection handle / magnifier window (long press or
+            // frantic multi-finger tapping). The WebView is destroyed in onDestroy, so no leak.
             WebView wv;
             try {
-                wv = new WebView(getApplicationContext());
-            } catch (Throwable fallback) {
                 wv = new WebView(this);
+            } catch (Throwable fallback) {
+                wv = new WebView(getApplicationContext());
             }
             wv.setBackgroundColor(Color.parseColor("#0b0908"));
             wv.setOverScrollMode(View.OVER_SCROLL_NEVER);
@@ -189,6 +229,15 @@ public class MainActivity extends Activity {
             wv.setVerticalScrollBarEnabled(false);
             wv.setFocusable(true);
             wv.setFocusableInTouchMode(true);
+            // Frantic tapping must never trigger native long-press text selection / ActionMode,
+            // view click sounds, or view-level haptics (all add main-thread work per tap).
+            wv.setLongClickable(false);
+            wv.setOnLongClickListener(v -> true);
+            wv.setHapticFeedbackEnabled(false);
+            wv.setSoundEffectsEnabled(false);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                try { wv.setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, true); } catch (Throwable ignored) { }
+            }
 
             WebSettings settings = wv.getSettings();
             settings.setJavaScriptEnabled(true);
@@ -303,6 +352,7 @@ public class MainActivity extends Activity {
             webView = wv;
             if (wifiDuelManager != null) wifiDuelManager.attachWebView(wv);
             setContentView(wv);
+            try { wv.resumeTimers(); } catch (Throwable ignored) { }
             wv.loadUrl(ENTRY_URL);
         } catch (Throwable t) {
             detachAndDestroyWebView();
@@ -553,6 +603,13 @@ public class MainActivity extends Activity {
             wifiDuelManager = null;
         }
         detachAndDestroyWebView();
+        Handler h = hapticHandler;
+        hapticHandler = null;
+        if (h != null) h.removeCallbacksAndMessages(null);
+        if (hapticThread != null) {
+            try { hapticThread.quitSafely(); } catch (Throwable ignored) { }
+            hapticThread = null;
+        }
         super.onDestroy();
     }
 }

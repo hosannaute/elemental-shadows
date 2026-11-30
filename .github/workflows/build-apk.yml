@@ -66,7 +66,7 @@ jobs:
           mkdir -p out
           BT_DIR=$(ls -1d "${ANDROID_HOME:-$ANDROID_SDK_ROOT}"/build-tools/* | sort -V | tail -n1)
           # Strip any partial signature and produce a cleanly 4-byte aligned APK, then sign with V1+V2+V3!
-          "$BT_DIR/zipalign" -f -p 4 android/app/build/outputs/apk/release/app-release.apk out/ElementalShadows-v3.9.0-aligned.apk
+          "$BT_DIR/zipalign" -f -p 4 android/app/build/outputs/apk/release/app-release.apk out/ElementalShadows-v3.10.0-aligned.apk
           "$BT_DIR/apksigner" sign \
             --ks android/app/release.keystore \
             --ks-pass "env:KEYSTORE_PASSWORD" \
@@ -76,13 +76,13 @@ jobs:
             --v2-signing-enabled true \
             --v3-signing-enabled true \
             --v4-signing-enabled false \
-            --out out/ElementalShadows-v3.9.0-android.apk \
-            out/ElementalShadows-v3.9.0-aligned.apk
-          rm -f out/ElementalShadows-v3.9.0-aligned.apk
-          ls -lh out/ElementalShadows-v3.9.0-android.apk
-          "$BT_DIR/zipalign" -c 4 out/ElementalShadows-v3.9.0-android.apk
-          "$BT_DIR/aapt2" dump badging out/ElementalShadows-v3.9.0-android.apk | head -n 12
-          VERIFY_OUT=$("$BT_DIR/apksigner" verify --verbose --print-certs --min-sdk-version 21 out/ElementalShadows-v3.9.0-android.apk)
+            --out out/ElementalShadows-v3.10.0-android.apk \
+            out/ElementalShadows-v3.10.0-aligned.apk
+          rm -f out/ElementalShadows-v3.10.0-aligned.apk
+          ls -lh out/ElementalShadows-v3.10.0-android.apk
+          "$BT_DIR/zipalign" -c 4 out/ElementalShadows-v3.10.0-android.apk
+          "$BT_DIR/aapt2" dump badging out/ElementalShadows-v3.10.0-android.apk | head -n 12
+          VERIFY_OUT=$("$BT_DIR/apksigner" verify --verbose --print-certs --min-sdk-version 21 out/ElementalShadows-v3.10.0-android.apk)
           echo "$VERIFY_OUT"
           echo "$VERIFY_OUT" | grep -q "Verified using v1 scheme (JAR signing): true"
           echo "$VERIFY_OUT" | grep -q "Verified using v2 scheme (APK Signature Scheme v2): true"
@@ -95,39 +95,34 @@ jobs:
       - name: Upload APK workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ElementalShadows-v3.9.0-android-apk
-          path: out/ElementalShadows-v3.9.0-android.apk
+          name: ElementalShadows-v3.10.0-android-apk
+          path: out/ElementalShadows-v3.10.0-android.apk
           retention-days: 90
 
       - name: Publish GitHub Release with direct APK download
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="v3.9.0-android"
+          TAG="v3.10.0-android"
           NOTES=$(cat <<'EOF'
           Standalone 100% offline Android APK of **Elemental Shadows — The Hollow Avatar**.
 
-          > **Install Note:** Signed with our **permanent release keystore** using **ALL THREE Android signature schemes (V1 + V2 + V3)**, 4-byte `zipalign` verified, and bumped to `versionCode 19` (`v3.9.0`). Updates cleanly in-place over `v3.3.x` / `v3.4.0` / `v3.5.0` / `v3.6.0` / `v3.7.0` / `v3.8.0` with zero conflicts and preserves all saved progress.
+          > **Install Note:** Signed with our **permanent release keystore** using **ALL THREE Android signature schemes (V1 + V2 + V3)**, 4-byte `zipalign` verified, and bumped to `versionCode 20` (`v3.10.0`). Updates cleanly in-place over earlier releases and preserves all saved progress and your Game ID.
 
-          ### What's New in v3.9.0 (Per-Pack Game ID + Verified 5-Char Unlock Code System, Visual & Silhouette Polish, Smooth 60Hz VSync Frame Pacing)
-          - **Unique Per-Download-Pack Game ID (`ES-XXXXXX`) + Verified Per-ID 5-Character Unlock Code:**
-            - Every downloaded/installed game pack now generates and persists a unique cryptographic **Game Download Pack ID** (`ES-XXXXXX`, backed natively on Android by `SharedPreferences` via `AndroidHaptics.getPackSeed()`) accessible directly in **Settings -> Audio & AI** (with a one-tap **COPY ID** button) and in the Settings header.
-            - Updated the **GitHub Unlock Code Generator** (`unlock-generator.html`) to verify the entered **Game Download Pack ID** (validating package authenticity + Android APK vs Web edition) and derive the exact **5-character alphanumeric Unlock Code** bound exclusively to that Game ID.
-            - **Unlock All Elements (Sandbox)** starts locked by default and only unlocks when the valid 5-character code matching that installation's `PROG.gameId` is entered.
-          - **Fighter Silhouette, UI & Armory Visual Polish:**
-            - **Fixed Left-Facing Ponytail & Obi Sash Physics:** Converted horizontal motion deltas in `animateFighter()` to fighter-local coordinates (`localDx = dx * f.facing`) with natural angle clamping so left-facing opponents (`p2`) never flip their ponytail upward above their head when retreating or taking knockback.
-            - **Fixed Off-Hand Dual-Weapon Guard Angle:** Adjusted secondary-hand wrist rotation in `drawFighter()` and `renderStaticSilhouetteToBuf()` so dual weapons (`twin_sai`, `dual_katana`, `hook_swords`, `twin_scimitars`) point cleanly forward in high-guard stances like Water.
-            - **Fixed Mobile Landscape Layout & Armory Framing:** Pinned World Map action buttons (`ARMORY` / `FIGHT`) at the bottom on compact `800x360` screens, eliminated Armory header tab overlap, auto-framed the long *Eclipse Sovereign Odachi* inside the Armory showcase box, centered modal close icons, and moved destructible arena braziers inside the veranda clear of touch controls.
-          - **Smooth 60Hz Lockstep Frame Pacing & Audio Polish:**
-            - Eliminated 60Hz VSync beat-frequency micro-stutter in `loop(now)` and skipped redundant redraws on 90Hz/120Hz displays when zero simulation steps elapsed, plus fixed invalid-code audio feedback (`sfx.deny()`).
+          ### What's New in v3.10.0 (Android Crash Fix + Chaotic Combat / Rapid Tapping Optimization)
+          - **Lower memory, fewer renderer kills:** arena art now loads only when it is shown (about 44 MB of decoded bitmaps at startup down to about 4 MB), off-screen art is released on Android memory pressure, and the 560 KB Three.js library only loads if 2.5D WebGL FX is switched on.
+          - **Crash-proof frame loop:** canvas calls that used to throw on invalid values (non-finite gradients, negative radii, broken images) are sanitized, and any unexpected frame error is recovered instead of freezing the game.
+          - **Rapid tapping:** no forced layout on tap spam (deny shake, joystick landing), coalesced joystick updates, per-sound cooldowns, a per-burst audio node budget, a lower voice cap on mobile, and fallback cleanup for audio voices Android forgets to release.
+          - **Chaotic combat:** O(1) particle pool, hard caps on projectiles / rock walls / decoys / dropped weapons, and buttons can no longer stay stuck held after a lost touch.
+          - **Native Android shell:** vibration moved to a background thread with rate limiting, long-press / text-selection popups disabled on the game view (a crash source with frantic multi-touch), WebView uses the Activity context, and the renderer is marked important while the game is visible.
           EOF
           )
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" out/ElementalShadows-v3.9.0-android.apk --clobber
+            gh release upload "$TAG" out/ElementalShadows-v3.10.0-android.apk --clobber
             gh release edit "$TAG" --notes "$NOTES"
           else
-            gh release create "$TAG" out/ElementalShadows-v3.9.0-android.apk \
+            gh release create "$TAG" out/ElementalShadows-v3.10.0-android.apk \
               --target "${{ github.sha }}" \
-              --title "Elemental Shadows v3.9.0 (Android APK — Per-Pack Game ID + 5-Char Code Verification, Visual Polish & Smooth 60 FPS)" \
+              --title "Elemental Shadows v3.10.0 (Android APK - Crash Fix, Chaotic Combat & Rapid Tapping Optimization)" \
               --notes "$NOTES"
           fi
