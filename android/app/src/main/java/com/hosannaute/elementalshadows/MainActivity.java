@@ -68,6 +68,12 @@ public class MainActivity extends Activity {
     private boolean backEvalPending = false;
     private long lastBackHandledAt = 0L;
     private final Runnable backWatchdogRunnable = () -> backEvalPending = false;
+    private final Runnable renderRecoveryRunnable = () -> {
+        if (!isFinishing() && !isDestroyed() && webView == null) {
+            initWebView();
+            applyImmersiveFullscreen();
+        }
+    };
 
     private static final String PACK_PREFS = "es_pack_prefs";
     private static final String PACK_SEED_KEY = "pack_seed_v1";
@@ -201,7 +207,11 @@ public class MainActivity extends Activity {
                 .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
                 .build();
 
-        wifiDuelManager = new WifiDuelManager(this);
+        try {
+            wifiDuelManager = new WifiDuelManager(this);
+        } catch (Throwable ignored) {
+            wifiDuelManager = null;
+        }
         initWebView();
         Window w = getWindow();
         if (w != null && w.getDecorView() != null) {
@@ -330,12 +340,8 @@ public class MainActivity extends Activity {
                         return true;
                     }
                     if (renderCrashCount <= 4) {
-                        runOnUiThread(() -> {
-                            if (!isFinishing() && !isDestroyed()) {
-                                initWebView();
-                                applyImmersiveFullscreen();
-                            }
-                        });
+                        mainHandler.removeCallbacks(renderRecoveryRunnable);
+                        mainHandler.postDelayed(renderRecoveryRunnable, 180L);
                     } else {
                         // Graceful native recovery screen when WebView crashes > 4 times in succession (L-5)
                         runOnUiThread(() -> {
@@ -536,6 +542,7 @@ public class MainActivity extends Activity {
         super.onTrimMemory(level);
         if (webView != null && level >= TRIM_MEMORY_RUNNING_MODERATE) {
             try {
+                if (level >= TRIM_MEMORY_RUNNING_LOW) webView.clearCache(false);
                 webView.evaluateJavascript("window.onAndroidMemoryTrim && window.onAndroidMemoryTrim(" + level + ")", null);
             } catch (Throwable ignored) { }
         }
@@ -546,6 +553,7 @@ public class MainActivity extends Activity {
         super.onLowMemory();
         if (webView != null) {
             try {
+                webView.clearCache(false);
                 webView.evaluateJavascript("window.onAndroidMemoryTrim && window.onAndroidMemoryTrim(80)", null);
             } catch (Throwable ignored) { }
         }
@@ -592,6 +600,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onDestroy() {
         mainHandler.removeCallbacks(backWatchdogRunnable);
+        mainHandler.removeCallbacks(renderRecoveryRunnable);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && backInvokedCallback != null) {
             try {
                 getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback(backInvokedCallback);

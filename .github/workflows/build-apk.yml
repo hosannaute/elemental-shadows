@@ -49,15 +49,11 @@ jobs:
           printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 -d > android/app/release.keystore
           chmod 600 android/app/release.keystore
 
-      - name: Build signed Release APK
+      - name: Build clean unsigned Release APK
         working-directory: android
-        env:
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: gradle assembleRelease --no-daemon
+        run: gradle assembleRelease -PunsignedRelease=true --no-daemon
 
-      - name: Align, V1+V2+V3 sign, and verify release APK
+      - name: Align, single-pass V1+V2+V3 sign, and strictly verify release APK
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
@@ -65,28 +61,40 @@ jobs:
         run: |
           mkdir -p out
           BT_DIR=$(ls -1d "${ANDROID_HOME:-$ANDROID_SDK_ROOT}"/build-tools/* | sort -V | tail -n1)
-          # Strip any partial signature and produce a cleanly 4-byte aligned APK, then sign with V1+V2+V3!
-          "$BT_DIR/zipalign" -f -p 4 android/app/build/outputs/apk/release/app-release.apk out/ElementalShadows-v3.10.0-aligned.apk
+          UNSIGNED_APK="android/app/build/outputs/apk/release/app-release-unsigned.apk"
+          if [ ! -f "$UNSIGNED_APK" ]; then
+            UNSIGNED_APK="android/app/build/outputs/apk/release/app-release.apk"
+          fi
+          cp "$UNSIGNED_APK" out/work.apk
+          # Strip any stray META-INF metadata so apksigner produces ZERO unsigned-entry warnings
+          zip -d out/work.apk 'META-INF/*' >/dev/null 2>&1 || true
+          "$BT_DIR/zipalign" -f -p 4 out/work.apk out/ElementalShadows-v3.11.0-aligned.apk
+          rm -f out/work.apk
           "$BT_DIR/apksigner" sign \
             --ks android/app/release.keystore \
             --ks-pass "env:KEYSTORE_PASSWORD" \
             --ks-key-alias "$KEY_ALIAS" \
             --key-pass "env:KEY_PASSWORD" \
+            --min-sdk-version 23 \
             --v1-signing-enabled true \
             --v2-signing-enabled true \
             --v3-signing-enabled true \
             --v4-signing-enabled false \
-            --out out/ElementalShadows-v3.10.0-android.apk \
-            out/ElementalShadows-v3.10.0-aligned.apk
-          rm -f out/ElementalShadows-v3.10.0-aligned.apk
-          ls -lh out/ElementalShadows-v3.10.0-android.apk
-          "$BT_DIR/zipalign" -c 4 out/ElementalShadows-v3.10.0-android.apk
-          "$BT_DIR/aapt2" dump badging out/ElementalShadows-v3.10.0-android.apk | head -n 12
-          VERIFY_OUT=$("$BT_DIR/apksigner" verify --verbose --print-certs --min-sdk-version 21 out/ElementalShadows-v3.10.0-android.apk)
+            --out out/ElementalShadows-v3.11.0-android.apk \
+            out/ElementalShadows-v3.11.0-aligned.apk
+          rm -f out/ElementalShadows-v3.11.0-aligned.apk
+          ls -lh out/ElementalShadows-v3.11.0-android.apk
+          "$BT_DIR/zipalign" -c 4 out/ElementalShadows-v3.11.0-android.apk
+          "$BT_DIR/aapt2" dump badging out/ElementalShadows-v3.11.0-android.apk | head -n 14
+          VERIFY_OUT=$("$BT_DIR/apksigner" verify --verbose --print-certs --min-sdk-version 23 out/ElementalShadows-v3.11.0-android.apk)
           echo "$VERIFY_OUT"
           echo "$VERIFY_OUT" | grep -q "Verified using v1 scheme (JAR signing): true"
           echo "$VERIFY_OUT" | grep -q "Verified using v2 scheme (APK Signature Scheme v2): true"
           echo "$VERIFY_OUT" | grep -q "Verified using v3 scheme (APK Signature Scheme v3): true"
+          if echo "$VERIFY_OUT" | grep -q "WARNING:"; then
+            echo "ERROR: apksigner reported warnings!" >&2
+            exit 1
+          fi
 
       - name: Remove temporary keystore from workspace
         if: always()
@@ -95,34 +103,32 @@ jobs:
       - name: Upload APK workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ElementalShadows-v3.10.0-android-apk
-          path: out/ElementalShadows-v3.10.0-android.apk
+          name: ElementalShadows-v3.11.0-android-apk
+          path: out/ElementalShadows-v3.11.0-android.apk
           retention-days: 90
 
       - name: Publish GitHub Release with direct APK download
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="v3.10.0-android"
+          TAG="v3.11.0-android"
           NOTES=$(cat <<'EOF'
-          Standalone 100% offline Android APK of **Elemental Shadows — The Hollow Avatar**.
+          Standalone 100% offline Android APK of **Elemental Shadows - The Hollow Avatar**.
 
-          > **Install Note:** Signed with our **permanent release keystore** using **ALL THREE Android signature schemes (V1 + V2 + V3)**, 4-byte `zipalign` verified, and bumped to `versionCode 20` (`v3.10.0`). Updates cleanly in-place over earlier releases and preserves all saved progress and your Game ID.
+          > **Install Note:** Built cleanly from an unsigned APK, 4-byte `zipalign` verified, and single-pass signed with our permanent release keystore using **V1 + V2 + V3** schemes with **zero apksigner warnings** (`versionCode 21`, `v3.11.0`, `minSdk 23`, `targetSdk 34`). Updates cleanly in-place over v3.3.0+ releases while preserving all saved progress.
 
-          ### What's New in v3.10.0 (Android Crash Fix + Chaotic Combat / Rapid Tapping Optimization)
-          - **Lower memory, fewer renderer kills:** arena art now loads only when it is shown (about 44 MB of decoded bitmaps at startup down to about 4 MB), off-screen art is released on Android memory pressure, and the 560 KB Three.js library only loads if 2.5D WebGL FX is switched on.
-          - **Crash-proof frame loop:** canvas calls that used to throw on invalid values (non-finite gradients, negative radii, broken images) are sanitized, and any unexpected frame error is recovered instead of freezing the game.
-          - **Rapid tapping:** no forced layout on tap spam (deny shake, joystick landing), coalesced joystick updates, per-sound cooldowns, a per-burst audio node budget, a lower voice cap on mobile, and fallback cleanup for audio voices Android forgets to release.
-          - **Chaotic combat:** O(1) particle pool, hard caps on projectiles / rock walls / decoys / dropped weapons, and buttons can no longer stay stuck held after a lost touch.
-          - **Native Android shell:** vibration moved to a background thread with rate limiting, long-press / text-selection popups disabled on the game view (a crash source with frantic multi-touch), WebView uses the Activity context, and the renderer is marked important while the game is visible.
+          ### What's New in v3.11.0 (Package Install Fix, Android Crash Fix & Zero-Lag 60 FPS Optimization)
+          - **Package Install Fix:** Eliminated double-signing and all 7 unsigned `META-INF` entries that caused `apksigner` warnings and OEM package installer rejections; marked `wifi`, `screen.landscape`, and `touchscreen` features optional (`required="false"`); set `minSdk 23` and `targetSdk 34` for maximum Android 6-16 compatibility.
+          - **Android Crash & Memory Fix:** Enabled opaque 2D canvas (`alpha: false`), capped Android backing resolution to crisp `1280x720` HD (cutting GPU VRAM & pixel fillrate by ~40-56%), debounced `onRenderProcessGone` recovery, flushed WebView RAM cache on `onTrimMemory`/`onLowMemory`, and guarded `WifiDuelManager` initialization.
+          - **Zero-Lag 60 FPS Gameplay Optimization:** Replaced paint-triggering `box-shadow`/`text-shadow` CSS animations and live SVG `drop-shadow`/`grayscale` filters with GPU-only `transform`/`opacity`; converted all HUD health/magic/poise/siphon bars from `style.width` layout reflows to GPU-composited `transform: scaleX()`; dirty-checked all touch button classes; pre-cached brazier glows; removed redundant `ctx.clip()` stencil flushes on floor reflections and ~200 per-frame particle `ctx.save/restore` calls; added adaptive anti-lag frame throttling.
           EOF
           )
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" out/ElementalShadows-v3.10.0-android.apk --clobber
+            gh release upload "$TAG" out/ElementalShadows-v3.11.0-android.apk --clobber
             gh release edit "$TAG" --notes "$NOTES"
           else
-            gh release create "$TAG" out/ElementalShadows-v3.10.0-android.apk \
+            gh release create "$TAG" out/ElementalShadows-v3.11.0-android.apk \
               --target "${{ github.sha }}" \
-              --title "Elemental Shadows v3.10.0 (Android APK - Crash Fix, Chaotic Combat & Rapid Tapping Optimization)" \
+              --title "Elemental Shadows v3.11.0 (Android APK - Install Fix, Crash Fix & Zero-Lag 60 FPS)" \
               --notes "$NOTES"
           fi

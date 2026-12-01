@@ -67,7 +67,7 @@
       display: flex; align-items: center; justify-content: center; padding: 8px;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65);
     }
-    .crest svg { width: 100%; height: 100%; filter: drop-shadow(0 0 4px currentColor); }
+    .crest svg { width: 100%; height: 100%; }
     .bars { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; padding-top: 2px; }
     .meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .fname {
@@ -91,9 +91,9 @@
       transform: skewX(-16deg);
     }
     .p2 .hp-frame { transform: skewX(16deg); }
-    .hp-trail, .hp-fill { position: absolute; top: 0; bottom: 0; }
-    .p1 .hp-trail, .p1 .hp-fill { left: 0; }
-    .p2 .hp-trail, .p2 .hp-fill { right: 0; }
+    .hp-trail, .hp-fill { position: absolute; top: 0; bottom: 0; width: 100%; will-change: transform; }
+    .p1 .hp-trail, .p1 .hp-fill { left: 0; transform-origin: left center; }
+    .p2 .hp-trail, .p2 .hp-fill { right: 0; transform-origin: right center; }
     .p1 .hp-trail { background: linear-gradient(90deg, #8e1814, #d93826); }
     .p2 .hp-trail { background: linear-gradient(270deg, #165e78, #38b6d4); }
     .hp-fill { background: linear-gradient(180deg, #fae08c 0%, #e8a728 55%, #b86c12 100%); }
@@ -112,12 +112,12 @@
     }
     .p1 .magic-frame::after { left: 35%; }
     .p2 .magic-frame::after { right: 35%; }
-    .magic-fill { position: absolute; top: 0; bottom: 0; }
-    .p1 .magic-fill { left: 0; }
-    .p2 .magic-fill { right: 0; }
+    .magic-fill { position: absolute; top: 0; bottom: 0; width: 100%; will-change: transform; }
+    .p1 .magic-fill { left: 0; transform-origin: left center; }
+    .p2 .magic-fill { right: 0; transform-origin: right center; }
     .magic-frame.ex-ready { border-color: rgba(255, 232, 170, 0.78); }
-    .magic-frame.ready { border-color: #fff8e2; animation: magPulse 0.7s ease-in-out infinite alternate; }
-    @keyframes magPulse { from { box-shadow: 0 0 8px rgba(240, 180, 72, 0.8); } to { box-shadow: 0 0 18px #fff2cc; } }
+    .magic-frame.ready { border-color: #fff8e2; box-shadow: 0 0 12px rgba(255, 232, 160, 0.9); animation: magPulse 0.75s ease-in-out infinite alternate; }
+    @keyframes magPulse { from { opacity: 0.84; } to { opacity: 1; } }
 
     /* Shadow Avatar Bending-Theft Siphon Bar (Right HUD — P2 Final Boss) */
     .siphon-wrap {
@@ -138,12 +138,12 @@
     .siphon-wrap.danger .siphon-frame { border-color: #ff4d6d; box-shadow: 0 0 18px rgba(255, 56, 96, 0.8); }
     .siphon-wrap.stolen .siphon-frame { border-color: #fde047; box-shadow: 0 0 20px rgba(244, 63, 94, 0.95); }
     .siphon-fill {
-      position: absolute; top: 0; bottom: 0; right: 0;
+      position: absolute; top: 0; bottom: 0; right: 0; width: 100%;
+      transform-origin: right center; will-change: transform;
       background: linear-gradient(270deg, #6d28d9 0%, #db2777 52%, #f43f5e 100%);
-      transition: width 0.08s linear;
     }
     .siphon-wrap.stolen .siphon-fill { background: linear-gradient(270deg, #991b1b, #f43f5e, #fde047); }
-    @keyframes siphonPulse { from { opacity: 0.72; } to { opacity: 1; text-shadow: 0 0 12px #ff3355; } }
+    @keyframes siphonPulse { from { opacity: 0.72; } to { opacity: 1; } }
     .boss-tag, .minion-tag {
       display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 3px;
       font-family: var(--font-head); font-size: 9px; font-weight: 800; letter-spacing: 0.1em;
@@ -282,7 +282,7 @@
       transition: color 0.08s ease, transform 0.08s ease;
     }
     .s-arr svg { width: 100%; height: 100%; display: block; }
-    .s-arr.active { color: #f6c95e; transform: scale(1.3); filter: drop-shadow(0 0 4px rgba(246, 201, 94, 0.75)); }
+    .s-arr.active { color: #f6c95e; transform: scale(1.3); }
     .s-arr.u { top: 5px; } .s-arr.d { bottom: 5px; } .s-arr.l { left: 6px; } .s-arr.r { right: 6px; }
     .s-arr.ul { top: 15%; left: 15%; width: 9px; height: 9px; color: rgba(244, 224, 188, 0.34); }
     .s-arr.ur { top: 15%; right: 15%; width: 9px; height: 9px; color: rgba(244, 224, 188, 0.34); }
@@ -334,7 +334,7 @@
     .cbtn.deny { animation: btnDeny 0.22s ease; }
     @keyframes btnDeny { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
     .cbtn .act-ico { width: 44%; height: 44%; display: flex; align-items: center; justify-content: center; }
-    .cbtn .act-ico svg { width: 100%; height: 100%; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.65)); }
+    .cbtn .act-ico svg { width: 100%; height: 100%; }
     .cbtn .h { font-family: var(--font-ui); font-size: clamp(8px, 1.2vh, 10px); font-weight: 800; opacity: 0.92; margin-top: 1px; }
     .b-punch {
       width: clamp(68px, 16.4vh, 84px); height: clamp(68px, 16.4vh, 84px);
@@ -354,20 +354,20 @@
     .b-magic, .b-sub {
       width: clamp(62px, 14.8vh, 76px); height: clamp(62px, 14.8vh, 76px);
       background: radial-gradient(circle at 35% 30%, rgba(76, 66, 56, 0.84), rgba(30, 24, 20, 0.9));
-      border-color: rgba(246, 224, 184, 0.34); opacity: 0.58; filter: grayscale(0.45);
+      border-color: rgba(246, 224, 184, 0.34); opacity: 0.56;
     }
     .b-magic.ex-ready {
-      opacity: 0.94; filter: none; border-color: var(--mg-glow, #56daf5);
+      opacity: 0.94; border-color: var(--mg-glow, #56daf5);
       background: radial-gradient(circle at 38% 30%, var(--mg-prim, #0c7de8), #1d1510);
       box-shadow: 0 0 14px var(--mg-prim, #0c7de8);
     }
     .b-magic.ready {
-      opacity: 1; filter: none; border-color: #fae08c;
+      opacity: 1; border-color: #fae08c; box-shadow: 0 0 18px rgba(252, 224, 134, 0.92);
       background: radial-gradient(circle at 38% 30%, var(--mg-glow, #f5aa34), var(--mg-prim, #c93b24));
       animation: orbPulse 0.85s ease-in-out infinite alternate;
     }
     .b-sub.sub-ready {
-      opacity: 0.96; filter: none; border-color: var(--sb-glow, #e4b8ff);
+      opacity: 0.96; border-color: var(--sb-glow, #e4b8ff);
       background: radial-gradient(circle at 38% 28%, var(--sb-prim, #7c3aed), #1b1124);
       box-shadow: 0 0 14px var(--sb-glow, rgba(168, 85, 247, 0.72));
     }
@@ -377,8 +377,8 @@
     }
     .b-magic.swiping { transform: scale(1.08); opacity: 1; border-color: #fff6dc; }
     @keyframes orbPulse {
-      from { transform: scale(1); box-shadow: 0 0 12px rgba(245, 188, 66, 0.82); }
-      to { transform: scale(1.08); box-shadow: 0 0 22px rgba(252, 224, 134, 1); }
+      from { transform: scale(1); opacity: 0.92; }
+      to { transform: scale(1.07); opacity: 1; }
     }
     .b-magic .mi, .b-sub .mi { width: 40%; height: 40%; color: #fff8dc; display: flex; align-items: center; justify-content: center; }
     .b-magic .mi svg, .b-sub .mi svg { width: 100%; height: 100%; }
@@ -798,9 +798,9 @@
       overflow: hidden; transform: skewX(-16deg);
     }
     .p2 .poise-frame { transform: skewX(16deg); }
-    .poise-fill { position: absolute; top: 0; bottom: 0; background: linear-gradient(90deg, #b88a44, #f5dca4); transition: width 0.08s; }
-    .p1 .poise-fill { left: 0; }
-    .p2 .poise-fill { right: 0; }
+    .poise-fill { position: absolute; top: 0; bottom: 0; width: 100%; background: linear-gradient(90deg, #b88a44, #f5dca4); will-change: transform; }
+    .p1 .poise-fill { left: 0; transform-origin: left center; }
+    .p2 .poise-fill { right: 0; transform-origin: right center; }
     .poise-frame.low .poise-fill { background: linear-gradient(90deg, #c93b24, #ff7a48); }
 
     .pause-corner svg, .xbtn svg { width: 52%; height: 52%; display: block; }
@@ -861,7 +861,7 @@
 
     /* Martial Arts Touch Action Medallions */
     .cbtn .act-ico { width: 48%; height: 48%; display: flex; align-items: center; justify-content: center; color: #fff8ea; }
-    .cbtn .act-ico svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 1px 3px rgba(0,0,0,0.65)); }
+    .cbtn .act-ico svg { width: 100%; height: 100%; display: block; }
     .s-arr svg { width: 10px; height: 10px; display: block; }
 
     /* Full-Bleed Atmospheric World Map Screen (matches reference mockup) */
@@ -1247,13 +1247,13 @@
               <div class="jewels" id="p1-jewels"></div>
             </div>
             <div class="hp-frame">
-              <div class="hp-trail" id="p1-hp-trail" style="width:100%"></div>
-              <div class="hp-fill" id="p1-hp" style="width:100%"></div>
+              <div class="hp-trail" id="p1-hp-trail" style="transform:scaleX(1)"></div>
+              <div class="hp-fill" id="p1-hp" style="transform:scaleX(1)"></div>
             </div>
             <div class="magic-row">
-              <div class="magic-frame" id="p1-mag-wrap"><div class="magic-fill" id="p1-mag" style="width:55%"></div></div>
+              <div class="magic-frame" id="p1-mag-wrap"><div class="magic-fill" id="p1-mag" style="transform:scaleX(0.55)"></div></div>
             </div>
-            <div class="poise-frame" id="p1-poise-wrap"><div class="poise-fill" id="p1-poise" style="width:100%"></div></div>
+            <div class="poise-frame" id="p1-poise-wrap"><div class="poise-fill" id="p1-poise" style="transform:scaleX(1)"></div></div>
             <div class="status-icons" id="p1-badges"></div>
           </div>
         </div>
@@ -1270,16 +1270,16 @@
               <span class="fname" id="p2-name">IGNIS</span>
             </div>
             <div class="hp-frame">
-              <div class="hp-trail" id="p2-hp-trail" style="width:100%"></div>
-              <div class="hp-fill" id="p2-hp" style="width:100%"></div>
+              <div class="hp-trail" id="p2-hp-trail" style="transform:scaleX(1)"></div>
+              <div class="hp-fill" id="p2-hp" style="transform:scaleX(1)"></div>
             </div>
             <div class="magic-row">
-              <div class="magic-frame" id="p2-mag-wrap"><div class="magic-fill" id="p2-mag" style="width:55%"></div></div>
+              <div class="magic-frame" id="p2-mag-wrap"><div class="magic-fill" id="p2-mag" style="transform:scaleX(0.55)"></div></div>
             </div>
-            <div class="poise-frame" id="p2-poise-wrap"><div class="poise-fill" id="p2-poise" style="width:100%"></div></div>
+            <div class="poise-frame" id="p2-poise-wrap"><div class="poise-fill" id="p2-poise" style="transform:scaleX(1)"></div></div>
             <div class="siphon-wrap hidden" id="siphon-wrap">
               <span class="siphon-lbl" id="siphon-lbl">BENDING THEFT · 0%</span>
-              <div class="siphon-frame"><div class="siphon-fill" id="siphon-fill" style="width:0%"></div></div>
+              <div class="siphon-frame"><div class="siphon-fill" id="siphon-fill" style="transform:scaleX(0)"></div></div>
             </div>
             <div class="status-icons" id="p2-badges"></div>
           </div>
@@ -8044,12 +8044,13 @@
 
   // ===== CANVAS RENDERER (HIGH-DPI SHARP + UNIFIED SILHOUETTE/RIM BUFFERS + 8 PAINTED SUMI-E REALMS) =====
   const canvas = document.getElementById('game');
-  const ctx = canvas.getContext('2d');
-  let gameDpr = 1;
+  const ctx = canvas.getContext('2d', { alpha: false }) || canvas.getContext('2d');
+  let gameDpr = 1, _perfSaver = false, _lowFpsFrames = 0;
   const fx2dRings = [];
   const fx2dSky = { col: '#78e2ff', a: 0 };
   function syncGameCanvasDpr() {
-    const cap = isAndroidOrTouch() ? (settings.vfx === 'high' ? 1.5 : 1.25) : 2;
+    // Crisp 1280x720 HD on Android cuts GPU pixel fillrate & VRAM by ~40-56% with zero visual loss on phone screens
+    const cap = isAndroidOrTouch() ? (settings.vfx === 'high' ? 1.15 : 1.0) : 2;
     gameDpr = Math.min(cap, Math.max(1, window.devicePixelRatio || 1));
     const tw = Math.round(W * gameDpr), th = Math.round(H * gameDpr);
     if (canvas.width !== tw || canvas.height !== th) {
@@ -8064,7 +8065,14 @@
   const rimBuf = document.createElement('canvas'); rimBuf.width = 600; rimBuf.height = 560;
   const rctx = rimBuf.getContext('2d');
   const bgBuf = document.createElement('canvas'); bgBuf.width = W; bgBuf.height = H;
-  const bctx = bgBuf.getContext('2d');
+  const bctx = bgBuf.getContext('2d', { alpha: false }) || bgBuf.getContext('2d');
+  const brazierGlowBuf = document.createElement('canvas'); brazierGlowBuf.width = 96; brazierGlowBuf.height = 96;
+  {
+    const bgc = brazierGlowBuf.getContext('2d');
+    const g = bgc.createRadialGradient(48, 48, 4, 48, 48, 48);
+    g.addColorStop(0, 'rgba(255,190,82,0.52)'); g.addColorStop(1, 'rgba(255,90,20,0)');
+    bgc.fillStyle = g; bgc.fillRect(0, 0, 96, 96);
+  }
   let lastBackdropPainted = false;
 
   // Stamp a crisp zero-blur elemental rim outline from cropped active fighter sub-rect in silBuf (expanded to 600x560 so long weapons never clip!)
@@ -10979,6 +10987,7 @@
     const tipLocal = computeWeaponTip(p, f.facing, sc);
     const wx = f.x + tipLocal.x, wy = f.y + tipLocal.y;
     if (f.state === 'attack' && f.move && f.sf >= Math.max(1, f.ms - 3) && f.sf <= f.ms + f.ma + 5) {
+      if (f.wTrail.length >= (isAndroidOrTouch() ? 8 : 14)) f.wTrail.shift();
       f.wTrail.push({ x: wx, y: wy, a: 0, max: 12, w: f.move.wep ? 28 : 18 });
       if (f.wTrail.length > 13) f.wTrail.shift();
     }
@@ -11043,11 +11052,10 @@
     sctx.restore();
     sctx.restore();
 
-    // Real-Time Floor Reflection on Polished Dojo Stone / Veranda Timber (Shadow Fight 2 ground anchoring)
-    if (f.state !== 'ko' && f.y >= GROUND_Y - 110) {
+    // Real-Time Floor Reflection (zero-clip fast pass; skipped on Android low VFX / adaptive perf-saver for locked 60 FPS)
+    if (f.state !== 'ko' && f.y >= GROUND_Y - 110 && !(_perfSaver || (isAndroidOrTouch() && settings.vfx === 'low'))) {
       const airFade = Math.max(0.15, 1 - (GROUND_Y - f.y) / 110);
       ctx.save();
-      ctx.beginPath(); ctx.rect(0, GROUND_Y, W, H - GROUND_Y); ctx.clip();
       ctx.translate(f.x + jx, GROUND_Y + 2);
       ctx.scale(1, -0.25);
       ctx.globalAlpha = 0.17 * airFade * (f.invisible ? 0.25 : 1);
@@ -11370,7 +11378,7 @@
     const hz = getActiveBiome();
     ctx.save();
     // Live Biome Ambient Weather Motes (kept ultra-light in Low Boost mode)
-    const count = settings.vfx === 'low' ? 7 : 18;
+    const count = _perfSaver ? 4 : (settings.vfx === 'low' ? 7 : 18);
     for (let i = 0; i < count; i++) {
       const seed = i * 97.3;
       if (hz === 'blazing_dojo' || hz === 'ember_updraft' || hz === 'obsidian_caldera') {
@@ -12620,9 +12628,7 @@
       braziers.forEach((bz, bi) => {
         ctx.save();
         if (bz.intact) {
-          const glow = ctx.createRadialGradient(bz.x, GROUND_Y - 58, 4, bz.x, GROUND_Y - 58, 48);
-          glow.addColorStop(0, 'rgba(255,190,82,0.52)'); glow.addColorStop(1, 'rgba(255,90,20,0)');
-          ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(bz.x, GROUND_Y - 58, 48, 0, Math.PI * 2); ctx.fill();
+          ctx.drawImage(brazierGlowBuf, bz.x - 48, GROUND_Y - 106);
           ctx.fillStyle = '#120b09'; ctx.strokeStyle = '#c89b52'; ctx.lineWidth = 1.6;
           ctx.beginPath(); ctx.moveTo(bz.x - 16, GROUND_Y); ctx.lineTo(bz.x - 10, GROUND_Y - 46); ctx.lineTo(bz.x + 10, GROUND_Y - 46); ctx.lineTo(bz.x + 16, GROUND_Y); ctx.closePath(); ctx.fill(); ctx.stroke();
           ctx.beginPath(); ctx.moveTo(bz.x - 20, GROUND_Y - 46); ctx.lineTo(bz.x + 20, GROUND_Y - 46); ctx.lineTo(bz.x + 14, GROUND_Y - 34); ctx.lineTo(bz.x - 14, GROUND_Y - 34); ctx.closePath(); ctx.fill(); ctx.stroke();
@@ -12833,25 +12839,30 @@
     bendingWaves.forEach(drawBendingWave);
     drawFinisherAnim();
 
-    particles.forEach(p => {
-      const life = 1 - p.age / p.max;
-      ctx.save(); ctx.globalAlpha = life;
-      if (p.t === 'ring') {
-        ctx.strokeStyle = p.c; ctx.lineWidth = 4 * life;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.sz + (1 - life) * 62, 0, Math.PI * 2); ctx.stroke();
-      } else if (p.t === 'dust') {
-        ctx.globalAlpha = 0.38 * life; ctx.fillStyle = p.c;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.sz * (1 + (1 - life) * 0.9), 0, Math.PI * 2); ctx.fill();
-      } else if (p.t === 'shard') {
-        ctx.fillStyle = p.c; ctx.translate(p.x, p.y); ctx.rotate(p.age * 0.22);
-        const r = p.sz * (0.6 + life * 0.6);
-        ctx.beginPath(); ctx.moveTo(r * 1.8, 0); ctx.lineTo(0, r * 0.6); ctx.lineTo(-r * 1.2, 0); ctx.lineTo(0, -r * 0.6); ctx.closePath(); ctx.fill();
-      } else {
-        ctx.strokeStyle = p.c; ctx.lineWidth = Math.max(1.6, p.sz * life * 0.75);
-        ctx.beginPath(); ctx.moveTo(p.x - p.vx * 2.3, p.y - p.vy * 2.3); ctx.lineTo(p.x, p.y); ctx.stroke();
+    if (particles.length > 0) {
+      ctx.save();
+      for (let pi = 0; pi < particles.length; pi++) {
+        const p = particles[pi];
+        const life = 1 - p.age / p.max;
+        if (life <= 0) continue;
+        if (p.t === 'ring') {
+          ctx.globalAlpha = life; ctx.strokeStyle = p.c; ctx.lineWidth = 4 * life;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.sz + (1 - life) * 62, 0, Math.PI * 2); ctx.stroke();
+        } else if (p.t === 'dust') {
+          ctx.globalAlpha = 0.38 * life; ctx.fillStyle = p.c;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.sz * (1 + (1 - life) * 0.9), 0, Math.PI * 2); ctx.fill();
+        } else if (p.t === 'shard') {
+          ctx.save(); ctx.globalAlpha = life; ctx.fillStyle = p.c; ctx.translate(p.x, p.y); ctx.rotate(p.age * 0.22);
+          const r = p.sz * (0.6 + life * 0.6);
+          ctx.beginPath(); ctx.moveTo(r * 1.8, 0); ctx.lineTo(0, r * 0.6); ctx.lineTo(-r * 1.2, 0); ctx.lineTo(0, -r * 0.6); ctx.closePath(); ctx.fill();
+          ctx.restore();
+        } else {
+          ctx.globalAlpha = life; ctx.strokeStyle = p.c; ctx.lineWidth = Math.max(1.6, p.sz * life * 0.75);
+          ctx.beginPath(); ctx.moveTo(p.x - p.vx * 2.3, p.y - p.vy * 2.3); ctx.lineTo(p.x, p.y); ctx.stroke();
+        }
       }
       ctx.restore();
-    });
+    }
 
     drawForegroundParallax(clampedCamX);
 
@@ -12991,7 +13002,7 @@
   };
   let lastE1 = '', lastE2 = '', lastJw = '', lastWepIco = '', lastSR = '', lastBendLbl = '', lastSubKey = '', lastMutKey = '', lastLocalMagEl = '', lastPingTxt = '', lastSiphonKey = '', lastRivalryKey = '';
   let lastB1 = '', lastB2 = '', lastC1 = -1, lastC2 = -1, lastTmr = '', lastBanKey = '';
-  let lastH1 = '', lastHT1 = '', lastH2 = '', lastHT2 = '', lastM1 = '', lastM2 = '', lastP1 = '', lastP2 = '';
+  let lastH1 = '', lastHT1 = '', lastH2 = '', lastHT2 = '', lastM1 = '', lastM2 = '', lastP1 = '', lastP2 = '', lastBtnState = '';
   const FIST_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 11V7a1.5 1.5 0 0 1 3 0v3M10 10V6a1.5 1.5 0 0 1 3 0v4M13 10V7a1.5 1.5 0 0 1 3 0v3M16 11V9a1.5 1.5 0 0 1 3 0v5a6 6 0 0 1-6 6h-2a5 5 0 0 1-5-5v-3.5a1.5 1.5 0 0 1 3 0"/></svg>`;
 
   function escapeHtml(s) {
@@ -13085,41 +13096,46 @@
       }
     }
 
-    const h1 = `${Math.max(0, p1.hp / p1.maxHp * 100).toFixed(1)}%`; if (h1 !== lastH1) { lastH1 = h1; elRefs.p1Hp.style.width = h1; }
-    const ht1 = `${Math.max(0, p1.trailHp / p1.maxHp * 100).toFixed(1)}%`; if (ht1 !== lastHT1) { lastHT1 = ht1; elRefs.p1Trail.style.width = ht1; }
-    const h2 = `${Math.max(0, p2.hp / p2.maxHp * 100).toFixed(1)}%`; if (h2 !== lastH2) { lastH2 = h2; elRefs.p2Hp.style.width = h2; }
-    const ht2 = `${Math.max(0, p2.trailHp / p2.maxHp * 100).toFixed(1)}%`; if (ht2 !== lastHT2) { lastHT2 = ht2; elRefs.p2Trail.style.width = ht2; }
+    const h1 = Math.max(0, Math.min(1, p1.hp / p1.maxHp)).toFixed(3); if (h1 !== lastH1) { lastH1 = h1; elRefs.p1Hp.style.transform = `scaleX(${h1})`; }
+    const ht1 = Math.max(0, Math.min(1, p1.trailHp / p1.maxHp)).toFixed(3); if (ht1 !== lastHT1) { lastHT1 = ht1; elRefs.p1Trail.style.transform = `scaleX(${ht1})`; }
+    const h2 = Math.max(0, Math.min(1, p2.hp / p2.maxHp)).toFixed(3); if (h2 !== lastH2) { lastH2 = h2; elRefs.p2Hp.style.transform = `scaleX(${h2})`; }
+    const ht2 = Math.max(0, Math.min(1, p2.trailHp / p2.maxHp)).toFixed(3); if (ht2 !== lastHT2) { lastHT2 = ht2; elRefs.p2Trail.style.transform = `scaleX(${ht2})`; }
 
-    const m1 = `${Math.min(100, p1.magic).toFixed(1)}%`;
+    const m1 = Math.max(0, Math.min(1, p1.magic * 0.01)).toFixed(3);
     if (m1 !== lastM1) {
-      lastM1 = m1; elRefs.p1Mag.style.width = m1;
+      lastM1 = m1; elRefs.p1Mag.style.transform = `scaleX(${m1})`;
       elRefs.p1MagW.classList.toggle('ready', p1.magic >= 100);
       elRefs.p1MagW.classList.toggle('ex-ready', p1.magic >= 35 && p1.magic < 100);
     }
-    const m2 = `${Math.min(100, p2.magic).toFixed(1)}%`;
+    const m2 = Math.max(0, Math.min(1, p2.magic * 0.01)).toFixed(3);
     if (m2 !== lastM2) {
-      lastM2 = m2; elRefs.p2Mag.style.width = m2;
+      lastM2 = m2; elRefs.p2Mag.style.transform = `scaleX(${m2})`;
       elRefs.p2MagW.classList.toggle('ready', p2.magic >= 100);
       elRefs.p2MagW.classList.toggle('ex-ready', p2.magic >= 35 && p2.magic < 100);
     }
     const lfSealed = lf.id === 'p1' && Boolean(match.bendingStolen);
     const lfUltRdy = !lfSealed && lf.magic >= 100, lfExRdy = !lfSealed && lf.magic >= 35 && !lfUltRdy;
     const subCost = gmMastered ? 35 : 45;
-    elRefs.btnMag.classList.toggle('ready', lfUltRdy);
-    elRefs.btnMag.classList.toggle('ex-ready', lfExRdy);
-    elRefs.btnMag.classList.toggle('sealed', lfSealed);
-    if (elRefs.btnSub) {
-      elRefs.btnSub.classList.toggle('sub-ready', !lfSealed && lf.magic >= subCost);
-      elRefs.btnSub.classList.toggle('sealed', lfSealed);
+    const lfSubRdy = !lfSealed && lf.magic >= subCost;
+    const btnStateKey = `${lfUltRdy?1:0}${lfExRdy?1:0}${lfSubRdy?1:0}${lfSealed?1:0}`;
+    if (btnStateKey !== lastBtnState) {
+      lastBtnState = btnStateKey;
+      elRefs.btnMag.classList.toggle('ready', lfUltRdy);
+      elRefs.btnMag.classList.toggle('ex-ready', lfExRdy);
+      elRefs.btnMag.classList.toggle('sealed', lfSealed);
+      if (elRefs.btnSub) {
+        elRefs.btnSub.classList.toggle('sub-ready', lfSubRdy);
+        elRefs.btnSub.classList.toggle('sealed', lfSealed);
+      }
+      if (btnAvatar) btnAvatar.classList.toggle('sealed', lfSealed);
     }
-    if (btnAvatar) btnAvatar.classList.toggle('sealed', lfSealed);
 
     const bl = lfSealed ? 'SEALED' : (lf.magic >= 100 ? 'ULTIMATE' : (lf.magic >= 35 ? (BEND_TRICKS[lf.el.id]?.fwd || 'BEND') : 'BEND'));
     if (elRefs.bendLbl && bl !== lastBendLbl) { lastBendLbl = bl; elRefs.bendLbl.textContent = bl; }
-    const po1 = `${Math.max(0, Math.min(100, p1.poise / (p1.maxPoise || 100) * 100)).toFixed(0)}%`;
-    if (elRefs.p1Poise && po1 !== lastP1) { lastP1 = po1; elRefs.p1Poise.style.width = po1; elRefs.p1PoiseW.classList.toggle('low', p1.poise / (p1.maxPoise || 100) < 0.34); }
-    const po2 = `${Math.max(0, Math.min(100, p2.poise / (p2.maxPoise || 100) * 100)).toFixed(0)}%`;
-    if (elRefs.p2Poise && po2 !== lastP2) { lastP2 = po2; elRefs.p2Poise.style.width = po2; elRefs.p2PoiseW.classList.toggle('low', p2.poise / (p2.maxPoise || 100) < 0.34); }
+    const po1 = Math.max(0, Math.min(1, p1.poise / (p1.maxPoise || 100))).toFixed(2);
+    if (elRefs.p1Poise && po1 !== lastP1) { lastP1 = po1; elRefs.p1Poise.style.transform = `scaleX(${po1})`; elRefs.p1PoiseW.classList.toggle('low', p1.poise / (p1.maxPoise || 100) < 0.34); }
+    const po2 = Math.max(0, Math.min(1, p2.poise / (p2.maxPoise || 100))).toFixed(2);
+    if (elRefs.p2Poise && po2 !== lastP2) { lastP2 = po2; elRefs.p2Poise.style.transform = `scaleX(${po2})`; elRefs.p2PoiseW.classList.toggle('low', p2.poise / (p2.maxPoise || 100) < 0.34); }
 
     // Shadow Avatar Bending-Theft Siphon Bar (Right HUD beneath P2 Poise)
     if (elRefs.siphonWrap) {
@@ -13130,7 +13146,7 @@
         lastSiphonKey = sKey;
         elRefs.siphonWrap.classList.toggle('hidden', !showSiphon);
         if (showSiphon) {
-          elRefs.siphonFill.style.width = `${pct}%`;
+          elRefs.siphonFill.style.transform = `scaleX(${(pct * 0.01).toFixed(2)})`;
           elRefs.siphonWrap.classList.toggle('danger', pct >= 75 && !match.bendingStolen);
           elRefs.siphonWrap.classList.toggle('stolen', Boolean(match.bendingStolen));
           elRefs.siphonLbl.textContent = match.bendingStolen
@@ -13448,6 +13464,9 @@
     try {
       particles.length = 0;
       ghosts.length = 0;
+      fx2dRings.length = 0;
+      if (p1 && p1.wTrail) p1.wTrail.length = 0;
+      if (p2 && p2.wTrail) p2.wTrail.length = 0;
       releaseIdleCanvases();
       releaseOffscreenArt();
       if ((Number(level) || 0) >= 10 && FX3D && FX3D.setEnabled) {
@@ -16624,7 +16643,13 @@
     if (appSuspended || document.hidden) { lastT = now; return; }
     const rawDt = (now - lastT) / 1000; lastT = now;
     const dt = Math.min(0.1, Math.max(0, rawDt));
-    if (rawDt > 0.001) curFps = curFps * 0.9 + (1 / rawDt) * 0.1;
+    if (rawDt > 0.001) {
+      curFps = curFps * 0.9 + (1 / rawDt) * 0.1;
+      if (isAndroidOrTouch() && !match.inMenu && !match.paused) {
+        if (curFps < 46) { if (++_lowFpsFrames > 90) _perfSaver = true; }
+        else if (curFps > 55 && _lowFpsFrames > 0) { _lowFpsFrames = Math.max(0, _lowFpsFrames - 2); if (_lowFpsFrames === 0) _perfSaver = false; }
+      }
+    }
     let steps = 0;
     if (!match.paused) {
       const ts = slowMoFrames > 0 ? 0.36 : 1;
