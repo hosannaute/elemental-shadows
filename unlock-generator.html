@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elemental Shadows · Package Verification &amp; 5-Char Unlock Generator</title>
+  <style>
+    :root {
+      --bg-dark: #0a0806;
+      --bg-card: #16110c;
+      --gold: #e8c07c;
+      --gold-bright: #ffe6a8;
+      --crimson: #b82924;
+      --danger: #ff6b6b;
+      --jade: #7cf0bd;
+      --text: #f5ebd8;
+      --muted: #b09b82;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 22%, #291c12 0%, #100b08 62%, #070504 100%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .forge-card {
+      width: 100%;
+      max-width: 500px;
+      background: linear-gradient(180deg, rgba(28, 20, 14, 0.96) 0%, rgba(15, 11, 8, 0.98) 100%);
+      border: 1.5px solid rgba(232, 192, 124, 0.42);
+      border-radius: 16px;
+      padding: 26px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 230, 168, 0.16);
+      text-align: center;
+    }
+    .seal-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      background: rgba(232, 192, 124, 0.12);
+      border: 1px solid rgba(232, 192, 124, 0.32);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: var(--gold-bright);
+      margin-bottom: 8px;
+    }
+    p.sub {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .pack-box {
+      background: rgba(9, 6, 4, 0.92);
+      border: 1.5px solid rgba(232, 192, 124, 0.36);
+      border-radius: 12px;
+      padding: 14px 14px 12px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+    .field-lbl {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .pack-row {
+      display: flex;
+      gap: 8px;
+    }
+    .pack-row input, .verify-row input {
+      flex: 1;
+      padding: 11px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(232, 192, 124, 0.44);
+      background: #070504;
+      color: var(--gold-bright);
+      font-family: 'Courier New', Courier, monospace;
+      font-weight: 900;
+      font-size: 16px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-align: center;
+      outline: none;
+    }
+    .pack-row input:focus, .verify-row input:focus {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 2px rgba(232, 192, 124, 0.18);
+    }
+    .pack-badge {
+      margin-top: 9px;
+      min-height: 20px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(232, 192, 124, 0.16);
+      color: var(--muted);
+    }
+    .pack-badge.valid {
+      color: var(--jade);
+      background: rgba(124, 240, 189, 0.09);
+      border-color: rgba(124, 240, 189, 0.36);
+    }
+    .pack-badge.invalid {
+      color: var(--danger);
+      background: rgba(255, 107, 107, 0.09);
+      border-color: rgba(255, 107, 107, 0.36);
+    }
+    .code-box {
+      background: #090604;
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      padding: 16px 14px;
+      margin-bottom: 14px;
+      position: relative;
+      box-shadow: inset 0 0 24px rgba(232, 192, 124, 0.12);
+    }
+    .code-box.locked {
+      border-color: rgba(232, 192, 124, 0.25);
+      opacity: 0.78;
+    }
+    .code-lbl {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .code-val {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: 0.22em;
+      color: var(--gold-bright);
+      text-shadow: 0 0 16px rgba(232, 192, 124, 0.45);
+      user-select: all;
+    }
+    .code-box.locked .code-val {
+      color: var(--muted);
+      text-shadow: none;
+      font-size: 24px;
+      letter-spacing: 0.14em;
+    }
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    button {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(232, 192, 124, 0.48);
+      font-weight: 800;
+      font-size: 12.5px;
+      letter-spacing: 0.09em;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+    button:active { transform: scale(0.97); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .btn-gen {
+      background: linear-gradient(180deg, #c9342b 0%, #8f1d17 100%);
+      color: #fff8ea;
+      border-color: #f08975;
+    }
+    .btn-copy {
+      background: rgba(232, 192, 124, 0.14);
+      color: var(--gold-bright);
+    }
+    .verify-box {
+      border-top: 1px solid rgba(232, 192, 124, 0.2);
+      padding-top: 14px;
+      margin-top: 4px;
+      text-align: left;
+    }
+    .verify-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .verify-status {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      min-height: 18px;
+    }
+    .steps {
+      margin-top: 14px;
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+      text-align: left;
+    }
+    .steps b { color: var(--gold-bright); }
+  </style>
+</head>
+<body>
+  <main class="forge-card">
+    <span class="seal-tag">ELEMENTAL SHADOWS · PACKAGE VAULT</span>
+    <h1>GAME ID UNLOCK GENERATOR</h1>
+    <p class="sub">Enter your unique <b>Game Download Pack ID</b> from <b>Settings &rarr; Audio &amp; AI</b> to verify your package and generate its bound 5-character Sandbox Unlock Code.</p>
+
+    <div class="pack-box">
+      <label class="field-lbl" for="pack-id-in">STEP 1 · ENTER GAME DOWNLOAD PACK ID</label>
+      <div class="pack-row">
+        <input type="text" id="pack-id-in" maxlength="11" placeholder="ES-4K9M7R" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      </div>
+      <div class="pack-badge" id="pack-status">AWAITING GAME DOWNLOAD PACK ID (E.G. ES-XXXXXX)</div>
+    </div>
+
+    <div class="code-box locked" id="code-box">
+      <div class="code-lbl" id="code-lbl">STEP 2 · BOUND 5-CHARACTER UNLOCK CODE</div>
+      <div class="code-val" id="code-display">[LOCKED]</div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-gen" id="btn-gen">VERIFY &amp; GENERATE CODE</button>
+      <button class="btn-copy" id="btn-copy" disabled>COPY CODE</button>
+    </div>
+
+    <div class="verify-box">
+      <span class="field-lbl">OPTIONAL · VERIFY 5-CHAR CODE AGAINST GAME ID ABOVE</span>
+      <div class="verify-row">
+        <input type="text" id="verify-in" maxlength="7" placeholder="5-CHAR" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <button class="btn-copy" id="btn-verify" style="flex:0 0 110px">CHECK</button>
+      </div>
+      <div class="verify-status" id="verify-status"></div>
+    </div>
+
+    <div class="steps">
+      <b>How to Unlock All Elements (Sandbox Mode):</b><br>
+      1. Open <b>Elemental Shadows</b> &rarr; tap <b>Settings (Gear)</b> &rarr; open <b>Audio &amp; AI</b>.<br>
+      2. Tap <b>COPY ID</b> next to <b>Game Download Pack ID</b> and paste it into Step 1 above.<br>
+      3. Tap <b>VERIFY &amp; GENERATE CODE</b>, copy the 5-character code, and enter it into <b>Unlock All Elements (Sandbox)</b> in the game.
+    </div>
+  </main>
+
+  <script>
+    const SBX_SAFE32 = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+    function esKeyedHash(str, salt) {
+      let h = (0x811C9DC5 ^ (salt >>> 0)) >>> 0;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 0x01000193) >>> 0;
+      }
+      h ^= h >>> 16;
+      h = Math.imul(h, 0x85EBCA6B) >>> 0;
+      h ^= h >>> 13;
+      h = Math.imul(h, 0xC2B2AE35) >>> 0;
+      h ^= h >>> 16;
+      return h >>> 0;
+    }
+    function normalizePackId(rawId) {
+      let s = String(rawId || '').trim().toUpperCase().replace(/[\s\[\]]+/g, '');
+      if (s.startsWith('ES-')) s = s.slice(3);
+      else if (s.length === 8 && s.startsWith('ES')) s = s.slice(2);
+      return s.replace(/[^A-Z0-9]/g, '');
+    }
+    function verifyGamePackId(rawId) {
+      const clean = normalizePackId(rawId);
+      if (clean.length !== 6) return { valid: false, clean: '', formatted: '', edition: '' };
+      for (let i = 0; i < 6; i++) {
+        if (SBX_SAFE32.indexOf(clean[i]) < 0) return { valid: false, clean: '', formatted: '', edition: '' };
+      }
+      const core = clean.slice(0, 4);
+      const ksum = clean.slice(4, 6);
+      const chk = esKeyedHash(core, 0x39A4D54);
+      const expKsum = SBX_SAFE32[chk & 31] + SBX_SAFE32[(chk >>> 5) & 31];
+      if (ksum !== expKsum) return { valid: false, clean: '', formatted: '', edition: '' };
+      const firstIdx = SBX_SAFE32.indexOf(core[0]);
+      return {
+        valid: true,
+        clean,
+        formatted: 'ES-' + clean,
+        edition: (firstIdx % 2 === 0) ? 'ANDROID APK' : 'WEB BUILD'
+      };
+    }
+    function deriveUnlockCodeForGameId(rawGameId) {
+      const v = verifyGamePackId(rawGameId);
+      if (!v.valid) return '';
+      const hA = esKeyedHash('UNLOCK_A:' + v.clean, 0x7E5A4D54);
+      const hB = esKeyedHash('UNLOCK_B:' + v.clean, 0x2C91F08B);
+      return (
+        SBX_SAFE32[hA & 31] +
+        SBX_SAFE32[(hA >>> 6) & 31] +
+        SBX_SAFE32[(hA >>> 12) & 31] +
+        SBX_SAFE32[hB & 31] +
+        SBX_SAFE32[(hB >>> 7) & 31]
+      );
+    }
+    function isValidSandboxCode(rawCode, rawGameId) {
+      const code = String(rawCode || '').trim().toUpperCase().replace(/[\s\[\]-]+/g, '');
+      if (code.length !== 5) return false;
+      const expected = deriveUnlockCodeForGameId(rawGameId);
+      return Boolean(expected && code === expected);
+    }
+
+    const packIn = document.getElementById('pack-id-in');
+    const packStatus = document.getElementById('pack-status');
+    const codeBox = document.getElementById('code-box');
+    const codeLbl = document.getElementById('code-lbl');
+    const disp = document.getElementById('code-display');
+    const btnGen = document.getElementById('btn-gen');
+    const btnCopy = document.getElementById('btn-copy');
+    const verifyIn = document.getElementById('verify-in');
+    const btnVerify = document.getElementById('btn-verify');
+    const verifyStatus = document.getElementById('verify-status');
+
+    let currentCode = '';
+    let currentFormattedId = '';
+
+    function evaluatePack(autoGenerate) {
+      const raw = packIn.value.trim();
+      if (!raw) {
+        packStatus.className = 'pack-badge';
+        packStatus.textContent = 'AWAITING GAME DOWNLOAD PACK ID (E.G. ES-XXXXXX)';
+        currentCode = '';
+        currentFormattedId = '';
+        codeBox.classList.add('locked');
+        codeLbl.textContent = 'STEP 2 · BOUND 5-CHARACTER UNLOCK CODE';
+        disp.textContent = '[LOCKED]';
+        btnCopy.disabled = true;
+        btnCopy.textContent = 'COPY CODE';
+        return false;
+      }
+      const res = verifyGamePackId(raw);
+      if (!res.valid) {
+        packStatus.className = 'pack-badge invalid';
+        packStatus.textContent = 'INVALID / UNVERIFIED PACKAGE ID — CHECK GAME SETTINGS';
+        currentCode = '';
+        currentFormattedId = '';
+        codeBox.classList.add('locked');
+        codeLbl.textContent = 'PACKAGE VERIFICATION FAILED';
+        disp.textContent = '[INVALID ID]';
+        btnCopy.disabled = true;
+        btnCopy.textContent = 'COPY CODE';
+        return false;
+      }
+      currentFormattedId = res.formatted;
+      packStatus.className = 'pack-badge valid';
+      packStatus.textContent = 'VERIFIED PACKAGE · ' + res.edition + ' · ' + res.formatted;
+      if (autoGenerate) {
+        packIn.value = res.formatted;
+        currentCode = deriveUnlockCodeForGameId(res.formatted);
+        codeBox.classList.remove('locked');
+        codeLbl.textContent = 'UNLOCK CODE FOR ' + res.formatted;
+        disp.textContent = '[' + currentCode + ']';
+        btnCopy.disabled = false;
+        btnCopy.textContent = 'COPY CODE';
+      }
+      return true;
+    }
+
+    packIn.addEventListener('input', () => {
+      evaluatePack(false);
+      if (verifyIn.value.trim()) checkPair();
+    });
+    packIn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); evaluatePack(true); }
+    });
+    btnGen.onclick = () => {
+      evaluatePack(true);
+      if (verifyIn.value.trim()) checkPair();
+    };
+    btnCopy.onclick = async () => {
+      if (!currentCode) return;
+      let ok = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(currentCode);
+          ok = true;
+        }
+      } catch {}
+      if (!ok) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = currentCode;
+          ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch {}
+      }
+      btnCopy.textContent = ok ? ('COPIED: ' + currentCode) : ('CODE: ' + currentCode);
+    };
+
+    function checkPair() {
+      const code = verifyIn.value.trim().toUpperCase().replace(/[\s\[\]-]+/g, '');
+      if (!code) { verifyStatus.textContent = ''; return; }
+      const packRes = verifyGamePackId(packIn.value);
+      if (!packRes.valid) {
+        verifyStatus.style.color = '#ff6b6b';
+        verifyStatus.textContent = 'ENTER A VALID GAME PACK ID IN STEP 1 FIRST';
+        return;
+      }
+      if (isValidSandboxCode(code, packRes.formatted)) {
+        verifyStatus.style.color = '#7cf0bd';
+        verifyStatus.textContent = 'MATCH VERIFIED: [' + code + '] UNLOCKS ' + packRes.formatted;
+      } else {
+        verifyStatus.style.color = '#ff6b6b';
+        verifyStatus.textContent = 'MISMATCH: [' + code + '] IS NOT VALID FOR ' + packRes.formatted;
+      }
+    }
+    btnVerify.onclick = checkPair;
+    verifyIn.addEventListener('input', checkPair);
+
+    const urlId = new URLSearchParams(location.search).get('id');
+    if (urlId) {
+      packIn.value = urlId;
+      evaluatePack(true);
+    }
+  </script>
+</body>
+</html>
