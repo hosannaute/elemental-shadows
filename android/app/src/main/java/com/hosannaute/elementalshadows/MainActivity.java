@@ -39,6 +39,11 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.window.OnBackInvokedCallback;
 import android.window.OnBackInvokedDispatcher;
+import android.graphics.Rect;
+import android.view.ActionMode;
+import android.webkit.WebMessage;
+import android.webkit.WebMessagePort;
+import java.util.Arrays;
 
 import androidx.webkit.WebViewAssetLoader;
 
@@ -63,6 +68,8 @@ public class MainActivity extends Activity {
     private volatile String cachedPackSeed = null;
     private static final long HAPTIC_MIN_GAP_MS = 32L;
 
+    private static boolean sDataDirInitialized = false;
+    private boolean webViewPaused = false;
     private int renderCrashCount = 0;
     private long lastRenderCrashAt = 0L;
     private boolean backEvalPending = false;
@@ -197,8 +204,9 @@ public class MainActivity extends Activity {
 
         // Proactively disable Chromium WebView background GPU/WebGL overhead on low-RAM Android devices
         try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                // Keep single-process WebView memory footprint lean
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && !sDataDirInitialized) {
+                // Keep single-process WebView memory footprint lean and never call twice per process
+                sDataDirInitialized = true;
                 WebView.setDataDirectorySuffix("es_dojo");
             }
         } catch (Throwable ignored) { }
@@ -221,6 +229,54 @@ public class MainActivity extends Activity {
         }
     }
 
+    private final class DojoWebView extends WebView {
+        private int lastExclW = -1;
+        private int lastExclH = -1;
+
+        DojoWebView(Context ctx) {
+            super(ctx);
+        }
+
+        @Override
+        public ActionMode startActionMode(ActionMode.Callback callback) {
+            return null;
+        }
+
+        @Override
+        public ActionMode startActionMode(ActionMode.Callback callback, int type) {
+            return null;
+        }
+
+        @Override
+        protected void onSizeChanged(int w, int h, int oldw, int oldh) {
+            super.onSizeChanged(w, h, oldw, oldh);
+            updateGestureExclusion(w, h);
+        }
+
+        @Override
+        protected void onLayout(boolean changed, int left, int top, int right, int bottom) {
+            super.onLayout(changed, left, top, right, bottom);
+            if (changed) {
+                updateGestureExclusion(right - left, bottom - top);
+            }
+        }
+
+        private void updateGestureExclusion(int w, int h) {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || w <= 0 || h <= 0) return;
+            if (w == lastExclW && h == lastExclH) return;
+            lastExclW = w;
+            lastExclH = h;
+            try {
+                int top = Math.max(0, h - dp(180));
+                int sideW = Math.min(w / 2, dp(220));
+                if (sideW <= 0 || top >= h) return;
+                Rect leftRect = new Rect(0, top, sideW, h);
+                Rect rightRect = new Rect(Math.max(sideW, w - sideW), top, w, h);
+                setSystemGestureExclusionRects(Arrays.asList(leftRect, rightRect));
+            } catch (Throwable ignored) { }
+        }
+    }
+
     @SuppressLint("SetJavaScriptEnabled")
     private void initWebView() {
         try {
@@ -229,9 +285,9 @@ public class MainActivity extends Activity {
             // frantic multi-finger tapping). The WebView is destroyed in onDestroy, so no leak.
             WebView wv;
             try {
-                wv = new WebView(this);
+                wv = new DojoWebView(this);
             } catch (Throwable fallback) {
-                wv = new WebView(getApplicationContext());
+                wv = new DojoWebView(getApplicationContext());
             }
             wv.setBackgroundColor(Color.parseColor("#0b0908"));
             wv.setOverScrollMode(View.OVER_SCROLL_NEVER);
@@ -246,7 +302,11 @@ public class MainActivity extends Activity {
             wv.setHapticFeedbackEnabled(false);
             wv.setSoundEffectsEnabled(false);
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                try { wv.setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, true); } catch (Throwable ignored) { }
+                try {
+                    wv.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS);
+                    wv.setDefaultFocusHighlightEnabled(false);
+                    wv.setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, true);
+                } catch (Throwable ignored) { }
             }
 
             WebSettings settings = wv.getSettings();
@@ -318,6 +378,17 @@ public class MainActivity extends Activity {
                     if (renderCrashCount > 0 && SystemClock.elapsedRealtime() - lastRenderCrashAt > 30000L) {
                         renderCrashCount = 0;
                     }
+                    if (wifiDuelManager != null && view == webView && url != null && url.startsWith("https://appassets.androidplatform.net/")) {
+                        try {
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                                WebMessagePort[] ports = view.createWebMessageChannel();
+                                if (ports != null && ports.length >= 2) {
+                                    wifiDuelManager.attachWebMessagePort(ports[0]);
+                                    view.postWebMessage(new WebMessage("__es_wifi_port", new WebMessagePort[]{ports[1]}), Uri.parse(ENTRY_URL));
+                                }
+                            }
+                        } catch (Throwable ignored) { }
+                    }
                 }
 
                 @Override
@@ -356,6 +427,7 @@ public class MainActivity extends Activity {
             });
 
             webView = wv;
+            webViewPaused = false;
             if (wifiDuelManager != null) wifiDuelManager.attachWebView(wv);
             setContentView(wv);
             try { wv.resumeTimers(); } catch (Throwable ignored) { }
@@ -451,7 +523,10 @@ public class MainActivity extends Activity {
     private void detachAndDestroyWebView() {
         WebView wv = webView;
         webView = null;
-        if (wifiDuelManager != null) wifiDuelManager.attachWebView(null);
+        if (wifiDuelManager != null) {
+            wifiDuelManager.attachWebMessagePort(null);
+            wifiDuelManager.attachWebView(null);
+        }
         if (wv != null) {
             try {
                 wv.stopLoading();
@@ -501,16 +576,45 @@ public class MainActivity extends Activity {
         if (hasFocus) applyImmersiveFullscreen();
     }
 
+    private void pauseWebViewIfNeeded() {
+        if (webView != null && !webViewPaused) {
+            webViewPaused = true;
+            try {
+                webView.evaluateJavascript("window.onAndroidLifecycle && window.onAndroidLifecycle('pause')", null);
+                webView.onPause();
+                webView.pauseTimers();
+            } catch (Throwable ignored) { }
+        }
+    }
+
+    private void resumeWebViewIfNeeded() {
+        if (webView != null) {
+            if (webViewPaused) {
+                webViewPaused = false;
+                try {
+                    webView.onResume();
+                    webView.resumeTimers();
+                    webView.evaluateJavascript("window.onAndroidLifecycle && window.onAndroidLifecycle('resume')", null);
+                } catch (Throwable ignored) { }
+            } else {
+                try {
+                    webView.onResume();
+                    webView.resumeTimers();
+                } catch (Throwable ignored) { }
+            }
+        }
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        resumeWebViewIfNeeded();
+    }
+
     @Override
     protected void onResume() {
         super.onResume();
-        if (webView != null) {
-            try {
-                webView.onResume();
-                webView.resumeTimers();
-                webView.evaluateJavascript("window.onAndroidLifecycle && window.onAndroidLifecycle('resume')", null);
-            } catch (Throwable ignored) { }
-        }
+        resumeWebViewIfNeeded();
         if (wifiDuelManager != null) {
             try { wifiDuelManager.onResume(); } catch (Throwable ignored) { }
         }
@@ -519,21 +623,20 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onPause() {
-        if (webView != null) {
-            try {
-                webView.evaluateJavascript("window.onAndroidLifecycle && window.onAndroidLifecycle('pause')", null);
-            } catch (Throwable ignored) { }
-        }
+        boolean keepAliveForWifi = (wifiDuelManager != null && wifiDuelManager.hasActiveSession());
         if (wifiDuelManager != null) {
             try { wifiDuelManager.onPause(); } catch (Throwable ignored) { }
         }
-        if (webView != null) {
-            try {
-                webView.onPause();
-                webView.pauseTimers();
-            } catch (Throwable ignored) { }
+        if (!keepAliveForWifi) {
+            pauseWebViewIfNeeded();
         }
         super.onPause();
+    }
+
+    @Override
+    protected void onStop() {
+        pauseWebViewIfNeeded();
+        super.onStop();
     }
 
     @Override

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Elemental Shadows · Package Verification &amp; 5-Char Unlock Generator</title>
+  <title>Elemental Shadows · Package Verification &amp; 5-Char Armory Unlock Generator</title>
   <style>
     :root {
       --bg-dark: #0a0806;
@@ -217,9 +217,9 @@
 </head>
 <body>
   <main class="forge-card">
-    <span class="seal-tag">ELEMENTAL SHADOWS · PACKAGE VAULT</span>
-    <h1>GAME ID UNLOCK GENERATOR</h1>
-    <p class="sub">Enter your unique <b>Game Download Pack ID</b> from <b>Settings &rarr; Audio &amp; AI</b> to verify your package and generate its bound 5-character Sandbox Unlock Code.</p>
+    <span class="seal-tag">ELEMENTAL SHADOWS · ARMORY VAULT</span>
+    <h1>ARMORY STORE UNLOCK GENERATOR</h1>
+    <p class="sub">Enter your unique <b>Game Download Pack ID</b> from <b>Settings &rarr; Audio &amp; AI</b> to verify your package and generate its bound 5-character Armory Store Unlock Code. Unlocks all Weapons, Armor, Enchants, Scrolls &amp; Mastery while keeping Elements &amp; Story Tribes intact until defeated!</p>
 
     <div class="pack-box">
       <label class="field-lbl" for="pack-id-in">STEP 1 · ENTER GAME DOWNLOAD PACK ID</label>
@@ -230,7 +230,7 @@
     </div>
 
     <div class="code-box locked" id="code-box">
-      <div class="code-lbl" id="code-lbl">STEP 2 · BOUND 5-CHARACTER UNLOCK CODE</div>
+      <div class="code-lbl" id="code-lbl">STEP 2 · BOUND 5-CHARACTER ARMORY CODE</div>
       <div class="code-val" id="code-display">[LOCKED]</div>
     </div>
 
@@ -249,10 +249,11 @@
     </div>
 
     <div class="steps">
-      <b>How to Unlock All Elements (Sandbox Mode):</b><br>
+      <b>How to Unlock All Armory Store Weapons, Armor, Scrolls &amp; Gear:</b><br>
       1. Open <b>Elemental Shadows</b> &rarr; tap <b>Settings (Gear)</b> &rarr; open <b>Audio &amp; AI</b>.<br>
       2. Tap <b>COPY ID</b> next to <b>Game Download Pack ID</b> and paste it into Step 1 above.<br>
-      3. Tap <b>VERIFY &amp; GENERATE CODE</b>, copy the 5-character code, and enter it into <b>Unlock All Elements (Sandbox)</b> in the game.
+      3. Tap <b>VERIFY &amp; GENERATE CODE</b>, copy the 5-character code, and enter it into <b>Unlock All Armory Store</b> in the game.<br>
+      4. Everything in the <b>Armory Store</b> unlocks immediately &mdash; Story Elements &amp; Tribes remain locked until you defeat enemies and progress!
     </div>
   </main>
 
@@ -338,7 +339,7 @@
         currentCode = '';
         currentFormattedId = '';
         codeBox.classList.add('locked');
-        codeLbl.textContent = 'STEP 2 · BOUND 5-CHARACTER UNLOCK CODE';
+        codeLbl.textContent = 'STEP 2 · BOUND 5-CHARACTER ARMORY CODE';
         disp.textContent = '[LOCKED]';
         btnCopy.disabled = true;
         btnCopy.textContent = 'COPY CODE';
@@ -364,7 +365,7 @@
         packIn.value = res.formatted;
         currentCode = deriveUnlockCodeForGameId(res.formatted);
         codeBox.classList.remove('locked');
-        codeLbl.textContent = 'UNLOCK CODE FOR ' + res.formatted;
+        codeLbl.textContent = 'ARMORY CODE FOR ' + res.formatted;
         disp.textContent = '[' + currentCode + ']';
         btnCopy.disabled = false;
         btnCopy.textContent = 'COPY CODE';
@@ -416,7 +417,7 @@
       }
       if (isValidSandboxCode(code, packRes.formatted)) {
         verifyStatus.style.color = '#7cf0bd';
-        verifyStatus.textContent = 'MATCH VERIFIED: [' + code + '] UNLOCKS ' + packRes.formatted;
+        verifyStatus.textContent = 'MATCH VERIFIED: [' + code + '] UNLOCKS ARMORY FOR ' + packRes.formatted;
       } else {
         verifyStatus.style.color = '#ff6b6b';
         verifyStatus.textContent = 'MISMATCH: [' + code + '] IS NOT VALID FOR ' + packRes.formatted;

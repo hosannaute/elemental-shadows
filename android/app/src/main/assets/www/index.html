@@ -1832,6 +1832,7 @@
     try {
       const t = audioCtx.currentTime;
       const o = audioCtx.createOscillator(), f = audioCtx.createBiquadFilter(), g = audioCtx.createGain();
+      setTimeout(() => rel(o, f, g), (dur + 0.35) * 1000);
       o.type = shamisen ? 'sawtooth' : 'triangle';
       o.frequency.setValueAtTime(freq * (shamisen ? 1.015 : 1.006), t);
       o.frequency.exponentialRampToValueAtTime(freq, t + 0.022);
@@ -1855,6 +1856,7 @@
     const relO = (o, g) => { if (oDone) return; oDone = true; bgmVoices = Math.max(0, bgmVoices - 1); try { if (o) o.disconnect(); if (g) g.disconnect(); } catch {} };
     try {
       const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      setTimeout(() => relO(o, g), (dur + 0.35) * 1000);
       o.type = 'sine';
       o.frequency.setValueAtTime(freq * 0.96, t);
       o.frequency.exponentialRampToValueAtTime(freq, t + 0.14);
@@ -1874,9 +1876,10 @@
     if (nb && bgmVoices < BGM_VOICE_CAP) {
       bgmVoices++;
       let nsDone = false;
-      const relNs = (ns, bp, ng) => { if (nsDone) return; nsDone = true; bgmVoices = Math.max(0, bgmVoices - 1); try { if (ns) ns.disconnect(); if (bp) bp.disconnect(); if (ng) ng.disconnect(); } catch {} };
+      const relNs = (ns, bp, ng) => { if (nsDone) return; nsDone = true; bgmVoices = Math.max(0, bgmVoices - 1); try { if (ns) { try { ns.stop(); } catch {} ns.disconnect(); } if (bp) bp.disconnect(); if (ng) ng.disconnect(); } catch {} };
       try {
         const ns = audioCtx.createBufferSource(), bp = audioCtx.createBiquadFilter(), ng = audioCtx.createGain();
+        setTimeout(() => relNs(ns, bp, ng), (dur * 0.88 + 0.35) * 1000);
         ns.buffer = nb; ns.loop = true;
         bp.type = 'bandpass'; bp.frequency.value = Math.min(3400, freq * 2.1); bp.Q.value = 3.2;
         ng.gain.setValueAtTime(0.0005, t);
@@ -1898,6 +1901,7 @@
     try {
       const t = audioCtx.currentTime;
       const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      setTimeout(() => rel(o, g), ((rim ? 0.08 : 0.30) + 0.35) * 1000);
       o.type = rim ? 'triangle' : 'sine';
       o.frequency.setValueAtTime(rim ? freq * 4.8 : freq * 1.45, t);
       o.frequency.exponentialRampToValueAtTime(rim ? freq * 1.6 : Math.max(34, freq * 0.42), t + (rim ? 0.05 : 0.24));
@@ -1916,6 +1920,7 @@
     const rel = (o, g) => { if (done) return; done = true; bgmVoices = Math.max(0, bgmVoices - 1); try { if (o) o.disconnect(); if (g) g.disconnect(); } catch {} };
     try {
       const t = audioCtx.currentTime, o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      setTimeout(() => rel(o, g), 400);
       o.type = 'triangle';
       o.frequency.setValueAtTime(2180, t); o.frequency.exponentialRampToValueAtTime(1640, t + 0.032);
       g.gain.setValueAtTime(vol * settings.volume, t); g.gain.exponentialRampToValueAtTime(0.0008, t + 0.038);
@@ -2622,7 +2627,7 @@
       unlockedScrolls: [],
       playerName: 'SHADOW',
       storyIntroSeen: false, tutorialSeen: false, dojoLessonDone: false, avatarUnlocked: false,
-      endlessBest: 0, allySelected: '', sandboxUnlockAll: false, playerTag: 'smart',
+      endlessBest: 0, allySelected: '', armoryUnlockAll: false, sandboxUnlockAll: false, playerTag: 'smart',
       xp: 0, elMastery: {}, achievements: [],
       dailyStreak: 0, lastDailyDate: '', dailyChestDate: '', dailyChalsDate: '', dailyChals: [],
       dojoTrialsDone: [], wifiWins: 0, totalWins: 0,
@@ -2643,6 +2648,7 @@
       const realmProgress = (d.realmProgress && typeof d.realmProgress === 'object') ? { ...d.realmProgress } : {};
       cleared.forEach(cid => { realmProgress[cid] = 6; });
       const codeVerified = Boolean(d.sandboxCodeVerified && isValidSandboxCode(d.sandboxCodeUsed, gameId));
+      const armoryUnlockAll = Boolean(codeVerified && (d.armoryUnlockAll !== undefined ? d.armoryUnlockAll : d.sandboxUnlockAll));
       return {
         gameId,
         coins: typeof d.coins === 'number' ? d.coins : 35,
@@ -2667,7 +2673,8 @@
         allySelected: d.allySelected || '',
         sandboxCodeVerified: codeVerified,
         sandboxCodeUsed: codeVerified ? String(d.sandboxCodeUsed).trim().toUpperCase().replace(/[\s\[\]-]+/g, '') : '',
-        sandboxUnlockAll: Boolean(codeVerified && d.sandboxUnlockAll),
+        armoryUnlockAll,
+        sandboxUnlockAll: false,
         playerTag: ['smart', 'always', 'minimal'].includes(d.playerTag) ? d.playerTag : 'smart',
         xp: typeof d.xp === 'number' ? d.xp : (cleared.length * 140),
         elMastery: (d.elMastery && typeof d.elMastery === 'object') ? { ...d.elMastery } : {},
@@ -2824,14 +2831,15 @@
     }
   }
   function hasAffordableArmoryItem() {
-    const w = WEAPON_CATALOG.find(x => x.cost > 0 && !PROG.ownedWeapons.includes(x.id) && PROG.coins >= x.cost);
+    if (isArmoryStoreUnlocked()) return '';
+    const w = WEAPON_CATALOG.find(x => x.cost > 0 && !ownsWeapon(x.id) && PROG.coins >= x.cost);
     if (w) return `WEAPON READY: ${w.name.toUpperCase()} (${w.cost}C)`;
-    const g = GEAR_CATALOG.find(x => x.cost > 0 && !PROG.ownedGear.includes(x.id) && PROG.coins >= x.cost);
+    const g = GEAR_CATALOG.find(x => x.cost > 0 && !ownsGear(x.id) && PROG.coins >= x.cost);
     if (g) return `ARMOR READY: ${g.name.toUpperCase()} (${g.cost}C)`;
-    const e = (typeof ENCHANT_CATALOG !== 'undefined') && ENCHANT_CATALOG.find(x => x.cost > 0 && !PROG.ownedEnchants.includes(x.id) && PROG.coins >= x.cost);
+    const e = (typeof ENCHANT_CATALOG !== 'undefined') && ENCHANT_CATALOG.find(x => x.cost > 0 && !ownsEnchant(x.id) && PROG.coins >= x.cost);
     if (e) return `ENCHANT READY: ${e.name.toUpperCase()} (${e.cost}C)`;
     const u = UPGRADE_SPECS.find(x => {
-      const lv = PROG.upgrades[x.id] || 0;
+      const lv = getUpgradeRank(x.id);
       return lv < x.max && PROG.coins >= getUpgradeCost(x, lv);
     });
     if (u) return `UPGRADE READY: ${u.name.toUpperCase()}`;
@@ -2990,7 +2998,7 @@
   function isAndroidOrTouch() {
     return Boolean(window.AndroidHaptics || window.AndroidWifiDuel) || _initTouch;
   }
-  function isElUnlocked(elId) { return PROG.sandboxUnlockAll || PROG.avatarUnlocked || PROG.unlockedElements.includes(elId); }
+  function isElUnlocked(elId) { return Boolean(PROG.avatarUnlocked || PROG.unlockedElements.includes(elId)); }
   function getNextStoryStageIdx() {
     for (let i = 0; i < CAMPAIGN_STAGES.length; i++) {
       if (!PROG.cleared.includes(i)) return i;
@@ -2998,14 +3006,25 @@
     return CAMPAIGN_STAGES.length - 1;
   }
   function isStageUnlocked(stageId) {
-    if (PROG.sandboxUnlockAll || stageId <= 0) return true;
+    if (stageId <= 0) return true;
     if (PROG.cleared.includes(stageId)) return true;
     for (let i = 0; i < stageId; i++) {
       if (!PROG.cleared.includes(i)) return false;
     }
     return true;
   }
-  function hasScrollMastery(elId) { return PROG.unlockedScrolls.includes(elId); }
+  function isArmoryStoreUnlocked() { return Boolean(PROG.sandboxCodeVerified && PROG.armoryUnlockAll); }
+  function ownsWeapon(id) { return id === 'default' || isArmoryStoreUnlocked() || PROG.ownedWeapons.includes(id); }
+  function ownsEnchant(id) { return id === 'none' || isArmoryStoreUnlocked() || PROG.ownedEnchants.includes(id); }
+  function ownsGear(id) { return id === 'none' || isArmoryStoreUnlocked() || PROG.ownedGear.includes(id); }
+  function hasScrollMastery(elId) { return isArmoryStoreUnlocked() || PROG.unlockedScrolls.includes(elId); }
+  function getUpgradeRank(id) {
+    if (isArmoryStoreUnlocked()) {
+      const sp = UPGRADE_SPECS.find(x => x.id === id);
+      return sp ? sp.max : 10;
+    }
+    return PROG.upgrades[id] || 0;
+  }
   function getLocalFighter() { return (match.mode === 'wifi' && WIFI && WIFI.role === 'client') ? p2 : p1; }
   function isLocalFighter(f) { return Boolean(f && f === getLocalFighter()); }
   function getFighterPalette(f) {
@@ -3042,7 +3061,7 @@
     if (!f) return false;
     if (f.id === 'p1' && match.bendingStolen) return false;
     if (match.mode === 'wifi' && f.loadout) return Boolean(f.loadout.avatarUnlocked);
-    return f.id === 'p1' && (PROG.avatarUnlocked || PROG.sandboxUnlockAll);
+    return f.id === 'p1' && Boolean(PROG.avatarUnlocked);
   }
   function getActiveEnchant(f) {
     if (!f) return null;
@@ -3052,17 +3071,17 @@
     if (!enchId || enchId === 'none') return null;
     return ENCHANT_CATALOG.find(e => e.id === enchId) || null;
   }
-  function p1DmgMult() { return match.mode === 'wifi' ? 1.0 : (1 + (PROG.upgrades.edge || 0) * 0.08); }
+  function p1DmgMult() { return match.mode === 'wifi' ? 1.0 : (1 + getUpgradeRank('edge') * 0.08); }
   function p1HpBonus() {
     if (match.mode === 'wifi') return 0;
     const gSpec = GEAR_CATALOG.find(x => x.id === (PROG.equippedGear || 'none')) || GEAR_CATALOG[0];
-    return (PROG.upgrades.body || 0) * 90 + (gSpec.hpBonus || 0);
+    return getUpgradeRank('body') * 90 + (gSpec.hpBonus || 0);
   }
   function p1FlowMult() {
     if (match.mode === 'wifi') return 1.0;
     const g = PROG.equippedGear || 'none';
     const gFlow = g === 'crown' ? 0.22 : g === 'celestial_halo' ? 0.18 : g === 'monk' ? 0.12 : g === 'storm_mantle' ? 0.10 : 0;
-    return 1 + (PROG.upgrades.flow || 0) * 0.12 + gFlow;
+    return 1 + getUpgradeRank('flow') * 0.12 + gFlow;
   }
   function p1SpeedMult() {
     if (match.mode === 'wifi') return 1.0;
@@ -3113,16 +3132,19 @@
     if (boutIdx <= 2) {
       const target = WEAPON_CATALOG.find(x => x.tier === needTier) || WEAPON_CATALOG[WEAPON_CATALOG.length - 1];
       const ok = cur.wepTier >= needTier;
-      return { step: 'WEAPON', tier: needTier, name: target.name, cost: target.cost, ready: ok, label: ok ? `READY · T${cur.wepTier} WEAPON EQUIPPED` : `FORGE T${needTier} WEAPON: ${target.name.toUpperCase()} (${target.cost}C)` };
+      const ownedNote = ownsWeapon(target.id) ? 'OWNED — EQUIP IN ARMORY' : `${target.cost}C`;
+      return { step: 'WEAPON', tier: needTier, name: target.name, cost: target.cost, ready: ok, label: ok ? `READY · T${cur.wepTier} WEAPON EQUIPPED` : `FORGE T${needTier} WEAPON: ${target.name.toUpperCase()} (${ownedNote})` };
     }
     if (boutIdx <= 4) {
       const target = GEAR_CATALOG.find(x => x.tier === needTier) || GEAR_CATALOG[GEAR_CATALOG.length - 1];
       const ok = cur.gearTier >= needTier && cur.wepTier >= needTier;
-      return { step: 'ARMOR', tier: needTier, name: target.name, cost: target.cost, ready: ok, label: ok ? `READY · T${cur.gearTier} ARMOR EQUIPPED` : `FORGE T${needTier} ARMOR: ${target.name.toUpperCase()} (${target.cost}C)` };
+      const ownedNote = ownsGear(target.id) ? 'OWNED — EQUIP IN ARMORY' : `${target.cost}C`;
+      return { step: 'ARMOR', tier: needTier, name: target.name, cost: target.cost, ready: ok, label: ok ? `READY · T${cur.gearTier} ARMOR EQUIPPED` : `FORGE T${needTier} ARMOR: ${target.name.toUpperCase()} (${ownedNote})` };
     }
     const target = ENCHANT_CATALOG.find(x => x.tier === needTier) || ENCHANT_CATALOG[ENCHANT_CATALOG.length - 1];
     const ok = cur.enchTier >= needTier && cur.gearTier >= needTier && cur.wepTier >= needTier;
-    return { step: 'ENCHANT', tier: needTier, name: target.name, cost: target.cost, ready: ok, label: ok ? `READY · T${cur.enchTier} SEAL ACTIVE` : `MASTER COUNTER: T${needTier} ${target.name.toUpperCase()} (${target.cost}C)` };
+    const ownedNote = ownsEnchant(target.id) ? 'OWNED — EQUIP IN ARMORY' : `${target.cost}C`;
+    return { step: 'ENCHANT', tier: needTier, name: target.name, cost: target.cost, ready: ok, label: ok ? `READY · T${cur.enchTier} SEAL ACTIVE` : `MASTER COUNTER: T${needTier} ${target.name.toUpperCase()} (${ownedNote})` };
   }
 
   // ===== 13-TIER 1.5x GRANDMASTER-SLAYER ENCHANTMENT SEALS (Expensive & Game-Changing vs Realm Bosses!) =====
@@ -3232,7 +3254,7 @@
       multiHitsLeft: 0, multiHitCd: 0, lastClashMashF: -999, lastShiftF: -999,
       state: 'idle', sf: 0, inv: 0, armor: 0, stun: 0, guardFrame: -999, freezeRec: 0, avatarFlash: 0,
       move: null, moveId: null, hitDone: false, ms: 0, ma: 0, mr: 0, flash: 0, afterTimer: 0,
-      enlightUsed: false, rockReady: (elId === 'earth' || elId === 'metal') || (id === 'p1' && PROG.upgrades.body >= 3), avengerF: 0, mirrorF: 0, desperate: false,
+      enlightUsed: false, rockReady: (elId === 'earth' || elId === 'metal') || (id === 'p1' && getUpgradeRank('body') >= 3), avengerF: 0, mirrorF: 0, desperate: false,
       statuses: {},
       dir: { x: 0, y: 0 }, buf: [], held: new Set(), lastTapX: 0, lastTapF: -999, prevX: 0, dblTap: null,
       pose: null, pTail: 0.25, pTailV: 0, sash: 0.4, sashV: 0, lastX: id === 'p1' ? 405 : 875,
@@ -3323,7 +3345,7 @@
     f.magic = full ? 55 : Math.min(100, Math.max(55, f.magic * 0.6 + 30));
     const gSpec = getGearSpec(f);
     const gPoise = (match.mode === 'wifi') ? (gSpec.id === 'sode' ? 25 : (gSpec.id === 'kasa' ? 10 : 0)) : (gSpec.poiseBonus || 0);
-    f.maxPoise = ((match.mode === 'wifi') ? 100 : (100 + (f.id === 'p1' ? (PROG.upgrades.body || 0) * 10 : (match.boss ? (match.boss.isRealmBoss ? 34 : 14) : 0)))) + gPoise;
+    f.maxPoise = ((match.mode === 'wifi') ? 100 : (100 + (f.id === 'p1' ? getUpgradeRank('body') * 10 : (match.boss ? (match.boss.isRealmBoss ? 34 : 14) : 0)))) + gPoise;
     f.poise = f.maxPoise;
     f.octopusF = 0; f.octopusCd = 0; f.octopusGrabReady = false; f.octopusGrabCd = 0; f.octopusSwinging = false; f.airScooterF = 0; f.scooterHitCd = 0; f.fireJetF = 0; f.seismicWaveF = 0; f.gauntletsF = 0; f.frozenPrisonF = 0; f.irohBeamReady = false; f.stillF = 0; f.solarBuffF = 0; f.thunderBuffF = 0;
     f.dizzied = false; f.dizzyF = 0;
@@ -3335,7 +3357,7 @@
     f.fireStreak = 0; f.fireStreakT = 0; f.rockArmorF = 0; f.reflectStanceF = 0;
     f.disarmed = false; f.wallSplatted = false; f.chargingBend = false; f.bendChargeF = 0;
     f.multiHitsLeft = 0; f.multiHitCd = 0; f.lastClashMashF = -999; f.lastShiftF = -999;
-    f.rockReady = (f.el.id === 'earth' || f.el.id === 'metal') || (match.mode !== 'wifi' && f.id === 'p1' && PROG.upgrades.body >= 3);
+    f.rockReady = (f.el.id === 'earth' || f.el.id === 'metal') || (match.mode !== 'wifi' && f.id === 'p1' && getUpgradeRank('body') >= 3);
     f.avengerF = 0; f.mirrorF = 0; f.desperate = false;
     f.invisible = false; f.bossTimer = 0; f.lastFrameAdv = ''; f.lastMoveName = '';
     if (full) f.enlightUsed = false;
@@ -5503,7 +5525,7 @@
     // Forged Armor/Headgear Damage Reduction + Iron Spirit Resilience protect P1 from brutal Tribe strikes!
     if (def.id === 'p1' && match.mode !== 'wifi') {
       const defGearSpec = getGearSpec(def);
-      const armorRed = Math.min(0.68, (defGearSpec.dmgRed || 0) + (PROG.upgrades.body || 0) * 0.04);
+      const armorRed = Math.min(0.68, (defGearSpec.dmgRed || 0) + getUpgradeRank('body') * 0.04);
       mult *= (1 - armorRed);
     }
     let crit = m.crit;
@@ -8864,7 +8886,7 @@
     keepFeetAboveFloor(f, d);
     f.dpose = d;
 
-    const localDx = dx * f.facing;
+    const localDx = dx;
     const tt = 0.28 + Math.max(-0.32, Math.min(0.56, localDx * 0.08)) + Math.sin(f.sf * 0.16) * 0.12;
     f.pTailV = (f.pTailV + (tt - f.pTail) * 0.22) * 0.76;
     f.pTail = Math.max(-0.04, Math.min(0.88, f.pTail + f.pTailV));
@@ -13340,7 +13362,7 @@
     btnAvatar.addEventListener('pointerup', relA); btnAvatar.addEventListener('pointercancel', relA);
   }
   const keys = new Set(); let sPtr = null, sOx = 0, sOy = 0, sDx = 0, sDy = 0, kDx = 0, kDy = 0, lastTouchVis = null;
-  let lastNetDirX = 0, lastNetDirY = 0;
+  let lastNetDirX = 0, lastNetDirY = 0, lastNetTapX = 0, lastNetTapAt = 0;
   function getTrickPillText(dx, dy) {
     const lf = getLocalFighter();
     if (lf.magic >= 100) {
@@ -13379,11 +13401,21 @@
     const dx = sDx !== 0 ? sDx : kDx, dy = sDy !== 0 ? sDy : kDy;
     const lf = getLocalFighter();
     if (WIFI && WIFI.isClientInMatch()) {
+      let dt = 0;
+      if (dx !== 0 && lastNetDirX === 0) {
+        const nowMs = performance.now();
+        if (lastNetTapX === dx && (nowMs - lastNetTapAt) <= 265) { dt = dx; lastNetTapX = 0; }
+        else { lastNetTapX = dx; lastNetTapAt = nowMs; }
+      }
       lf.dir = { x: dx, y: dy };
       updateStickArrows(dx, dy);
-      if (dx !== lastNetDirX || dy !== lastNetDirY) {
+      if (match.screen === 'fighting' && match.intro <= 0 && !lf.dizzied && lf.frozenPrisonF <= 0 && lf.y >= GROUND_Y - 1 && (lf.state === 'idle' || lf.state === 'walk_fwd' || lf.state === 'walk_back' || lf.state === 'crouch')) {
+        lf.state = (dy > 0 && dx === 0) ? 'crouch' : (dx !== 0 ? (dx === lf.facing ? 'walk_fwd' : 'walk_back') : 'idle');
+        lf.vx = dx * (lf.el ? lf.el.move : 5.2) * 0.55;
+      }
+      if (dx !== lastNetDirX || dy !== lastNetDirY || dt !== 0) {
         lastNetDirX = dx; lastNetDirY = dy;
-        WIFI.sendInput({ a: 'dir', dx, dy });
+        WIFI.sendInput(dt ? { a: 'dir', dx, dy, dt } : { a: 'dir', dx, dy });
       }
     } else {
       setDir(lf, dx, dy);
@@ -13412,7 +13444,7 @@
     document.querySelectorAll('.cbtn.pressed, .cbtn.swiping').forEach(el => el.classList.remove('pressed', 'swiping'));
     const lf = getLocalFighter();
     if (WIFI && WIFI.isClientInMatch()) {
-      lastNetDirX = 0; lastNetDirY = 0;
+      lastNetDirX = 0; lastNetDirY = 0; lastNetTapX = 0; lastNetTapAt = 0;
       WIFI.sendInput({ a: 'rst' });
       lf.dir = { x: 0, y: 0 };
     } else {
@@ -13721,9 +13753,11 @@
     lastTouchVis = show;
     const tl = document.getElementById('touch-layer');
     tl.classList.toggle('hidden', !show);
-    if (!show) resetInputs();
+    if (show) _stickGeo = null;
+    else resetInputs();
   }
   function applyTouchUI() {
+    _stickGeo = null;
     lastTouchVis = null;
     const tl = document.getElementById('touch-layer');
     tl.style.opacity = settings.opacity;
@@ -14096,9 +14130,9 @@
           </div>
         </div>
         ${PROG.sandboxCodeVerified ? `
-        <div class="trow"><div><div class="slabel">Unlock All Elements (Sandbox) <span style="color:#7cf0bd;font-size:10px;letter-spacing:.08em">[${PROG.sandboxCodeUsed || 'UNLOCKED'}]</span></div></div><button class="tsw ${PROG.sandboxUnlockAll?'on':''}" id="t-sbx">${PROG.sandboxUnlockAll?'ON':'OFF'}</button></div>` : `
+        <div class="trow"><div><div class="slabel">Unlock All Armory Store <span style="color:#7cf0bd;font-size:10px;letter-spacing:.08em">[${PROG.sandboxCodeUsed || 'UNLOCKED'}]</span></div></div><button class="tsw ${PROG.armoryUnlockAll?'on':''}" id="t-sbx">${PROG.armoryUnlockAll?'ON':'OFF'}</button></div>` : `
         <div class="trow" style="flex-wrap:wrap;gap:6px">
-          <div><div class="slabel">Unlock All Elements (Sandbox) <span id="sbx-code-msg" style="color:var(--gold-light);font-size:10px;letter-spacing:.06em">[5-CHAR CODE LOCKED]</span></div></div>
+          <div><div class="slabel">Unlock All Armory Store <span id="sbx-code-msg" style="color:var(--gold-light);font-size:10px;letter-spacing:.06em">[WEAPONS, ARMOR, SCROLLS &amp; GEAR]</span></div></div>
           <div style="display:flex;gap:6px;align-items:center">
             <input type="text" id="sbx-code-in" maxlength="7" placeholder="5-CHAR" autocapitalize="characters" autocomplete="off" spellcheck="false" style="width:78px;padding:5px 7px;border-radius:6px;border:1px solid rgba(232,192,124,0.45);background:rgba(10,8,6,0.88);color:#fff6dc;font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-align:center">
             <button class="tsw" id="t-sbx">UNLOCK</button>
@@ -14201,7 +14235,17 @@
     const sbxIn = pauseModal.querySelector('#sbx-code-in');
     const tryUnlockSbx = () => {
       if (PROG.sandboxCodeVerified) {
-        PROG.sandboxUnlockAll = !PROG.sandboxUnlockAll;
+        PROG.armoryUnlockAll = !PROG.armoryUnlockAll;
+        if (!PROG.armoryUnlockAll) {
+          if (!ownsWeapon(PROG.equippedWeapon)) PROG.equippedWeapon = 'default';
+          if (!ownsEnchant(PROG.equippedEnchant)) PROG.equippedEnchant = 'none';
+          if (!ownsGear(PROG.equippedGear)) PROG.equippedGear = 'none';
+        }
+        if (match.inMenu) {
+          p1.maxHp = Math.round(p1.el.hp + p1HpBonus());
+          p1.hp = p1.maxHp;
+          p1.trailHp = p1.maxHp;
+        }
         saveProg(); renderPause();
         return;
       }
@@ -14209,7 +14253,12 @@
       if (isValidSandboxCode(val, PROG.gameId)) {
         PROG.sandboxCodeVerified = true;
         PROG.sandboxCodeUsed = val;
-        PROG.sandboxUnlockAll = true;
+        PROG.armoryUnlockAll = true;
+        if (match.inMenu) {
+          p1.maxHp = Math.round(p1.el.hp + p1HpBonus());
+          p1.hp = p1.maxHp;
+          p1.trailHp = p1.maxHp;
+        }
         saveProg();
         sfx.gong(); haptic('heavy');
         renderPause();
@@ -14274,7 +14323,7 @@
           <div class="pill-row">
             ${rosterMode === 'duel' ? `
               <button class="pill primary" id="r-daily" style="border-color:${dailyMut.col};color:#fff6dc">DAILY TRIAL: ${dailyMut.name} (1.5× COINS)</button>
-              <button class="pill" id="r-tower" ${!(PROG.cleared.includes(0) || PROG.avatarUnlocked || PROG.sandboxUnlockAll) ? 'disabled title="Clear Realm 1 to unlock Shadow Tower"' : ''}>SHADOW TOWER ${PROG.endlessBest ? `(Best ${PROG.endlessBest})` : (!(PROG.cleared.includes(0) || PROG.avatarUnlocked || PROG.sandboxUnlockAll) ? '(Clear Realm 1)' : '')}</button>` : `<button class="pill primary" id="r-tut">${PROG.dojoLessonDone ? 'REPLAY DOJO LESSON' : 'GUIDED LESSON (+40 COINS)'}</button>`}
+              <button class="pill" id="r-tower" ${!(PROG.cleared.includes(0) || PROG.avatarUnlocked) ? 'disabled title="Clear Realm 1 to unlock Shadow Tower"' : ''}>SHADOW TOWER ${PROG.endlessBest ? `(Best ${PROG.endlessBest})` : (!(PROG.cleared.includes(0) || PROG.avatarUnlocked) ? '(Clear Realm 1)' : '')}</button>` : `<button class="pill primary" id="r-tut">${PROG.dojoLessonDone ? 'REPLAY DOJO LESSON' : 'GUIDED LESSON (+40 COINS)'}</button>`}
             <button class="pill" id="r-theme">Arena: ${THEMES[themeIdx].label}</button>
           </div>
           <div class="pill-row">
@@ -14677,19 +14726,19 @@
       : 'DOJO MASTERY';
 
     if (armoryTab === 'weapons') {
-      const owned = PROG.ownedWeapons.includes(sel.id), eq = PROG.equippedWeapon === sel.id;
+      const owned = ownsWeapon(sel.id), eq = PROG.equippedWeapon === sel.id;
       actionBtn = `<button class="pill ${eq ? '' : 'primary'}" id="arm-act" ${!owned && PROG.coins < sel.cost ? 'disabled' : ''}>${eq ? 'EQUIPPED' : owned ? 'EQUIP' : `BUY · ${sel.cost}`}</button>`;
     } else if (armoryTab === 'enchants') {
-      const owned = PROG.ownedEnchants.includes(sel.id), eq = PROG.equippedEnchant === sel.id;
+      const owned = ownsEnchant(sel.id), eq = PROG.equippedEnchant === sel.id;
       actionBtn = `<button class="pill ${eq ? '' : 'primary'}" id="arm-act" ${!owned && PROG.coins < sel.cost ? 'disabled' : ''}>${eq ? 'SEALED' : owned ? 'ENGRAVE' : `FORGE · ${sel.cost}`}</button>`;
     } else if (armoryTab === 'scrolls') {
       const mastered = hasScrollMastery(sel.id);
       actionBtn = `<button class="pill ${mastered ? '' : 'primary'}" id="arm-act" ${mastered || PROG.coins < sel.cost ? 'disabled' : ''}>${mastered ? 'MASTERED' : `UNLOCK · ${sel.cost}`}</button>`;
     } else if (armoryTab === 'gear') {
-      const owned = PROG.ownedGear.includes(sel.id), eq = PROG.equippedGear === sel.id;
+      const owned = ownsGear(sel.id), eq = PROG.equippedGear === sel.id;
       actionBtn = `<button class="pill ${eq ? '' : 'primary'}" id="arm-act" ${!owned && PROG.coins < sel.cost ? 'disabled' : ''}>${eq ? 'EQUIPPED' : owned ? 'EQUIP' : `BUY · ${sel.cost}`}</button>`;
     } else {
-      const lv = PROG.upgrades[sel.id] || 0, maxed = lv >= sel.max, cost = getUpgradeCost(sel, lv);
+      const lv = getUpgradeRank(sel.id), maxed = lv >= sel.max, cost = getUpgradeCost(sel, lv);
       actionBtn = `<button class="pill ${maxed ? '' : 'primary'}" id="arm-act" ${maxed || PROG.coins < cost ? 'disabled' : ''}>${maxed ? 'MASTERED' : `TRAIN · ${cost}`}</button>`;
     }
 
@@ -14723,18 +14772,18 @@
               const tPre = it.tier ? `T${it.tier} · ` : '';
               if (armoryTab === 'weapons') {
                 isEq = PROG.equippedWeapon === it.id;
-                statusTxt = isEq ? `${tPre}EQUIPPED` : PROG.ownedWeapons.includes(it.id) ? `${tPre}OWNED` : `${tPre}${it.cost} COINS`;
+                statusTxt = isEq ? `${tPre}EQUIPPED` : ownsWeapon(it.id) ? `${tPre}OWNED` : `${tPre}${it.cost} COINS`;
               } else if (armoryTab === 'enchants') {
                 isEq = PROG.equippedEnchant === it.id;
-                statusTxt = isEq ? `${tPre}ENGRAVED` : PROG.ownedEnchants.includes(it.id) ? `${tPre}OWNED` : `${tPre}${it.cost} COINS`;
+                statusTxt = isEq ? `${tPre}ENGRAVED` : ownsEnchant(it.id) ? `${tPre}OWNED` : `${tPre}${it.cost} COINS`;
               } else if (armoryTab === 'scrolls') {
                 isEq = hasScrollMastery(it.id);
                 statusTxt = isEq ? 'MASTERED' : `${it.cost} COINS · OR TRIAL`;
               } else if (armoryTab === 'gear') {
                 isEq = PROG.equippedGear === it.id;
-                statusTxt = isEq ? `${tPre}EQUIPPED` : PROG.ownedGear.includes(it.id) ? `${tPre}OWNED` : `${tPre}${it.cost} COINS`;
+                statusTxt = isEq ? `${tPre}EQUIPPED` : ownsGear(it.id) ? `${tPre}OWNED` : `${tPre}${it.cost} COINS`;
               } else {
-                const lv = PROG.upgrades[it.id] || 0;
+                const lv = getUpgradeRank(it.id);
                 statusTxt = `LV ${lv} / ${it.max}`;
               }
               const icoStyle = (armoryTab === 'enchants' && it.col) ? `style="color:${it.col}"` : (armoryTab === 'scrolls' && it.glow) ? `style="color:${it.glow}"` : '';
@@ -14763,7 +14812,7 @@
                   <div class="pip-row"><span>Reach</span>${renderPips(sel.reachPip || 3)}</div>
                 </div>` : `
                 <div class="pip-list">
-                  <div class="pip-row"><span>Rank</span>${renderPips(Math.min(5, Math.ceil((PROG.upgrades[sel.id] || 0) * 0.5)))}</div>
+                  <div class="pip-row"><span>Rank</span>${renderPips(Math.min(5, Math.ceil(getUpgradeRank(sel.id) * 0.5)))}</div>
                 </div>`}
             </div>
             <div class="armory-actions">
@@ -14787,7 +14836,7 @@
     if (pBox) pBox.onclick = () => { armorySwingAt = performance.now(); sfx.whoosh(true); };
     armoryModal.querySelector('#arm-act').onclick = () => {
       if (armoryTab === 'weapons') {
-        if (PROG.ownedWeapons.includes(sel.id)) { PROG.equippedWeapon = sel.id; saveProg(); sfx.elemBend(p1.el.id); haptic('light'); }
+        if (ownsWeapon(sel.id)) { PROG.equippedWeapon = sel.id; saveProg(); sfx.elemBend(p1.el.id); haptic('light'); }
         else if (PROG.coins >= sel.cost) {
           PROG.coins -= sel.cost; PROG.ownedWeapons.push(sel.id); PROG.equippedWeapon = sel.id;
           if (PROG.ownedWeapons.length >= 4) unlockAchievement('arsenal_3');
@@ -14795,17 +14844,17 @@
           saveProg(); sfx.gong(); haptic('medium');
         }
       } else if (armoryTab === 'enchants') {
-        if (PROG.ownedEnchants.includes(sel.id)) { PROG.equippedEnchant = sel.id; saveProg(); sfx.bladeClash(); haptic('light'); }
+        if (ownsEnchant(sel.id)) { PROG.equippedEnchant = sel.id; saveProg(); sfx.bladeClash(); haptic('light'); }
         else if (PROG.coins >= sel.cost) { PROG.coins -= sel.cost; PROG.ownedEnchants.push(sel.id); PROG.equippedEnchant = sel.id; saveProg(); sfx.gong(); sfx.bladeClash(); haptic('medium'); }
       } else if (armoryTab === 'scrolls') {
         if (!hasScrollMastery(sel.id) && PROG.coins >= sel.cost) {
           PROG.coins -= sel.cost; PROG.unlockedScrolls.push(sel.id); saveProg(); sfx.gong(); sfx.subBend(sel.id); haptic('heavy');
         }
       } else if (armoryTab === 'gear') {
-        if (PROG.ownedGear.includes(sel.id)) { PROG.equippedGear = sel.id; saveProg(); sfx.bend(); haptic('light'); }
+        if (ownsGear(sel.id)) { PROG.equippedGear = sel.id; saveProg(); sfx.bend(); haptic('light'); }
         else if (PROG.coins >= sel.cost) { PROG.coins -= sel.cost; PROG.ownedGear.push(sel.id); PROG.equippedGear = sel.id; saveProg(); sfx.gong(); haptic('medium'); }
       } else {
-        const lv = PROG.upgrades[sel.id] || 0, cost = getUpgradeCost(sel, lv);
+        const lv = getUpgradeRank(sel.id), cost = getUpgradeCost(sel, lv);
         if (lv < sel.max && PROG.coins >= cost) {
           PROG.coins -= cost; PROG.upgrades[sel.id] = lv + 1; saveProg();
           if (sel.id === 'body') { p1.maxHp += 90; p1.hp += 90; p1.trailHp += 90; }
@@ -15038,7 +15087,7 @@
       enchant: VALID_ENCHANTS.has(PROG.equippedEnchant) ? PROG.equippedEnchant : 'none',
       gear: VALID_GEAR.has(PROG.equippedGear) ? PROG.equippedGear : 'none',
       scrollMastered: hasScrollMastery(elId),
-      avatarUnlocked: Boolean(PROG.avatarUnlocked || PROG.sandboxUnlockAll),
+      avatarUnlocked: Boolean(PROG.avatarUnlocked),
       ready: false
     });
 
@@ -15096,6 +15145,13 @@
       lastPongRxAt: 0,
       lastHostKeepaliveAt: 0,
       netInputsThisFrame: 0,
+      netDirsThisFrame: 0,
+      outInSeq: 0,
+      recentInputs: [],
+      lastInSeq: 0,
+      lastSnapRound: 0,
+      lastSnapFrame: -1,
+      freshRenderNeeded: false,
       snapCount: 0,
       isHostInMatch: () => Boolean(state.connected && state.role === 'host' && state.inMatch && match.mode === 'wifi' && !match.inMenu),
       isClientInMatch: () => Boolean(state.connected && state.role === 'client' && state.inMatch && match.mode === 'wifi' && !match.inMenu)
@@ -15190,7 +15246,12 @@
 
     function sendInput(payload) {
       if (!state.isClientInMatch() || !payload || typeof payload !== 'object') return;
-      sendRaw({ t: 'in', ms: state.matchSeq, ...payload });
+      const seq = ++state.outInSeq;
+      const pkt = { t: 'in', ms: state.matchSeq, i: seq, ...payload };
+      if (state.recentInputs.length > 0) pkt.h = state.recentInputs.slice();
+      state.recentInputs.push({ i: seq, ...payload });
+      if (state.recentInputs.length > 2) state.recentInputs.shift();
+      sendRaw(pkt);
     }
 
     function myLob() { return state.role === 'client' ? state.p2Lob : state.p1Lob; }
@@ -15214,27 +15275,51 @@
     }
 
     function packFighter(f) {
-      const sts = {};
-      for (const k of Object.keys(f.statuses)) {
-        if (hasOwn(f.statuses, k) && VALID_STATUS_KEYS.has(k)) sts[k] = finInt(f.statuses[k].f, 0, 0, 1200);
-      }
-      return {
+      const o = {
         x: Math.round(f.x * 10) / 10, y: Math.round(f.y * 10) / 10,
         vx: Math.round(f.vx * 10) / 10, vy: Math.round(f.vy * 10) / 10,
         fc: f.facing === -1 ? -1 : 1, el: f.el.id,
         hp: Math.round(f.hp), mhp: f.maxHp, mg: Math.round(f.magic * 10) / 10,
         po: Math.round(f.poise), mpo: f.maxPoise,
-        st: f.state, sf: f.sf, mv: f.moveId || '', ms: f.ms, ma: f.ma, mr: f.mr,
-        fl: f.flash, iv: f.inv, sn: f.stun, hh: f.hitH,
-        dz: f.dizzied ? 1 : 0, dzf: f.dizzyF,
-        fp: f.frozenPrisonF, oc: f.octopusF, ocs: f.octopusSwinging ? 1 : 0,
-        as: f.airScooterF, fj: f.fireJetF, sw: f.seismicWaveF, gn: f.gauntletsF,
-        rf: f.reflectStanceF, ra: f.rockArmorF, ds: f.disarmed ? 1 : 0,
-        in: f.invisible ? 1 : 0, af: f.avatarFlash,
-        sb: f.solarBuffF || 0, tb: f.thunderBuffF || 0, bb: f.brazierBuffF || 0,
-        ca: f.castArtIdx || 0, qd: f.quickBendDir || '', at: f.afterTimer || 0,
-        sts
+        st: f.state, sf: f.sf
       };
+      if (f.moveId) o.mv = f.moveId;
+      if (f.ms > 0) o.ms = f.ms;
+      if (f.ma > 0) o.ma = f.ma;
+      if (f.mr > 0) o.mr = f.mr;
+      if (f.flash > 0) o.fl = f.flash;
+      if (f.inv > 0) o.iv = f.inv;
+      if (f.stun > 0) o.sn = f.stun;
+      if (f.hitH && f.hitH !== 'mid') o.hh = f.hitH;
+      if (f.dizzied) o.dz = 1;
+      if (f.dizzyF > 0) o.dzf = f.dizzyF;
+      if (f.frozenPrisonF > 0) o.fp = f.frozenPrisonF;
+      if (f.octopusF > 0) o.oc = f.octopusF;
+      if (f.octopusSwinging) o.ocs = 1;
+      if (f.airScooterF > 0) o.as = f.airScooterF;
+      if (f.fireJetF > 0) o.fj = f.fireJetF;
+      if (f.seismicWaveF > 0) o.sw = f.seismicWaveF;
+      if (f.gauntletsF > 0) o.gn = f.gauntletsF;
+      if (f.reflectStanceF > 0) o.rf = f.reflectStanceF;
+      if (f.rockArmorF > 0) o.ra = f.rockArmorF;
+      if (f.disarmed) o.ds = 1;
+      if (f.invisible) o.in = 1;
+      if (f.avatarFlash > 0) o.af = f.avatarFlash;
+      if (f.solarBuffF > 0) o.sb = f.solarBuffF;
+      if (f.thunderBuffF > 0) o.tb = f.thunderBuffF;
+      if (f.brazierBuffF > 0) o.bb = f.brazierBuffF;
+      if (f.castArtIdx > 0) o.ca = f.castArtIdx;
+      if (f.quickBendDir) o.qd = f.quickBendDir;
+      if (f.afterTimer > 0) o.at = f.afterTimer;
+      let sts = null;
+      for (const k of Object.keys(f.statuses)) {
+        if (hasOwn(f.statuses, k) && VALID_STATUS_KEYS.has(k)) {
+          if (!sts) sts = {};
+          sts[k] = finInt(f.statuses[k].f, 0, 0, 1200);
+        }
+      }
+      if (sts) o.sts = sts;
+      return o;
     }
 
     function applyFighter(f, d) {
@@ -15242,11 +15327,15 @@
       if (typeof d.el === 'string' && VALID_ELS.has(d.el) && f.el.id !== d.el) f.el = ELEMENTS[d.el];
       const nx = finNum(d.x, f.x, ARENA_L - 40, ARENA_R + 40);
       const ny = finNum(d.y, f.y, -340, GROUND_Y + 60);
+      const prevState = f.state;
       const nextState = (typeof d.st === 'string' && VALID_F_STATES.has(d.st)) ? d.st : f.state;
       const dx = nx - f.x, dy = ny - f.y;
-      if (Math.hypot(dx, dy) > 72 || f.state !== nextState) { f.x = nx; f.y = ny; }
-      else { f.x += dx * 0.62; f.y += dy * 0.62; }
+      const dist = Math.hypot(dx, dy);
+      if (dist > 68 || prevState !== nextState) { f.x = nx; f.y = ny; }
+      else if (dist > 0.35) { f.x += dx * 0.78; f.y += dy * 0.78; }
+      else { f.x = nx; f.y = ny; }
       f._netX = nx; f._netY = ny;
+      f._SnapAt = simFrame;
       f.vx = finNum(d.vx, 0, -60, 60);
       f.vy = finNum(d.vy, 0, -60, 60);
       f.facing = d.fc === -1 ? -1 : 1;
@@ -15257,7 +15346,8 @@
       f.maxPoise = finInt(d.mpo, 100, 20, 500);
       f.poise = finNum(d.po, f.poise, 0, f.maxPoise);
       f.state = nextState;
-      f.sf = finInt(d.sf, 0, 0, 9999);
+      const nextSf = finInt(d.sf, 0, 0, 9999);
+      if (prevState !== nextState || nextSf === 0 || Math.abs(nextSf - f.sf) > 2 || nextSf > f.sf) f.sf = nextSf;
       f.moveId = (typeof d.mv === 'string' && d.mv && hasOwn(MOVES, d.mv)) ? d.mv : null;
       f.move = f.moveId ? MOVES[f.moveId] : null;
       f.ms = finInt(d.ms, 0, 0, 300);
@@ -15359,6 +15449,7 @@
     function onHostStep() {
       if (!state.isHostInMatch()) return;
       state.netInputsThisFrame = 0;
+      state.netDirsThisFrame = 0;
       const now = performance.now();
       if (!appSuspended && state.lastPeerRxAt > 0) {
         const silence = now - state.lastPeerRxAt;
@@ -15377,33 +15468,45 @@
           state.stalled = false;
         }
       }
-      const hasEv = state.pendingEvents.length > 0;
-      if (!hasEv && (simFrame % 2 !== 0)) return;
+      if (state.pendingEvents.length > 0) {
+        sendRaw({ t: 'ev', ms: state.matchSeq, ev: state.pendingEvents.splice(0, 24) });
+      }
       state.lastHostKeepaliveAt = now;
       const pkt = {
         t: 'st', ms: state.matchSeq, f: simFrame, r: match.round, re: match.roundElapsed, sc: match.screen,
         tm: match.timer, in: match.intro, ov: match.over,
-        w1: match.p1W, w2: match.p2W, wn: match.winner || '',
+        w1: match.p1W, w2: match.p2W,
         c1: match.c1, c2: match.c2,
-        fh: match.finishHim ? match.finishTarget : '',
-        fa: match.finisherAnim ? {
-          elId: match.finisherAnim.elId, atkId: match.finisherAnim.atkId, defId: match.finisherAnim.defId,
-          f: match.finisherAnim.f, max: match.finisherAnim.max, title: match.finisherAnim.title
-        } : null,
-        bc: bladeClash ? { f: bladeClash.f, max: bladeClash.max, meter: Math.round(bladeClash.meter) } : null,
-        hs: hitstop, sm: Math.round(slowMoFrames), dz: Math.round(dramaticZoom * 100) / 100,
-        ud: ultDimFrames, udc: safeHex(ultDimColor, '#000000'), sf: stormFlashFrames, ik: inkFlashF, sh: Math.round(shake),
         p1: packFighter(p1), p2: packFighter(p2),
-        bw: packWaves(),
-        hz: hazards.slice(0, 6).map(h => ({ k: VALID_HAZARDS.has(h.kind) ? h.kind : 'lava', x: Math.round(h.x), hw: Math.round(h.hw), f: h.f })),
-        rw: rockWalls.slice(0, 4).map(r => ({ x: Math.round(r.x), w: r.w, h: r.h, f: r.f })),
-        dc: decoyClones.slice(0, 6).map(d => ({ o: d.owner === 'p2' ? 'p2' : 'p1', x: Math.round(d.x), fc: d.facing === -1 ? -1 : 1, f: d.f, sw: d.swung ? 1 : 0, sf: d.swingF, wt: d.wType, gr: d.gear, e: d.el ? d.el.id : 'shadow' })),
-        dw: droppedWeapons.slice(0, 4).map(d => ({ x: Math.round(d.x), y: Math.round(d.y), rt: Math.round(d.rot * 100) / 100, wt: d.wType, e: d.el.id, gd: d.grounded ? 1 : 0 })),
         br: braziers.slice(0, 2).map(b => [Math.round(b.x), b.intact ? 1 : 0, b.hitFlash || 0])
       };
-      if (hasEv) {
-        pkt.ev = state.pendingEvents.splice(0, 24);
+      if (match.winner) pkt.wn = match.winner;
+      if (match.finishHim && match.finishTarget) pkt.fh = match.finishTarget;
+      if (match.finisherAnim) {
+        pkt.fa = {
+          elId: match.finisherAnim.elId, atkId: match.finisherAnim.atkId, defId: match.finisherAnim.defId,
+          f: match.finisherAnim.f, max: match.finisherAnim.max, title: match.finisherAnim.title
+        };
       }
+      if (bladeClash) pkt.bc = { f: bladeClash.f, max: bladeClash.max, meter: Math.round(bladeClash.meter) };
+      if (hitstop > 0) pkt.hs = hitstop;
+      const smR = Math.round(slowMoFrames);
+      if (smR > 0) pkt.sm = smR;
+      const dzR = Math.round(dramaticZoom * 100) / 100;
+      if (dzR > 0) pkt.dz = dzR;
+      if (ultDimFrames > 0) {
+        pkt.ud = ultDimFrames;
+        pkt.udc = safeHex(ultDimColor, '#000000');
+      }
+      if (stormFlashFrames > 0) pkt.sf = stormFlashFrames;
+      if (inkFlashF > 0) pkt.ik = inkFlashF;
+      const shR = Math.round(shake);
+      if (shR > 0) pkt.sh = shR;
+      if (bendingWaves.length > 0) pkt.bw = packWaves();
+      if (hazards.length > 0) pkt.hz = hazards.slice(0, 6).map(h => ({ k: VALID_HAZARDS.has(h.kind) ? h.kind : 'lava', x: Math.round(h.x), hw: Math.round(h.hw), f: h.f }));
+      if (rockWalls.length > 0) pkt.rw = rockWalls.slice(0, 4).map(r => ({ x: Math.round(r.x), w: r.w, h: r.h, f: r.f }));
+      if (decoyClones.length > 0) pkt.dc = decoyClones.slice(0, 6).map(d => ({ o: d.owner === 'p2' ? 'p2' : 'p1', x: Math.round(d.x), fc: d.facing === -1 ? -1 : 1, f: d.f, sw: d.swung ? 1 : 0, sf: d.swingF, wt: d.wType, gr: d.gear, e: d.el ? d.el.id : 'shadow' }));
+      if (droppedWeapons.length > 0) pkt.dw = droppedWeapons.slice(0, 4).map(d => ({ x: Math.round(d.x), y: Math.round(d.y), rt: Math.round(d.rot * 100) / 100, wt: d.wType, e: d.el.id, gd: d.grounded ? 1 : 0 }));
       sendRaw(pkt);
     }
 
@@ -15446,12 +15549,18 @@
 
     function applyStateSnapshot(s) {
       if (!s || typeof s !== 'object') return;
+      const nextRound = finInt(s.r, match.round || 1, 1, 99);
+      const nextFrame = finInt(s.f, simFrame, 0, 1e9);
+      if (nextRound < state.lastSnapRound) return;
+      if (nextRound === state.lastSnapRound && nextFrame <= state.lastSnapFrame && s.sc === match.screen) return;
+      state.lastSnapRound = nextRound;
+      state.lastSnapFrame = nextFrame;
       state.lastNetSnapAt = performance.now();
       state.stalled = false;
+      state.freshRenderNeeded = true;
       state.snapCount++;
-      const nextRound = finInt(s.r, match.round || 1, 1, 99);
       const prevRound = match.round;
-      simFrame = finInt(s.f, simFrame, 0, 1e9);
+      simFrame = nextFrame;
       match.round = nextRound;
       match.roundElapsed = finInt(s.re, match.roundElapsed, 0, 1e6);
       if (typeof s.sc === 'string' && VALID_SCREENS.has(s.sc)) {
@@ -15506,7 +15615,8 @@
 
       applyFighter(p1, s.p1);
       applyFighter(p2, s.p2);
-      unpackWaves(s.bw);
+      if (Array.isArray(s.bw)) unpackWaves(s.bw);
+      else bendingWaves.length = 0;
       if (Array.isArray(s.hz)) {
         hazards = s.hz.slice(0, 6).filter(h => h && typeof h === 'object').map(h => ({
           kind: VALID_HAZARDS.has(h.k) ? h.k : 'lava',
@@ -15515,6 +15625,8 @@
           f: finInt(h.f, 30, 0, 600),
           t: 0
         }));
+      } else {
+        hazards.length = 0;
       }
       if (Array.isArray(s.rw)) {
         rockWalls = s.rw.slice(0, 4).filter(r => r && typeof r === 'object').map(r => ({
@@ -15523,6 +15635,8 @@
           h: finNum(r.h, 150, 30, 300),
           f: finInt(r.f, 30, 0, 600)
         }));
+      } else {
+        rockWalls.length = 0;
       }
       if (Array.isArray(s.dc)) {
         decoyClones = s.dc.slice(0, 6).filter(d => d && typeof d === 'object').map(d => ({
@@ -15537,6 +15651,8 @@
           gear: VALID_GEAR.has(d.gr) ? d.gr : 'none',
           el: (typeof d.e === 'string' && VALID_ELS.has(d.e)) ? ELEMENTS[d.e] : ELEMENTS.shadow
         }));
+      } else {
+        decoyClones.length = 0;
       }
       if (Array.isArray(s.dw)) {
         droppedWeapons = s.dw.slice(0, 4).filter(d => d && typeof d === 'object').map(d => ({
@@ -15547,6 +15663,8 @@
           el: (typeof d.e === 'string' && VALID_ELS.has(d.e)) ? ELEMENTS[d.e] : ELEMENTS.water,
           grounded: Boolean(d.gd)
         }));
+      } else {
+        droppedWeapons.length = 0;
       }
       if (Array.isArray(s.br) && s.br.length === 2 && Array.isArray(s.br[0]) && Array.isArray(s.br[1])) {
         braziers = s.br.map(b => ({
@@ -15570,6 +15688,7 @@
         }
         state.stalled = gap > STALL_WARN_MS;
       }
+      const preTickFrame = simFrame;
       simFrame++;
       if (match.screen === 'fighting' && match.intro <= 0) match.roundElapsed++;
       if (match.crossupTagF > 0) match.crossupTagF--;
@@ -15599,9 +15718,9 @@
         match.callouts[i].f--; match.callouts[i].y -= 0.72;
         if (match.callouts[i].f <= 0) match.callouts.splice(i, 1);
       }
-      // Smooth 60Hz between-snapshot motion & skeletal frame advance (eliminates sawtooth rubber-banding & 30fps anim lock! W-3)
+      // Only extrapolate on ticks where no host snapshot landed for this frame (avoids double-stepping!)
       [p1, p2].forEach(f => {
-        if (!state.stalled && hitstop <= 0 && !f.dizzied && f.frozenPrisonF <= 0) {
+        if (!state.stalled && hitstop <= 0 && !f.dizzied && f.frozenPrisonF <= 0 && f._SnapAt !== preTickFrame) {
           if (Math.abs(f.vx) > 0.2) f.x = Math.max(ARENA_L, Math.min(ARENA_R, f.x + f.vx * 0.5));
           if (f.y < GROUND_Y || f.vy < 0) f.y = Math.min(GROUND_Y, f.y + f.vy * 0.5);
           if (f.state !== 'idle' && f.state !== 'ko' && f.state !== 'grabbed') f.sf++;
@@ -15611,8 +15730,8 @@
         if (f.flash > 0) f.flash--;
         if (f.avatarFlash > 0) f.avatarFlash--;
       });
-      // Advance projectiles smoothly on odd Client frames using synced vx/vy (W-1)
-      if (!state.stalled && hitstop <= 0) {
+      // Advance projectiles on un-snapshotted Client ticks using synced vx/vy
+      if (!state.stalled && hitstop <= 0 && p1._SnapAt !== preTickFrame) {
         for (const b of bendingWaves) {
           if (b.delay > 0) continue;
           if (b.vx) b.x += b.vx * 0.5;
@@ -15645,6 +15764,15 @@
       state.lastNetSnapAt = now;
       state.lastPeerRxAt = now;
       state.netInputsThisFrame = 0;
+      state.netDirsThisFrame = 0;
+      state.outInSeq = 0;
+      state.recentInputs.length = 0;
+      state.lastInSeq = 0;
+      state.lastSnapRound = 0;
+      state.lastSnapFrame = -1;
+      state.freshRenderNeeded = false;
+      p1._SnapAt = -1;
+      p2._SnapAt = -1;
       state.pendingEvents.length = 0;
       state.p1Lob = { ...sanitizeLoadout(cfg && cfg.p1, state.p1Lob), ready: false };
       state.p2Lob = { ...sanitizeLoadout(cfg && cfg.p2, state.p2Lob), ready: false };
@@ -15861,6 +15989,13 @@
         return;
       }
 
+      if (m.t === 'ev' && state.isClientInMatch()) {
+        if (m.ms !== undefined && finInt(m.ms, -1, 0, 1e9) !== state.matchSeq) return;
+        if (m.ev) applyNetEvents(m.ev);
+        state.freshRenderNeeded = true;
+        return;
+      }
+
       if (m.t === 'st' && state.isClientInMatch()) {
         if (m.ms !== undefined && finInt(m.ms, -1, 0, 1e9) !== state.matchSeq) return;
         applyStateSnapshot(m);
@@ -15869,40 +16004,62 @@
 
       if (m.t === 'in' && state.isHostInMatch()) {
         if (m.ms !== undefined && finInt(m.ms, -1, 0, 1e9) !== state.matchSeq) return;
-        if (m.a === 'rst') {
-          Array.from(p2.held).forEach(b => releaseBtn(p2, b));
-          setDir(p2, 0, 0);
-          return;
-        }
-        // Never drop button release ('up') packets under burst caps so P2 held buttons NEVER get stuck! (W-3)
-        if (m.a === 'up') {
-          const btn = m.b === 'punch' ? 'weapon' : m.b;
-          if (typeof btn === 'string' && ALLOWED_NET_BTNS.has(btn)) releaseBtn(p2, btn);
-          return;
-        }
-        if (state.netInputsThisFrame >= MAX_NET_INPUTS_PER_FRAME) return;
-        state.netInputsThisFrame++;
+        const applySingleClientInput = (inp) => {
+          if (!inp || typeof inp !== 'object') return;
+          if (inp.a === 'rst') {
+            Array.from(p2.held).forEach(b => releaseBtn(p2, b));
+            setDir(p2, 0, 0);
+            return;
+          }
+          // Never drop button release ('up') packets under burst caps so P2 held buttons NEVER get stuck! (W-3)
+          if (inp.a === 'up') {
+            const btn = inp.b === 'punch' ? 'weapon' : inp.b;
+            if (typeof btn === 'string' && ALLOWED_NET_BTNS.has(btn)) releaseBtn(p2, btn);
+            return;
+          }
+          if (inp.a === 'dir') {
+            if (state.netDirsThisFrame >= 16) return;
+            state.netDirsThisFrame++;
+            setDir(p2, clampAxis(inp.dx), clampAxis(inp.dy));
+            if (inp.dt === -1 || inp.dt === 1) {
+              p2.dblTap = { x: inp.dt, f: simFrame };
+              p2.lastTapX = 0;
+            }
+            return;
+          }
+          if (state.netInputsThisFrame >= MAX_NET_INPUTS_PER_FRAME) return;
+          state.netInputsThisFrame++;
 
-        if (m.a === 'dir') {
-          setDir(p2, clampAxis(m.dx), clampAxis(m.dy));
-        } else if (m.a === 'dn') {
-          const btn = m.b === 'punch' ? 'weapon' : m.b;
-          if (typeof btn !== 'string' || !ALLOWED_NET_BTNS.has(btn)) return;
-          if (m.dx !== undefined || m.dy !== undefined) setDir(p2, clampAxis(m.dx), clampAxis(m.dy));
-          pressBtn(p2, btn);
-        } else if (m.a === 'up') {
-          const btn = m.b === 'punch' ? 'weapon' : m.b;
-          if (typeof btn !== 'string' || !ALLOWED_NET_BTNS.has(btn)) return;
-          releaseBtn(p2, btn);
-        } else if (m.a === 'swp') {
-          const prevX = p2.dir.x, prevY = p2.dir.y;
-          setDir(p2, clampAxis(m.dx), clampAxis(m.dy));
-          pressBtn(p2, 'magic');
-          releaseBtn(p2, 'magic');
-          setDir(p2, prevX, prevY);
-        } else if (m.a === 'shift') {
-          triggerAvatarShift(p2);
+          if (inp.a === 'dn') {
+            const btn = inp.b === 'punch' ? 'weapon' : inp.b;
+            if (typeof btn !== 'string' || !ALLOWED_NET_BTNS.has(btn)) return;
+            if (inp.dx !== undefined || inp.dy !== undefined) setDir(p2, clampAxis(inp.dx), clampAxis(inp.dy));
+            pressBtn(p2, btn);
+          } else if (inp.a === 'swp') {
+            const prevX = p2.dir.x, prevY = p2.dir.y;
+            setDir(p2, clampAxis(inp.dx), clampAxis(inp.dy));
+            pressBtn(p2, 'magic');
+            releaseBtn(p2, 'magic');
+            setDir(p2, prevX, prevY);
+          } else if (inp.a === 'shift') {
+            triggerAvatarShift(p2);
+          }
+        };
+
+        const seq = (typeof m.i === 'number' && Number.isInteger(m.i) && m.i > 0) ? m.i : 0;
+        if (seq > 0) {
+          if (seq <= state.lastInSeq) return;
+          if (Array.isArray(m.h) && m.h.length) {
+            const missed = m.h
+              .filter(x => x && typeof x === 'object' && typeof x.i === 'number' && Number.isInteger(x.i) && x.i > state.lastInSeq && x.i < seq)
+              .sort((a, b) => a.i - b.i);
+            for (let k = 0; k < missed.length; k++) {
+              applySingleClientInput(missed[k]);
+            }
+          }
+          state.lastInSeq = seq;
         }
+        applySingleClientInput(m);
       }
     }
 
@@ -16157,8 +16314,8 @@
         }
       }
       if (nativeReady()) {
-        const isShortPair = /^\d{1,3}\.\d{1,3}$/.test(raw);
-        if (!isShortPair && !isAllowedLanIpv4(raw)) {
+        const isShortCode = /^\d{1,3}(\.\d{1,3}){0,2}$/.test(raw);
+        if (!isShortCode && !isAllowedLanIpv4(raw)) {
           state.errorMsg = 'Invalid target IP. Only private local Wi-Fi / Hotspot IPv4 addresses are allowed.';
           renderWifiModal();
           return;
@@ -16211,6 +16368,16 @@
       state.streakCount = 0;
       state.pendingKnocks = [];
       state.pendingEvents.length = 0;
+      state.netInputsThisFrame = 0;
+      state.netDirsThisFrame = 0;
+      state.outInSeq = 0;
+      state.recentInputs.length = 0;
+      state.lastInSeq = 0;
+      state.lastSnapRound = 0;
+      state.lastSnapFrame = -1;
+      state.freshRenderNeeded = false;
+      p1._SnapAt = -1;
+      p2._SnapAt = -1;
     }
 
     function onAppPause() {
@@ -16238,6 +16405,39 @@
     window.__onWifiDuelEvent = onEvent;
     window.__onWifiDuelMsg = onRawMsg;
     window.__onWifiDuelBatch = onBatch;
+    let nativeMsgPort = null;
+    window.addEventListener('message', (ev) => {
+      if (ev.data === '__es_wifi_port' && ev.ports && ev.ports[0]) {
+        const port = ev.ports[0];
+        if (nativeMsgPort && nativeMsgPort !== port) {
+          try { nativeMsgPort.onmessage = null; if (nativeMsgPort.close) nativeMsgPort.close(); } catch {}
+        }
+        nativeMsgPort = port;
+        port.onmessage = (mev) => {
+          const raw = mev && mev.data;
+          if (typeof raw !== 'string' || !raw) return;
+          if (raw.indexOf('\n') === -1) {
+            if (raw.charCodeAt(0) === 33) {
+              try { onEvent(JSON.parse(raw.slice(1))); } catch {}
+            } else {
+              onRawMsg(raw);
+            }
+            return;
+          }
+          const lines = raw.split('\n');
+          for (let i = 0; i < lines.length; i++) {
+            const line = lines[i];
+            if (!line) continue;
+            if (line.charCodeAt(0) === 33) {
+              try { onEvent(JSON.parse(line.slice(1))); } catch {}
+            } else {
+              onRawMsg(line);
+            }
+          }
+        };
+        try { if (port.start) port.start(); } catch {}
+      }
+    });
 
     const api = {
       get role() { return state.role; },
@@ -16255,6 +16455,7 @@
       onAppPause, onAppResume,
       sendLobbySync, sendInput, sendRaw, pushEvent,
       hostStartDuel, requestRematch, returnToLobby, recordSessionWin, sendRespect,
+      consumeFreshRender() { if (!state.freshRenderNeeded) return false; state.freshRenderNeeded = false; return true; },
       onHostStep, stepClientFrame
     };
     window.__ES_WIFI = api;
@@ -16345,7 +16546,7 @@
                 <div class="wifi-code-box">
                   <div class="wifi-code-lbl">DOJO ROOM CODE &amp; 4-DIGIT PIN</div>
                   <div class="wifi-code-val">${escapeHtml(st.shortCode)}</div>
-                  ${st.roomPin ? `<div class="wifi-pin-row"><span class="wifi-pin-badge">PIN ${escapeHtml(st.roomPin)}</span></div>` : ''}
+                  <div class="wifi-pin-row">${st.roomPin ? `<span class="wifi-pin-badge">PIN ${escapeHtml(st.roomPin)}</span>` : ''}<button class="pill" id="w-copy-code" style="padding:3px 9px;font-size:10px">COPY CODE</button></div>
                   <div class="wifi-code-sub">Full IP: ${escapeHtml(st.hostIp)}:${st.hostPort} · Instant PIN or 1-Tap Knock</div>
                 </div>
                 ${knocksHtml}
@@ -16384,12 +16585,41 @@
         if (st.hosting && WIFI.nativeReady()) { try { window.AndroidWifiDuel.updateHostMeta(PROG.playerName, st.p1Lob.el); } catch {} }
       };
       const codeIn = wifiModal.querySelector('#wifi-code-in');
-      if (codeIn) codeIn.oninput = (e) => { st.manualCode = e.target.value.trim(); };
+      if (codeIn) codeIn.oninput = (e) => {
+        const raw = e.target.value;
+        const mSplit = raw.trim().match(/^(.+?)[-#](\d{4})$/);
+        if (mSplit) {
+          st.manualCode = mSplit[1].trim();
+          st.manualPin = mSplit[2];
+          e.target.value = st.manualCode;
+          const pinEl = wifiModal.querySelector('#wifi-pin-in');
+          if (pinEl) pinEl.value = st.manualPin;
+          refreshWifiHostList();
+          return;
+        }
+        st.manualCode = raw.trim();
+      };
       const pinIn = wifiModal.querySelector('#wifi-pin-in');
       if (pinIn) pinIn.oninput = (e) => {
         st.manualPin = e.target.value.replace(/\D/g, '').slice(0, 4);
         e.target.value = st.manualPin;
         refreshWifiHostList();
+      };
+      const bCopy = wifiModal.querySelector('#w-copy-code');
+      if (bCopy) bCopy.onclick = () => {
+        unlockAudio(); sfx.bend();
+        const copyText = st.fullCode || (st.roomPin ? `${st.shortCode}-${st.roomPin}` : st.shortCode);
+        const notifyCopied = () => {
+          st.infoMsg = `Copied Dojo Code ${copyText} to clipboard!`;
+          renderWifiModal();
+        };
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(copyText).then(notifyCopied, notifyCopied);
+          } else {
+            notifyCopied();
+          }
+        } catch { notifyCopied(); }
       };
       const bClose = wifiModal.querySelector('#w-close');
       if (bClose) bClose.onclick = () => { WIFI.leaveToMenu(); };
@@ -16667,7 +16897,8 @@
       if (slowMoFrames <= 0 && rawDt >= 0.014 && rawDt <= 0.0205 && steps === 1) acc = 0;
       else if (acc >= 1 / 60) acc = 0;
     }
-    if (!match.inMenu && !match.paused && steps === 0 && slowMoFrames <= 0 && settings.fps !== 30) return;
+    const wifiFresh = Boolean(WIFI && WIFI.consumeFreshRender && WIFI.consumeFreshRender());
+    if (!match.inMenu && !match.paused && steps === 0 && !wifiFresh && slowMoFrames <= 0 && settings.fps !== 30) return;
     const rInt = settings.fps === 30 ? 1 / 30 : 0; rAcc += dt;
     if (rAcc >= rInt) {
       rAcc = rInt > 0 ? rAcc % rInt : 0;

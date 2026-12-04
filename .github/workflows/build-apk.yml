@@ -68,7 +68,7 @@ jobs:
           cp "$UNSIGNED_APK" out/work.apk
           # Strip any stray META-INF metadata so apksigner produces ZERO unsigned-entry warnings
           zip -d out/work.apk 'META-INF/*' >/dev/null 2>&1 || true
-          "$BT_DIR/zipalign" -f -p 4 out/work.apk out/ElementalShadows-v3.11.0-aligned.apk
+          "$BT_DIR/zipalign" -f -p 4 out/work.apk out/ElementalShadows-v3.12.0-aligned.apk
           rm -f out/work.apk
           "$BT_DIR/apksigner" sign \
             --ks android/app/release.keystore \
@@ -80,13 +80,13 @@ jobs:
             --v2-signing-enabled true \
             --v3-signing-enabled true \
             --v4-signing-enabled false \
-            --out out/ElementalShadows-v3.11.0-android.apk \
-            out/ElementalShadows-v3.11.0-aligned.apk
-          rm -f out/ElementalShadows-v3.11.0-aligned.apk
-          ls -lh out/ElementalShadows-v3.11.0-android.apk
-          "$BT_DIR/zipalign" -c 4 out/ElementalShadows-v3.11.0-android.apk
-          "$BT_DIR/aapt2" dump badging out/ElementalShadows-v3.11.0-android.apk | head -n 14
-          VERIFY_OUT=$("$BT_DIR/apksigner" verify --verbose --print-certs --min-sdk-version 23 out/ElementalShadows-v3.11.0-android.apk)
+            --out out/ElementalShadows-v3.12.0-android.apk \
+            out/ElementalShadows-v3.12.0-aligned.apk
+          rm -f out/ElementalShadows-v3.12.0-aligned.apk
+          ls -lh out/ElementalShadows-v3.12.0-android.apk
+          "$BT_DIR/zipalign" -c 4 out/ElementalShadows-v3.12.0-android.apk
+          "$BT_DIR/aapt2" dump badging out/ElementalShadows-v3.12.0-android.apk | head -n 14
+          VERIFY_OUT=$("$BT_DIR/apksigner" verify --verbose --print-certs --min-sdk-version 23 out/ElementalShadows-v3.12.0-android.apk)
           echo "$VERIFY_OUT"
           echo "$VERIFY_OUT" | grep -q "Verified using v1 scheme (JAR signing): true"
           echo "$VERIFY_OUT" | grep -q "Verified using v2 scheme (APK Signature Scheme v2): true"
@@ -103,32 +103,32 @@ jobs:
       - name: Upload APK workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ElementalShadows-v3.11.0-android-apk
-          path: out/ElementalShadows-v3.11.0-android.apk
+          name: ElementalShadows-v3.12.0-android-apk
+          path: out/ElementalShadows-v3.12.0-android.apk
           retention-days: 90
 
       - name: Publish GitHub Release with direct APK download
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="v3.11.0-android"
+          TAG="v3.12.0-android"
           NOTES=$(cat <<'EOF'
           Standalone 100% offline Android APK of **Elemental Shadows - The Hollow Avatar**.
 
-          > **Install Note:** Built cleanly from an unsigned APK, 4-byte `zipalign` verified, and single-pass signed with our permanent release keystore using **V1 + V2 + V3** schemes with **zero apksigner warnings** (`versionCode 21`, `v3.11.0`, `minSdk 23`, `targetSdk 34`). Updates cleanly in-place over v3.3.0+ releases while preserving all saved progress.
+          > **Install Note:** Signed with our permanent release keystore (`V1 + V2 + V3`, zero `apksigner` warnings, `com.hosannaute.elementalshadows`, `versionCode 22`, `v3.12.0`, `minSdk 23`, `targetSdk 34`). Installs seamlessly over v3.3.0–v3.11.0 releases with zero package conflicts while preserving all saved progress.
 
-          ### What's New in v3.11.0 (Package Install Fix, Android Crash Fix & Zero-Lag 60 FPS Optimization)
-          - **Package Install Fix:** Eliminated double-signing and all 7 unsigned `META-INF` entries that caused `apksigner` warnings and OEM package installer rejections; marked `wifi`, `screen.landscape`, and `touchscreen` features optional (`required="false"`); set `minSdk 23` and `targetSdk 34` for maximum Android 6-16 compatibility.
-          - **Android Crash & Memory Fix:** Enabled opaque 2D canvas (`alpha: false`), capped Android backing resolution to crisp `1280x720` HD (cutting GPU VRAM & pixel fillrate by ~40-56%), debounced `onRenderProcessGone` recovery, flushed WebView RAM cache on `onTrimMemory`/`onLowMemory`, and guarded `WifiDuelManager` initialization.
-          - **Zero-Lag 60 FPS Gameplay Optimization:** Replaced paint-triggering `box-shadow`/`text-shadow` CSS animations and live SVG `drop-shadow`/`grayscale` filters with GPU-only `transform`/`opacity`; converted all HUD health/magic/poise/siphon bars from `style.width` layout reflows to GPU-composited `transform: scaleX()`; dirty-checked all touch button classes; pre-cached brazier glows; removed redundant `ctx.clip()` stencil flushes on floor reflections and ~200 per-frame particle `ctx.save/restore` calls; added adaptive anti-lag frame throttling.
+          ### What's New in v3.12.0 (Zero-Lag 60Hz Wi-Fi Duet, Android Crash/Touch Fixes & Armory Store Unlock)
+          - **Zero-Lag 60Hz Wi-Fi / Hotspot Duet:** Added authenticated `ESU2` UDP fast-path for 60Hz pure state snapshots alongside reliable TCP for combat/SFX events and sequenced client inputs with 2-slot loss-recovery history; added zero-delay `WebMessagePort` native→JS bridge; fixed snapshot velocity/clip-frame double-stepping and client double-tap dashing; added Android NSD (`_esduel._tcp.`), `ConnectivityManager`/`DhcpInfo`/route-probe multi-device discovery, active Wi-Fi `Network` socket binding (fixes Hotspot + mobile data routing on Android 10–16), `COPY CODE` button, and `CODE-PIN` auto-split.
+          - **Android Stability, Crash & Touch Fixes:** Added `DojoWebView` suppressing native `ActionMode`/Autofill popup crashes and API 29+ system gesture exclusion over control edges; guarded `setDataDirectorySuffix` against duplicate initialization; kept active Wi-Fi Duet sessions alive during transient system overlays; reset cached floating joystick bounds across immersive/scale updates; fixed WebAudio BGM voice/`loop` node leaks and left-facing ponytail/sash double-flip glitch.
+          - **Armory Store Unlock Generator:** Unlock codes now unlock everything in the **Armory Store** (all Weapons, Armor/Gear, Enchants, Scrolls, and `10/10` Mastery ranks) while keeping all **Elements and Story Tribes locked** until unlocked by defeating enemies in Story Mode.
           EOF
           )
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" out/ElementalShadows-v3.11.0-android.apk --clobber
+            gh release upload "$TAG" out/ElementalShadows-v3.12.0-android.apk --clobber
             gh release edit "$TAG" --notes "$NOTES"
           else
-            gh release create "$TAG" out/ElementalShadows-v3.11.0-android.apk \
+            gh release create "$TAG" out/ElementalShadows-v3.12.0-android.apk \
               --target "${{ github.sha }}" \
-              --title "Elemental Shadows v3.11.0 (Android APK - Install Fix, Crash Fix & Zero-Lag 60 FPS)" \
+              --title "Elemental Shadows v3.12.0 (Android APK - Zero-Lag Wi-Fi Duet, Crash Fix & Armory Unlock)" \
               --notes "$NOTES"
           fi
