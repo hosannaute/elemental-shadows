@@ -687,8 +687,9 @@
     .armory-info {
       background: var(--ink-card); border: 1px solid var(--ink-border);
       border-radius: 5px; padding: 13px 14px; display: flex; flex-direction: column;
-      justify-content: space-between; gap: 10px; min-height: 0; overflow-y: auto;
+      justify-content: space-between; gap: 10px; min-height: 0; overflow: hidden;
     }
+    .armory-info > div:first-child { flex: 1; min-height: 0; overflow-y: auto; padding-right: 2px; scrollbar-width: thin; }
     .ai-tag { font-size: 10px; font-weight: 800; letter-spacing: 0.14em; color: var(--vermilion-hi); text-transform: uppercase; }
     .ai-name { font-family: var(--font-head); font-size: clamp(15px, 1.7vw, 20px); color: #fff6e6; letter-spacing: 0.07em; margin-top: 2px; line-height: 1.15; }
     .ai-desc { font-size: 12px; color: #d8c6ac; line-height: 1.4; margin-top: 5px; }
@@ -697,7 +698,7 @@
     .pips { display: flex; gap: 4px; }
     .pip { width: 18px; height: 6px; border-radius: 2px; background: rgba(244, 234, 216, 0.12); }
     .pip.on { background: linear-gradient(90deg, #d87a20, #f5c654); box-shadow: 0 0 6px rgba(230, 169, 60, 0.45); }
-    .armory-actions { display: flex; flex-direction: column; gap: 7px; margin-top: auto; }
+    .armory-actions { display: flex; flex-direction: column; gap: 7px; margin-top: auto; flex-shrink: 0; }
     .armory-actions .pill { width: 100%; text-align: center; padding: 9px 10px; }
 
     /* Clean Quick Duel Fighter Picker (12 Elements) */
@@ -778,14 +779,16 @@
       .ir-ico { width: 26px; height: 26px; padding: 4px; }
       .ir-nm { font-size: 11px; }
       .ir-st { font-size: 9.5px; }
-      .armory-info { padding: 9px 10px; gap: 6px; }
-      .ai-name { font-size: 14.5px; }
-      .ai-desc { font-size: 10.5px; line-height: 1.3; margin-top: 3px; }
-      .pip-list { gap: 5px; margin-top: 6px; }
-      .pip-row { font-size: 10.5px; }
-      .pip { width: 14px; height: 5px; }
-      .armory-actions { gap: 5px; }
-      .armory-actions .pill { padding: 7px 8px; font-size: 10.5px; }
+      .armory-info { padding: 7px 9px; gap: 4px; overflow: hidden; }
+      .ai-tag { font-size: 9px; }
+      .ai-name { font-size: 13.5px; }
+      .ai-desc { font-size: 10px; line-height: 1.25; margin-top: 2px; }
+      .pip-list { gap: 4px; margin-top: 4px; }
+      .pip-row { font-size: 10px; }
+      .pip { width: 13px; height: 4.5px; }
+      .armory-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; flex-shrink: 0; }
+      .armory-actions .pill { padding: 5.5px 6px; font-size: 9.8px; }
+      .armory-actions #a-camp { grid-column: 1 / -1; }
       .story-caption-box { bottom: 10px; padding: 9px 14px; gap: 10px; }
       .story-text { font-size: 12.5px; line-height: 1.35; }
       .first-tip { display: none; }
@@ -1049,6 +1052,55 @@
     .ach-card span { font-size: 10px; color: #cbb79a; line-height: 1.25; }
     .ach-card small { font-size: 9px; color: #86efac; font-family: var(--font-head); letter-spacing: 0.06em; }
 
+    .shard-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 12px; border-radius: 3px;
+      background: linear-gradient(180deg, rgba(58, 22, 76, 0.85), rgba(24, 11, 34, 0.94));
+      border: 1px solid rgba(192, 132, 252, 0.62); color: #f3e8ff;
+      font-family: var(--font-head); font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+    .wm-mode-tabs {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
+      margin: 5px 0 4px;
+    }
+    .wmtab {
+      padding: 5px 3px; border-radius: 3px; cursor: pointer;
+      background: rgba(16, 12, 9, 0.9); border: 1px solid rgba(218, 178, 112, 0.28);
+      color: #c7b497; font-family: var(--font-head); font-size: 9.5px; font-weight: 800;
+      letter-spacing: 0.04em; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .wmtab.active {
+      background: rgba(56, 38, 18, 0.95); border-color: var(--accent, var(--gold));
+      color: #fff8eb; box-shadow: 0 0 10px rgba(230, 169, 60, 0.25);
+    }
+    .ctr-list { display: flex; flex-direction: column; gap: 5px; margin: 5px 0; }
+    .ctr-row {
+      display: flex; flex-direction: column; gap: 2px; padding: 6px 8px; border-radius: 4px; cursor: pointer; text-align: left;
+      background: rgba(18, 12, 9, 0.88); border: 1px solid rgba(218, 178, 112, 0.25); color: #eadbc2;
+    }
+    .ctr-row.active {
+      background: rgba(46, 26, 20, 0.95); border-color: var(--accent, var(--gold));
+      box-shadow: 0 0 10px rgba(230, 169, 60, 0.25);
+    }
+    .ctr-row:disabled { opacity: 0.45; cursor: not-allowed; }
+    .ctr-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 10px; font-family: var(--font-head); }
+    .ctr-head small { color: #fde68a; font-size: 9.5px; }
+    .ctr-desc { font-size: 9.5px; color: #ccb89b; line-height: 1.25; }
+    .set-badge {
+      margin-top: 6px; padding: 5px 8px; border-radius: 4px;
+      background: rgba(18, 14, 11, 0.78); border: 1px solid rgba(218, 178, 112, 0.25);
+      font-size: 10px; color: #b7a284; line-height: 1.3;
+    }
+    .set-badge.on {
+      background: linear-gradient(90deg, rgba(28, 48, 34, 0.88), rgba(16, 28, 22, 0.9));
+      border-color: rgba(134, 239, 172, 0.65); color: #dcfce7;
+    }
+    .set-badge b { display: block; font-family: var(--font-head); color: #86efac; letter-spacing: 0.06em; margin-bottom: 1px; }
+    .ecard.locked { opacity: 0.42; filter: grayscale(0.7); cursor: not-allowed; }
+    .el-chip.exhausted { opacity: 0.48; border-color: rgba(248, 113, 113, 0.58); color: #fca5a5; }
+    .tower-step-wrap { display: inline-flex; align-items: center; gap: 4px; }
+
     @media (max-height: 480px) {
       .style-rank { top: 92px; left: 12px; padding: 2px 8px 2px 6px; }
       .style-rank .sr-grade { font-size: 15px; }
@@ -1072,6 +1124,13 @@
       .wm-detail { padding: 7px 10px; gap: 4px; }
       .wm-stars { margin: 2px 0; }
       .wm-stars svg { width: 11px; height: 11px; }
+      .wm-mode-tabs { gap: 3px; margin: 3px 0; }
+      .wmtab { padding: 3.5px 2px; font-size: 8.6px; }
+      .ctr-list { gap: 3px; margin: 3px 0; }
+      .ctr-row { padding: 4px 6px; }
+      .ctr-head { font-size: 9px; }
+      .ctr-desc { font-size: 8.6px; }
+      .set-badge { margin-top: 3px; padding: 3px 6px; font-size: 8.8px; }
       .gauntlet-box { margin: 3px 0; padding: 4px 7px; }
       .gpip { padding: 2.5px 1px; font-size: 8.5px; }
       .g-meta { margin-top: 3px; font-size: 9.5px; }
@@ -2225,6 +2284,44 @@
     { id: 'crown', name: 'Avatar Eclipse Crown', ico: SVG_ICONS.crown, tier: 13, cost: 23420, hpBonus: 1820, dmgRed: 0.52, poiseBonus: 96, speed: 5, power: 5, reachPip: 5, bonus: 'T13 · +1820 HP · 52% Armor · +96 Poise · Supreme halo crown amplifying every Elemental Art +22%.', stat: 'bend' }
   ];
 
+  // ===== 14 EXCLUSIVE MYTHIC ECLIPSE & PAGODA RELICS (Never unlocked by Store Code — drop from Eclipse & Floor 100!) =====
+  const ECLIPSE_RELICS = [
+    { id: 'relic_water',     stageId: 0,  dropSource: 'Eclipse Realm 1',   col: '#38d8ff', name: 'Tidalfang Trident Spear',   ico: SVG_ICONS.naginata,       wType: 'naginata',       tier: 13, reach: 180, speedMod: 0.88, dmgMod: 3.22, armorPen: 0.66, speed: 4, power: 5, reachPip: 5, perk: 'naginata_chip',   bonus: 'Mythic Relic · +222% DMG · 66% Armor Pen · Piercing abyssal polearm that cleaves guards.' },
+    { id: 'relic_fire',      stageId: 1,  dropSource: 'Eclipse Realm 2',   col: '#ff6a28', name: 'Sozin Twin Pyreblades',     ico: SVG_ICONS.dual_katana,    wType: 'dual_katana',    tier: 13, reach: 158, speedMod: 0.82, dmgMod: 3.24, armorPen: 0.66, speed: 5, power: 5, reachPip: 4, perk: 'katana_counter',  bonus: 'Mythic Relic · +224% DMG · 66% Armor Pen · Blazing twin katanas with lethal iaijutsu counters.' },
+    { id: 'relic_air',       stageId: 2,  dropSource: 'Eclipse Realm 3',   col: '#78ffd6', name: 'Aether Whirlwind Bo',       ico: SVG_ICONS.liquid_staff,   wType: 'liquid_staff',   tier: 13, reach: 176, speedMod: 0.83, dmgMod: 3.24, armorPen: 0.66, speed: 5, power: 5, reachPip: 5, perk: 'staff_push',      bonus: 'Mythic Relic · +224% DMG · 66% Armor Pen · Weightless gale staff for effortless aerial control.' },
+    { id: 'relic_ice',       stageId: 3,  dropSource: 'Eclipse Realm 4',   col: '#9ef6ff', name: 'Permafrost Frost Halberd',  ico: SVG_ICONS.naginata,       wType: 'naginata',       tier: 13, reach: 180, speedMod: 0.89, dmgMod: 3.26, armorPen: 0.67, speed: 4, power: 5, reachPip: 5, perk: 'naginata_chip',   bonus: 'Mythic Relic · +226% DMG · 67% Armor Pen · Cryo war-glaive carving straight through block chip.' },
+    { id: 'relic_earth',     stageId: 4,  dropSource: 'Eclipse Realm 5',   col: '#f2c057', name: 'Tectonic Monolith Maul',    ico: SVG_ICONS.great_hammer,   wType: 'great_hammer',   tier: 13, reach: 174, speedMod: 0.94, dmgMod: 3.28, armorPen: 0.68, speed: 3, power: 5, reachPip: 4, perk: 'hammer_armor',    bonus: 'Mythic Relic · +228% DMG · 68% Armor Pen · Earthshaker hammer with super-armor swings.' },
+    { id: 'relic_lightning', stageId: 5,  dropSource: 'Eclipse Realm 6',   col: '#fde047', name: 'Raijin Volt Sai',           ico: SVG_ICONS.twin_sai,       wType: 'twin_sai',       tier: 13, reach: 146, speedMod: 0.76, dmgMod: 3.28, armorPen: 0.68, speed: 5, power: 5, reachPip: 3, perk: 'sai_flow',        bonus: 'Mythic Relic · +228% DMG · 68% Armor Pen · Hyper-fast lightning daggers charging rapid chi.' },
+    { id: 'relic_shadow',    stageId: 6,  dropSource: 'Eclipse Realm 7',   col: '#c4a6ff', name: 'Nocturne Soul Sickles',     ico: SVG_ICONS.shadow_sickles, wType: 'shadow_sickles', tier: 13, reach: 158, speedMod: 0.80, dmgMod: 3.30, armorPen: 0.68, speed: 5, power: 5, reachPip: 4, perk: 'sickle_drain',    bonus: 'Mythic Relic · +230% DMG · 68% Armor Pen · Umbral kusarigama siphoning chi on every lash.' },
+    { id: 'relic_lava',      stageId: 7,  dropSource: 'Eclipse Realm 8',   col: '#ff951a', name: 'Magma Caldera Dadao',       ico: SVG_ICONS.heavy_cleaver,  wType: 'heavy_cleaver',  tier: 13, reach: 170, speedMod: 0.90, dmgMod: 3.32, armorPen: 0.69, speed: 4, power: 5, reachPip: 4, perk: 'cleaver_crush',   bonus: 'Mythic Relic · +232% DMG · 69% Armor Pen · Molten war-cleaver shattering blocked guards.' },
+    { id: 'relic_metal',     stageId: 8,  dropSource: 'Eclipse Realm 9',   col: '#e2e8f0', name: 'Kurogane Shogun Hooks',     ico: SVG_ICONS.hook_swords,    wType: 'hook_swords',    tier: 13, reach: 162, speedMod: 0.82, dmgMod: 3.34, armorPen: 0.70, speed: 5, power: 5, reachPip: 4, perk: 'hook_pull',       bonus: 'Mythic Relic · +234% DMG · 70% Armor Pen · Tempered twin hooks pulling foes off balance.' },
+    { id: 'relic_nature',    stageId: 9,  dropSource: 'Eclipse Realm 10',  col: '#86efac', name: 'Sylvan Fang Nagamaki',      ico: SVG_ICONS.thorn_nagamaki, wType: 'thorn_nagamaki', tier: 13, reach: 176, speedMod: 0.86, dmgMod: 3.35, armorPen: 0.70, speed: 4, power: 5, reachPip: 5, perk: 'briar_leech',     bonus: 'Mythic Relic · +235% DMG · 70% Armor Pen · Ancient thorny glaive leeching vitality.' },
+    { id: 'relic_sand',      stageId: 10, dropSource: 'Eclipse Realm 11',  col: '#fef08a', name: 'Sunburst Mirage Sabers',    ico: SVG_ICONS.twin_scimitars, wType: 'twin_scimitars', tier: 13, reach: 160, speedMod: 0.80, dmgMod: 3.36, armorPen: 0.70, speed: 5, power: 5, reachPip: 4, perk: 'scimitar_blur',   bonus: 'Mythic Relic · +236% DMG · 70% Armor Pen · Vitrified dune sabers accelerating dash blurs.' },
+    { id: 'relic_spirit',    stageId: 11, dropSource: 'Eclipse Realm 12',  col: '#f9a8d4', name: 'Seraphim Astral Tessen',    ico: SVG_ICONS.war_fans,       wType: 'war_fans',       tier: 13, reach: 158, speedMod: 0.78, dmgMod: 3.38, armorPen: 0.71, speed: 5, power: 5, reachPip: 4, perk: 'fan_deflect',     bonus: 'Mythic Relic · +238% DMG · 71% Armor Pen · Astral war fans parting elemental projectiles.' },
+    { id: 'relic_avatar',    stageId: 12, dropSource: 'Eclipse Realm 13',  col: '#c084fc', name: 'Hollow Eclipse Greatsword', ico: SVG_ICONS.eclipse_odachi, wType: 'eclipse_odachi', tier: 13, reach: 186, speedMod: 0.83, dmgMod: 3.42, armorPen: 0.72, speed: 5, power: 5, reachPip: 5, perk: 'eclipse_cleave',  bonus: 'Mythic Relic · +242% DMG · 72% Armor Pen · Sovereign Shadow blade forged from the Eclipse core.' },
+    { id: 'relic_pagoda',    stageId: -1, dropSource: 'Pagoda Floor 100',  col: '#fde047', name: 'Sky Pagoda Crownblade',     ico: SVG_ICONS.eclipse_odachi, wType: 'eclipse_odachi', tier: 13, reach: 188, speedMod: 0.82, dmgMod: 3.45, armorPen: 0.74, speed: 5, power: 5, reachPip: 5, perk: 'eclipse_cleave',  bonus: 'Floor 100 Relic · +245% DMG · 74% Armor Pen · Supreme spire odachi of the 100-Floor Pagoda.' }
+  ];
+
+  // ===== 6 THREE-PIECE CLAN SETS (Matching Weapon + Armor + Seal = Passive Synergy!) =====
+  const CLAN_SETS = [
+    { id: 'crimson_vanguard', name: 'CRIMSON VANGUARD', desc: '+18% Weapon DMG & +5% Speed', weapons: ['dual_katana', 'heavy_cleaver', 'relic_fire', 'relic_lava'], gears: ['kabuto', 'obsidian_plate'], enchants: ['scorched_ember', 'magma_core'] },
+    { id: 'glacier_bastion',  name: 'GLACIER BASTION',  desc: '+240 HP · +8% Armor · +20 Poise · Parry Chills', weapons: ['liquid_staff', 'naginata', 'relic_water', 'relic_ice'], gears: ['kasa', 'sode'], enchants: ['frost_edge', 'glacial_shatter'] },
+    { id: 'tempest_ronin',    name: 'TEMPEST RONIN',    desc: '+6% Speed · +14% Flow · +6 Chi per Dash', weapons: ['twin_sai', 'twin_scimitars', 'war_fans', 'relic_air', 'relic_lightning', 'relic_sand'], gears: ['kitsune', 'storm_mantle'], enchants: ['gale_tempest', 'thunder_forged', 'solar_glass'] },
+    { id: 'iron_shogun',      name: 'IRON SHOGUN',      desc: '+20% Poise Crush · +14% Heavy DMG · +8% Armor', weapons: ['great_hammer', 'hook_swords', 'relic_earth', 'relic_metal'], gears: ['shogun_menpo', 'dragon_helm'], enchants: ['seismic_crush', 'ferric_rend'] },
+    { id: 'shadow_reaper',    name: 'SHADOW REAPER',    desc: '+10% Flow · +5% Speed · Heal 4% HP on Head/Crit Hits', weapons: ['nunchaku', 'shadow_sickles', 'thorn_nagamaki', 'relic_shadow', 'relic_nature'], gears: ['cloak', 'tengu'], enchants: ['umbral_drain', 'verdant_siphon'] },
+    { id: 'avatar_ascendant', name: 'AVATAR ASCENDANT', desc: '+15% All DMG · +260 HP · +15% Flow · +20 Poise', weapons: ['eclipse_odachi', 'relic_spirit', 'relic_avatar', 'relic_pagoda'], gears: ['monk', 'celestial_halo', 'crown'], enchants: ['astral_bane', 'eclipse_sovereign'] }
+  ];
+
+  // ===== 6 DARK CONTRACT RULES FOR REALM CONTRACT BOUNTIES =====
+  const CONTRACT_RULES = [
+    { id: 'no_block',        name: 'IRON OATH',        desc: 'Guarding is disabled for you! (+60% Mastery Risk)',        col: '#ff6b4a' },
+    { id: 'one_hp_rush',     name: 'GLASS REAPER',     desc: 'Start with 45% Max HP, but your strikes deal 2.0× DMG!',    col: '#fde047' },
+    { id: 'bending_only',    name: 'ELEMENTAL PURIST', desc: '1.8× Flow & +35% Magic DMG; Weapon hits deal 50%.',         col: '#38d8ff' },
+    { id: 'headhunter',      name: 'HEADHUNTER MARK',  desc: 'Head hits deal 1.85× DMG; Body blows deal 65%.',            col: '#f472b6' },
+    { id: 'volcanic_oath',   name: 'CALDERA VOW',      desc: 'Standing still >2s erupts lethal magma geysers!',          col: '#ff951a' },
+    { id: 'no_scroll_curse', name: 'SEALED SCROLLS',   desc: 'No Sub-Bends or Ults — Pure Blades deal +45% DMG.',         col: '#c4a6ff' }
+  ];
+
   // ===== STORY: 'THE HOLLOW AVATAR' — 5 INK-SCROLL INTRO PANELS =====
   const STORY_INTRO_PANELS = [
     { speaker: 'THE CHRONICLE', art: 'balance', text: 'For generations, twelve elemental disciplines held the realm in quiet harmony.' },
@@ -2619,20 +2716,22 @@
     const initialPackId = getOrInitPersistentPackId('');
     const def = {
       gameId: initialPackId,
-      coins: 35, cleared: [], realmProgress: {}, unlockedElements: ['water'], completedTrials: [],
+      coins: 35, shards: 0, cleared: [], realmProgress: {}, unlockedElements: ['water'], completedTrials: [],
       upgrades: { edge: 0, body: 0, flow: 0 },
       ownedGear: ['none'], equippedGear: 'none',
       ownedWeapons: ['default'], equippedWeapon: 'default',
       ownedEnchants: ['none'], equippedEnchant: 'none',
-      unlockedScrolls: [],
+      unlockedScrolls: [], forgeLevels: {},
       playerName: 'SHADOW',
       storyIntroSeen: false, tutorialSeen: false, dojoLessonDone: false, avatarUnlocked: false,
-      endlessBest: 0, allySelected: '', armoryUnlockAll: false, sandboxUnlockAll: false, playerTag: 'smart',
+      endlessBest: 0, towerFloor: 1, towerCheckpoint: 1, allySelected: '', armoryUnlockAll: false, sandboxUnlockAll: false, playerTag: 'smart',
+      tourneyProgress: {}, survivalCleared: [], contractsCleared: [],
+      eclipseCleared: [], eclipseWeapons: [], siegeCleared: [], siegeUsedEls: [],
       xp: 0, elMastery: {}, achievements: [],
       dailyStreak: 0, lastDailyDate: '', dailyChestDate: '', dailyChalsDate: '', dailyChals: [],
       dojoTrialsDone: [], wifiWins: 0, totalWins: 0,
       sandboxCodeVerified: false, sandboxCodeUsed: '',
-      v33Save: true, v34Save: true, v35Save: true, v38Save: true, v39Save: true
+      v33Save: true, v34Save: true, v35Save: true, v38Save: true, v39Save: true, v313Save: true
     };
     try {
       const raw = localStorage.getItem(SAVE_KEY) || localStorage.getItem('elemental_shadows_save_v1');
@@ -2649,9 +2748,13 @@
       cleared.forEach(cid => { realmProgress[cid] = 6; });
       const codeVerified = Boolean(d.sandboxCodeVerified && isValidSandboxCode(d.sandboxCodeUsed, gameId));
       const armoryUnlockAll = Boolean(codeVerified && (d.armoryUnlockAll !== undefined ? d.armoryUnlockAll : d.sandboxUnlockAll));
+      const oldBest = typeof d.endlessBest === 'number' ? Math.max(0, Math.trunc(d.endlessBest)) : 0;
+      const towerFloor = typeof d.towerFloor === 'number' ? Math.max(1, Math.min(101, Math.trunc(d.towerFloor))) : Math.min(101, Math.max(1, oldBest + 1));
+      const towerCheckpoint = typeof d.towerCheckpoint === 'number' ? Math.max(1, Math.min(100, Math.trunc(d.towerCheckpoint))) : Math.max(1, Math.min(100, Math.floor(oldBest / 5) * 5 || 1));
       return {
         gameId,
         coins: typeof d.coins === 'number' ? d.coins : 35,
+        shards: typeof d.shards === 'number' ? Math.max(0, Math.trunc(d.shards)) : 0,
         cleared,
         realmProgress,
         unlockedElements: Array.isArray(d.unlockedElements) && d.unlockedElements.length ? d.unlockedElements : ['water'],
@@ -2664,18 +2767,28 @@
         ownedEnchants: Array.isArray(d.ownedEnchants) && d.ownedEnchants.length ? d.ownedEnchants : ['none'],
         equippedEnchant: d.equippedEnchant || 'none',
         unlockedScrolls: Array.isArray(d.unlockedScrolls) ? d.unlockedScrolls : [],
+        forgeLevels: (d.forgeLevels && typeof d.forgeLevels === 'object') ? { ...d.forgeLevels } : {},
         playerName: (typeof d.playerName === 'string' && d.playerName.trim()) ? d.playerName.trim().slice(0, 14).toUpperCase() : 'SHADOW',
         storyIntroSeen: Boolean(d.storyIntroSeen),
         tutorialSeen: Boolean(d.tutorialSeen),
         dojoLessonDone: Boolean(d.dojoLessonDone),
         avatarUnlocked: Boolean(d.avatarUnlocked || cleared.includes(12)),
-        endlessBest: typeof d.endlessBest === 'number' ? d.endlessBest : 0,
+        endlessBest: oldBest,
+        towerFloor,
+        towerCheckpoint,
         allySelected: d.allySelected || '',
         sandboxCodeVerified: codeVerified,
         sandboxCodeUsed: codeVerified ? String(d.sandboxCodeUsed).trim().toUpperCase().replace(/[\s\[\]-]+/g, '') : '',
         armoryUnlockAll,
         sandboxUnlockAll: false,
         playerTag: ['smart', 'always', 'minimal'].includes(d.playerTag) ? d.playerTag : 'smart',
+        tourneyProgress: (d.tourneyProgress && typeof d.tourneyProgress === 'object') ? { ...d.tourneyProgress } : {},
+        survivalCleared: Array.isArray(d.survivalCleared) ? d.survivalCleared : [],
+        contractsCleared: Array.isArray(d.contractsCleared) ? d.contractsCleared : [],
+        eclipseCleared: Array.isArray(d.eclipseCleared) ? d.eclipseCleared : [],
+        eclipseWeapons: Array.isArray(d.eclipseWeapons) ? d.eclipseWeapons : [],
+        siegeCleared: Array.isArray(d.siegeCleared) ? d.siegeCleared : [],
+        siegeUsedEls: Array.isArray(d.siegeUsedEls) ? d.siegeUsedEls : [],
         xp: typeof d.xp === 'number' ? d.xp : (cleared.length * 140),
         elMastery: (d.elMastery && typeof d.elMastery === 'object') ? { ...d.elMastery } : {},
         achievements: Array.isArray(d.achievements) ? d.achievements : [],
@@ -2691,7 +2804,8 @@
         v34Save: true,
         v35Save: true,
         v38Save: true,
-        v39Save: true
+        v39Save: true,
+        v313Save: true
       };
     } catch { return def; }
   }
@@ -2735,7 +2849,19 @@
     { id: 'arsenal_all', name: 'Grand Arsenal', desc: 'Collect all 13 Armory weapons.', reward: 50 },
     { id: 'mastery_5', name: 'True Disciple', desc: 'Reach Mastery Lv.5 with any Element.', reward: 20 },
     { id: 'dojo_3', name: 'Scroll Scholar', desc: 'Complete 3 Elemental Dojo Combo Trials.', reward: 22 },
-    { id: 'wifi_rival', name: 'Local Rival', desc: 'Win a 2-Player Wi-Fi Duet match.', reward: 20 }
+    { id: 'wifi_rival', name: 'Local Rival', desc: 'Win a 2-Player Wi-Fi Duet match.', reward: 20 },
+    { id: 'tower_25', name: 'Pagoda Chimera Slayer', desc: 'Reach Floor 25 in the Shadow Pagoda.', reward: 45 },
+    { id: 'tower_50', name: 'Halfway Ascendant', desc: 'Reach Floor 50 in the Shadow Pagoda.', reward: 75 },
+    { id: 'tower_100', name: 'Roof Sovereign', desc: 'Conquer Floor 100 of the Shadow Pagoda.', reward: 160 },
+    { id: 'tourney_1', name: 'Realm Champion', desc: 'Win all 12 bouts of a Realm Tournament.', reward: 45 },
+    { id: 'survival_10', name: 'Pit Survivor', desc: 'Clear a 10-Wave Realm Survival Pit.', reward: 45 },
+    { id: 'contract_6', name: 'Oath Keeper', desc: 'Fulfill 6 Dark Contracts across the Realms.', reward: 55 },
+    { id: 'eclipse_1', name: 'Eclipse Hunter', desc: 'Defeat an Eclipse Grandmaster and claim a Mythic Relic.', reward: 60 },
+    { id: 'eclipse_all', name: 'Shadow Eclipse Sovereign', desc: 'Conquer all 13 Eclipse Boss Rematches.', reward: 140 },
+    { id: 'relic_all', name: 'Mythic Collector', desc: 'Collect all 14 Boss & Pagoda Relics.', reward: 180 },
+    { id: 'siege_victor', name: 'True Avatar Unbound', desc: 'Break all 12 Act II Siege Seals using unique Elements.', reward: 160 },
+    { id: 'forge_max', name: 'Master Blacksmith', desc: 'Temper any piece of gear or relic to Forge +5.', reward: 65 },
+    { id: 'mastery_10', name: 'Grandmaster Affinity', desc: 'Reach Mastery Lv.10 with any Element.', reward: 70 }
   ];
   function unlockAchievement(id) {
     if (!id || PROG.achievements.includes(id)) return null;
@@ -2827,7 +2953,9 @@
     if (elId && ELEMENTS[elId]) {
       if (!PROG.elMastery || typeof PROG.elMastery !== 'object') PROG.elMastery = {};
       PROG.elMastery[elId] = (PROG.elMastery[elId] || 0) + masteryGain;
-      if (getElMasteryLevel(elId) >= 5) unlockAchievement('mastery_5');
+      const mlv = getElMasteryLevel(elId);
+      if (mlv >= 5) unlockAchievement('mastery_5');
+      if (mlv >= 10) unlockAchievement('mastery_10');
     }
   }
   function hasAffordableArmoryItem() {
@@ -2995,6 +3123,169 @@
       ai: bossAi
     };
   }
+  function getTourneyProgress(stageId) {
+    const v = Number(PROG.tourneyProgress && PROG.tourneyProgress[stageId]);
+    return Number.isFinite(v) ? Math.max(0, Math.min(12, Math.trunc(v))) : 0;
+  }
+  function isSiegeUnlocked() {
+    return (PROG.cleared || []).filter(id => id < 12).length >= 12 || Boolean(PROG.avatarUnlocked);
+  }
+  function getEclipseMutator(stageId) {
+    const day = new Date().getDate();
+    return TOWER_MUTATORS[((stageId || 0) + day) % TOWER_MUTATORS.length];
+  }
+  function getContractForRealm(stageId, cIdx = 0) {
+    const sIdx = Math.max(0, Math.min(CAMPAIGN_STAGES.length - 1, stageId || 0));
+    const ci = Math.max(0, Math.min(2, cIdx || 0));
+    const rule = CONTRACT_RULES[(sIdx * 3 + ci) % CONTRACT_RULES.length];
+    return {
+      key: `${sIdx}_${ci}`, stageId: sIdx, cIdx: ci, rule,
+      coins: Math.round((42 + ci * 16) * Math.pow(1.5, sIdx)),
+      shards: 6 + sIdx + ci * 2
+    };
+  }
+  function buildEclipseBossOpponent(stageId) {
+    const base = buildStageOpponent(stageId, 5);
+    const relic = ECLIPSE_RELICS.find(r => r.stageId === base.stageId);
+    return {
+      ...base,
+      isEclipse: true, isMinion: false, isRealmBoss: true,
+      title: `ECLIPSE ${base.title}`,
+      rank: `Eclipse Grandmaster · Realm ${base.stageId + 1}`,
+      weapon: relic ? relic.id : base.weapon,
+      bossScale: base.isFinal ? 1.12 : 1.08,
+      toWin: 3,
+      hpMult: Number((base.hpMult * 1.45).toFixed(2)),
+      dmgMult: Number((base.dmgMult * 1.28).toFixed(2)),
+      defMult: Number((base.defMult * 1.18).toFixed(2)),
+      magicGain: Number((base.magicGain * 1.25).toFixed(2)),
+      preDialogue: null
+    };
+  }
+  function buildTournamentOpponent(stageId, tIdx = 0) {
+    const sIdx = Math.max(0, Math.min(CAMPAIGN_STAGES.length - 1, stageId || 0));
+    const st = CAMPAIGN_STAGES[sIdx];
+    const ti = Math.max(0, Math.min(11, tIdx || 0));
+    const elId = ti === 11 ? st.el : EL_ORDER[(sIdx + ti * 3) % EL_ORDER.length];
+    const elObj = ELEMENTS[elId] || ELEMENTS.water;
+    const realmFrac = sIdx / 12;
+    const progFrac = ti / 11;
+    const wTier = Math.min(13, Math.max(1, sIdx + 1 + (ti >= 8 ? 1 : ti < 3 ? -1 : 0)));
+    const gTier = Math.min(13, Math.max(1, sIdx + 1));
+    return {
+      ...st, stageId: sIdx, el: elId, isMinion: false, isRealmBoss: ti === 11, isFinal: false, isFinalLegion: false,
+      title: ti === 11 ? `${st.region.toUpperCase()} CHAMPION` : `${elObj.name.toUpperCase()} CONTENDER #${ti + 1}`,
+      rank: `Tourney Stage ${ti + 1}/12`,
+      weapon: (WEAPON_CATALOG.find(w => w.tier === wTier) || WEAPON_CATALOG[1]).id,
+      gear: (GEAR_CATALOG.find(g => g.tier === gTier) || GEAR_CATALOG[1]).id,
+      hazardActive: false, ruleId: ti === 11 ? st.ruleId : '', toWin: 2,
+      hpMult: Number((0.92 + realmFrac * 2.1 + progFrac * 0.85).toFixed(2)),
+      dmgMult: Number((0.92 + realmFrac * 1.3 + progFrac * 0.45).toFixed(2)),
+      defMult: Number((1.0 + realmFrac * 0.68 + progFrac * 0.24).toFixed(2)),
+      magicGain: Number((1.05 + realmFrac * 0.55 + progFrac * 0.25).toFixed(2)),
+      theme: (sIdx + (ti % 3)) % THEMES.length,
+      ai: { ...st.ai, agg: Math.min(0.95, 0.52 + progFrac * 0.35 + realmFrac * 0.12), guard: Math.min(0.86, 0.38 + progFrac * 0.38), combo: Math.min(0.92, 0.45 + progFrac * 0.38), kdPause: ti >= 9 ? 2 : 8 }
+    };
+  }
+  function buildSurvivalOpponent(stageId, waveIdx = 0) {
+    const sIdx = Math.max(0, Math.min(CAMPAIGN_STAGES.length - 1, stageId || 0));
+    const st = CAMPAIGN_STAGES[sIdx];
+    const wi = Math.max(0, Math.min(9, waveIdx || 0));
+    const elId = wi === 9 ? st.el : EL_ORDER[(sIdx * 2 + wi) % EL_ORDER.length];
+    const elObj = ELEMENTS[elId] || ELEMENTS.water;
+    const realmFrac = sIdx / 12;
+    const waveFrac = wi / 9;
+    const tier = Math.min(13, Math.max(1, sIdx + 1));
+    return {
+      ...st, stageId: sIdx, el: elId, isMinion: false, isRealmBoss: wi === 9, isFinal: false, isFinalLegion: false,
+      title: wi === 9 ? `${st.region.toUpperCase()} APEX` : `PIT FIGHTER ${wi + 1}/10 · ${elObj.name.toUpperCase()}`,
+      rank: `Survival Wave ${wi + 1}/10`,
+      weapon: (WEAPON_CATALOG.find(w => w.tier === tier) || WEAPON_CATALOG[1]).id,
+      gear: (GEAR_CATALOG.find(g => g.tier === tier) || GEAR_CATALOG[1]).id,
+      hazardActive: wi >= 6, ruleId: wi === 9 ? st.ruleId : '', toWin: 1,
+      hpMult: Number((0.86 + realmFrac * 1.9 + waveFrac * 0.8).toFixed(2)),
+      dmgMult: Number((0.88 + realmFrac * 1.2 + waveFrac * 0.42).toFixed(2)),
+      defMult: Number((0.98 + realmFrac * 0.6 + waveFrac * 0.24).toFixed(2)),
+      magicGain: Number((1.0 + realmFrac * 0.5 + waveFrac * 0.25).toFixed(2)),
+      theme: (sIdx + Math.floor(wi / 3)) % THEMES.length,
+      ai: { ...st.ai, agg: Math.min(0.94, 0.50 + waveFrac * 0.34 + realmFrac * 0.12), guard: Math.min(0.84, 0.36 + waveFrac * 0.36), kdPause: wi >= 7 ? 3 : 10 }
+    };
+  }
+  function buildContractOpponent(stageId, cIdx = 0) {
+    const sIdx = Math.max(0, Math.min(CAMPAIGN_STAGES.length - 1, stageId || 0));
+    const st = CAMPAIGN_STAGES[sIdx];
+    const ci = Math.max(0, Math.min(2, cIdx || 0));
+    const c = getContractForRealm(sIdx, ci);
+    const elId = EL_ORDER[(sIdx + ci * 4 + 2) % EL_ORDER.length];
+    const tier = Math.min(13, Math.max(1, sIdx + 1));
+    const realmFrac = sIdx / 12;
+    return {
+      ...st, stageId: sIdx, el: elId, isMinion: false, isRealmBoss: true, isFinal: false, isFinalLegion: false,
+      title: `BOUNTY · ${c.rule.name}`,
+      rank: `Dark Contract · Realm ${sIdx + 1}`,
+      weapon: (WEAPON_CATALOG.find(w => w.tier === tier) || WEAPON_CATALOG[1]).id,
+      gear: (GEAR_CATALOG.find(g => g.tier === tier) || GEAR_CATALOG[1]).id,
+      hazardActive: true, toWin: 2,
+      hpMult: Number((1.22 + realmFrac * 2.5 + ci * 0.14).toFixed(2)),
+      dmgMult: Number((1.08 + realmFrac * 1.5 + ci * 0.08).toFixed(2)),
+      defMult: Number((1.06 + realmFrac * 0.72).toFixed(2)),
+      magicGain: Number((1.15 + realmFrac * 0.65).toFixed(2)),
+      theme: (sIdx + ci) % THEMES.length,
+      ai: { ...st.ai, agg: Math.min(0.96, 0.62 + realmFrac * 0.25 + ci * 0.04), guard: Math.min(0.86, 0.48 + realmFrac * 0.3), parry: Math.min(0.55, 0.18 + realmFrac * 0.25), kdPause: 3 }
+    };
+  }
+  function buildTowerOpponent(floor = 1) {
+    const fl = Math.max(1, Math.min(100, Math.round(Number(floor) || 1)));
+    const isRoofBoss = fl === 100;
+    const isChimera = fl === 25 || fl === 50 || fl === 75;
+    const isGatekeeper = !isRoofBoss && !isChimera && fl % 10 === 0;
+    const isMini = !isRoofBoss && !isChimera && !isGatekeeper && fl % 5 === 0;
+    const tierFrac = (fl - 1) / 99;
+    const baseEl = isRoofBoss ? 'spirit' : (isChimera ? (fl === 25 ? 'water' : fl === 50 ? 'fire' : 'shadow') : EL_ORDER[(fl - 1) % EL_ORDER.length]);
+    const chEls = isRoofBoss ? EL_ORDER.slice() : (fl === 25 ? ['water', 'ice'] : fl === 50 ? ['fire', 'lava', 'lightning'] : fl === 75 ? ['shadow', 'metal', 'spirit'] : null);
+    const tier = Math.min(13, Math.max(1, Math.round(1 + tierFrac * 12)));
+    const mut = fl >= 6 ? TOWER_MUTATORS[Math.floor((fl - 6) / 3) % TOWER_MUTATORS.length] : null;
+    const ruleId = (isChimera || isRoofBoss) ? 'tower_chimera' : (isGatekeeper ? CAMPAIGN_STAGES[((Math.floor(fl / 10) - 1) % 12)].ruleId : '');
+    const title = isRoofBoss ? 'SKY PAGODA SOVEREIGN'
+      : isChimera ? `PAGODA CHIMERA (FL.${fl})`
+      : isGatekeeper ? `GATEKEEPER FL.${fl}`
+      : isMini ? `PAGODA WARDEN FL.${fl}`
+      : `PAGODA CHALLENGER FL.${fl}`;
+    return {
+      id: 200 + fl, stageId: -1, el: baseEl, title,
+      region: 'Shadow Pagoda', rank: `Floor ${fl}/100`,
+      isMinion: false, isRealmBoss: isRoofBoss || isChimera || isGatekeeper, isFinal: isRoofBoss,
+      chimeraEls: chEls, ruleId, mutator: mut, hazardActive: isRoofBoss || isChimera || isGatekeeper,
+      toWin: isRoofBoss ? 3 : ((isChimera || isGatekeeper) ? 2 : 1),
+      weapon: isRoofBoss ? 'relic_pagoda' : (WEAPON_CATALOG.find(w => w.tier === tier) || WEAPON_CATALOG[1]).id,
+      gear: isRoofBoss ? 'crown' : (GEAR_CATALOG.find(g => g.tier === tier) || GEAR_CATALOG[1]).id,
+      bossScale: isRoofBoss ? 1.12 : (isChimera ? 1.07 : 1.0),
+      hpMult: Number((0.95 + tierFrac * 4.35 + (isRoofBoss ? 1.4 : isChimera ? 0.65 : isGatekeeper ? 0.4 : 0)).toFixed(2)),
+      dmgMult: Number((0.94 + tierFrac * 2.05 + (isRoofBoss ? 0.45 : isChimera ? 0.25 : 0)).toFixed(2)),
+      defMult: Number((1.0 + tierFrac * 1.15 + (isRoofBoss ? 0.3 : 0)).toFixed(2)),
+      magicGain: Number((1.1 + tierFrac * 0.9 + (isRoofBoss ? 0.4 : 0)).toFixed(2)),
+      theme: (fl - 1) % THEMES.length,
+      ai: fl < 15 ? AI_CFG.warrior : fl < 45 ? AI_CFG.master : { ...AI_CFG.shadow, brutalBoss: isRoofBoss || isChimera || isGatekeeper }
+    };
+  }
+  function buildSiegeOpponent(stageId = 0) {
+    const sIdx = Math.max(0, Math.min(11, stageId || 0));
+    const st = CAMPAIGN_STAGES[sIdx];
+    const relic = ECLIPSE_RELICS.find(r => r.stageId === st.id);
+    return {
+      ...st, stageId: sIdx, isMinion: false, isRealmBoss: true, isFinal: false,
+      title: `SIEGE ${st.title}`,
+      rank: `Act II Siege · Seal ${sIdx + 1}/12`,
+      weapon: relic ? relic.id : 'eclipse_odachi',
+      gear: 'crown', bossScale: 1.06, toWin: 2, hazardActive: true,
+      hpMult: Number((3.8 + sIdx * 0.25).toFixed(2)),
+      dmgMult: Number((2.3 + sIdx * 0.14).toFixed(2)),
+      defMult: Number((1.7 + sIdx * 0.08).toFixed(2)),
+      magicGain: 1.85,
+      ai: { ...AI_CFG.shadow, react: 2, agg: 0.97, guard: 0.88, parry: 0.62, brutalBoss: true }
+    };
+  }
+
   function isAndroidOrTouch() {
     return Boolean(window.AndroidHaptics || window.AndroidWifiDuel) || _initTouch;
   }
@@ -3014,7 +3305,14 @@
     return true;
   }
   function isArmoryStoreUnlocked() { return Boolean(PROG.sandboxCodeVerified && PROG.armoryUnlockAll); }
-  function ownsWeapon(id) { return id === 'default' || isArmoryStoreUnlocked() || PROG.ownedWeapons.includes(id); }
+  function findWeaponById(id) {
+    return WEAPON_CATALOG.find(x => x.id === id) || ECLIPSE_RELICS.find(x => x.id === id) || null;
+  }
+  function ownsRelic(id) { return Boolean(id && Array.isArray(PROG.eclipseWeapons) && PROG.eclipseWeapons.includes(id)); }
+  function ownsWeapon(id) {
+    if (ECLIPSE_RELICS.some(r => r.id === id)) return ownsRelic(id);
+    return id === 'default' || isArmoryStoreUnlocked() || PROG.ownedWeapons.includes(id);
+  }
   function ownsEnchant(id) { return id === 'none' || isArmoryStoreUnlocked() || PROG.ownedEnchants.includes(id); }
   function ownsGear(id) { return id === 'none' || isArmoryStoreUnlocked() || PROG.ownedGear.includes(id); }
   function hasScrollMastery(elId) { return isArmoryStoreUnlocked() || PROG.unlockedScrolls.includes(elId); }
@@ -3024,6 +3322,36 @@
       return sp ? sp.max : 10;
     }
     return PROG.upgrades[id] || 0;
+  }
+  function getForgeLevel(kind, id) {
+    if (!kind || !id || id === 'default' || id === 'none') return 0;
+    const v = Number(PROG.forgeLevels && PROG.forgeLevels[`${kind}:${id}`]);
+    return Number.isFinite(v) ? Math.max(0, Math.min(5, Math.trunc(v))) : 0;
+  }
+  function getForgeCost(tier = 1, curLv = 0) {
+    const t = Math.max(1, tier || 1), lv = Math.max(0, curLv || 0);
+    return {
+      shards: Math.max(3, Math.round((3 + t * 0.7) * (lv + 1))),
+      coins: Math.round((90 + t * 55) * Math.pow(1.45, lv))
+    };
+  }
+  function getStoryTierCap() {
+    if (match.inMenu || match.mode === 'wifi' || match.campaignStageIdx < 0) return 99;
+    if (match.boss && match.boss.isEclipse) return 99;
+    if (!['campaign', 'tournament', 'survival', 'contract'].includes(match.mode)) return 99;
+    return Math.min(13, match.campaignStageIdx + 2);
+  }
+  function getEffectiveUpgradeRank(id) {
+    const raw = getUpgradeRank(id);
+    const cap = getStoryTierCap();
+    return cap >= 99 ? raw : Math.min(raw, Math.min(10, Math.max(0, match.campaignStageIdx) + 3));
+  }
+  function getActiveClanSet(f) {
+    if (!f || f.id !== 'p1' || match.mode === 'wifi') return null;
+    const w = PROG.equippedWeapon || 'default';
+    const g = PROG.equippedGear || 'none';
+    const e = PROG.equippedEnchant || 'none';
+    return CLAN_SETS.find(s => s.weapons.includes(w) && s.gears.includes(g) && s.enchants.includes(e)) || null;
   }
   function getLocalFighter() { return (match.mode === 'wifi' && WIFI && WIFI.role === 'client') ? p2 : p1; }
   function isLocalFighter(f) { return Boolean(f && f === getLocalFighter()); }
@@ -3055,7 +3383,17 @@
   }
   function getGearSpec(f) {
     const id = getActiveGear(f);
-    return GEAR_CATALOG.find(x => x.id === id) || GEAR_CATALOG[0];
+    const g = GEAR_CATALOG.find(x => x.id === id) || GEAR_CATALOG[0];
+    if (!f || f.id !== 'p1' || match.mode === 'wifi') return g;
+    const cap = getStoryTierCap();
+    const statRef = (cap < 99 && (g.tier || 0) > cap) ? (GEAR_CATALOG.find(x => x.tier === cap) || g) : g;
+    const gLv = getForgeLevel('g', g.id);
+    return {
+      ...g,
+      hpBonus: Math.round((statRef.hpBonus || 0) * (1 + gLv * 0.08)),
+      poiseBonus: Math.round((statRef.poiseBonus || 0) * (1 + gLv * 0.08)),
+      dmgRed: Math.min(0.62, Number(((statRef.dmgRed || 0) * (1 + gLv * 0.04)).toFixed(3)))
+    };
   }
   function canFighterAvatarShift(f) {
     if (!f) return false;
@@ -3069,24 +3407,41 @@
       ? f.loadout.enchant
       : (f.id === 'p1' ? PROG.equippedEnchant : null);
     if (!enchId || enchId === 'none') return null;
-    return ENCHANT_CATALOG.find(e => e.id === enchId) || null;
+    const e = ENCHANT_CATALOG.find(x => x.id === enchId) || null;
+    if (!e || f.id !== 'p1' || match.mode === 'wifi') return e;
+    const cap = getStoryTierCap();
+    if (cap < 99 && (e.tier || 0) > cap) {
+      const ref = ENCHANT_CATALOG.find(x => x.tier === cap) || e;
+      return { ...e, allDmgBonus: ref.allDmgBonus, bossDmgBonus: ref.bossDmgBonus, siphonResist: ref.siphonResist };
+    }
+    return e;
   }
-  function p1DmgMult() { return match.mode === 'wifi' ? 1.0 : (1 + getUpgradeRank('edge') * 0.08); }
+  function p1DmgMult() { return match.mode === 'wifi' ? 1.0 : (1 + getEffectiveUpgradeRank('edge') * 0.08); }
   function p1HpBonus() {
     if (match.mode === 'wifi') return 0;
-    const gSpec = GEAR_CATALOG.find(x => x.id === (PROG.equippedGear || 'none')) || GEAR_CATALOG[0];
-    return getUpgradeRank('body') * 90 + (gSpec.hpBonus || 0);
+    const gSpec = getGearSpec(p1);
+    const set = getActiveClanSet(p1);
+    const setHp = set ? (set.id === 'glacier_bastion' ? 240 : set.id === 'avatar_ascendant' ? 260 : 0) : 0;
+    return getEffectiveUpgradeRank('body') * 90 + (gSpec.hpBonus || 0) + setHp;
   }
   function p1FlowMult() {
     if (match.mode === 'wifi') return 1.0;
     const g = PROG.equippedGear || 'none';
     const gFlow = g === 'crown' ? 0.22 : g === 'celestial_halo' ? 0.18 : g === 'monk' ? 0.12 : g === 'storm_mantle' ? 0.10 : 0;
-    return 1 + getUpgradeRank('flow') * 0.12 + gFlow;
+    const mLv = (typeof p1 !== 'undefined' && p1 && p1.el) ? getElMasteryLevel(p1.el.id) : 1;
+    const mastFlow = mLv >= 5 ? 0.10 : 0;
+    const set = getActiveClanSet(p1);
+    const setFlow = set ? (set.id === 'tempest_ronin' ? 0.14 : set.id === 'avatar_ascendant' ? 0.15 : set.id === 'shadow_reaper' ? 0.10 : 0) : 0;
+    return 1 + getEffectiveUpgradeRank('flow') * 0.12 + gFlow + mastFlow + setFlow;
   }
   function p1SpeedMult() {
     if (match.mode === 'wifi') return 1.0;
     const g = PROG.equippedGear || 'none';
-    return g === 'storm_mantle' ? 1.11 : g === 'cloak' ? 1.09 : g === 'celestial_halo' ? 1.08 : g === 'kitsune' ? 1.07 : 1.0;
+    const gearSpd = g === 'storm_mantle' ? 1.11 : g === 'cloak' ? 1.09 : g === 'celestial_halo' ? 1.08 : g === 'kitsune' ? 1.07 : 1.0;
+    const set = getActiveClanSet(p1);
+    const setSpd = set ? (set.id === 'tempest_ronin' ? 1.06 : (set.id === 'crimson_vanguard' || set.id === 'shadow_reaper') ? 1.05 : 1.0) : 1.0;
+    const ctrSpd = (match.mutator && match.mutator.id === 'frost_curse') ? 0.88 : 1.0;
+    return gearSpd * setSpd * ctrSpd;
   }
   function fighterFlowMult(f) {
     const g = getActiveGear(f);
@@ -3109,19 +3464,30 @@
       ? f.loadout.weapon
       : (f.id === 'p1' ? PROG.equippedWeapon : ((match.boss && match.boss.weapon) || 'default'));
     if (wId && wId !== 'default') {
-      const w = WEAPON_CATALOG.find(x => x.id === wId);
+      const w = findWeaponById(wId);
       if (w) {
-        // In Wi-Fi Duet, normalize tier power so PvP remains 100% fair and skill-based!
-        const fairDmg = match.mode === 'wifi' ? 1.0 : w.dmgMod;
-        const fairPen = match.mode === 'wifi' ? 0 : (w.armorPen || 0);
-        return { id: w.id, name: w.name, wType: w.wType, tier: w.tier || 0, reach: w.reach, speedMod: w.speedMod, dmgMod: fairDmg, armorPen: fairPen, perk: w.perk || '' };
+        if (match.mode === 'wifi') {
+          return { id: w.id, name: w.name, wType: w.wType, tier: w.tier || 0, reach: w.reach, speedMod: w.speedMod, dmgMod: 1.0, armorPen: 0, perk: w.perk || '' };
+        }
+        let dmg = w.dmgMod, pen = w.armorPen || 0;
+        if (f.id === 'p1') {
+          const cap = getStoryTierCap();
+          if (cap < 99 && (w.tier || 0) > cap) {
+            const ref = WEAPON_CATALOG.find(x => x.tier === cap) || w;
+            dmg = Math.min(dmg, ref.dmgMod);
+            pen = Math.min(pen, ref.armorPen || 0);
+          }
+          const wLv = getForgeLevel('w', w.id);
+          if (wLv > 0) dmg = Number((dmg * (1 + wLv * 0.06)).toFixed(3));
+        }
+        return { id: w.id, name: w.name, wType: w.wType, tier: w.tier || 0, reach: w.reach, speedMod: w.speedMod, dmgMod: dmg, armorPen: pen, perk: w.perk || '' };
       }
     }
     const nativeCat = WEAPON_CATALOG.find(x => x.wType === f.el.wType);
     return { id: 'default', name: f.el.weapon, wType: f.el.wType, tier: 0, reach: f.el.reach, speedMod: f.el.speedMod, dmgMod: f.el.dmgMod, armorPen: 0, perk: nativeCat ? (nativeCat.perk || '') : '' };
   }
   function getPlayerGearTiers() {
-    const w = WEAPON_CATALOG.find(x => x.id === (PROG.equippedWeapon || 'default')) || WEAPON_CATALOG[0];
+    const w = findWeaponById(PROG.equippedWeapon || 'default') || WEAPON_CATALOG[0];
     const g = GEAR_CATALOG.find(x => x.id === (PROG.equippedGear || 'none')) || GEAR_CATALOG[0];
     const e = (typeof ENCHANT_CATALOG !== 'undefined' ? ENCHANT_CATALOG.find(x => x.id === (PROG.equippedEnchant || 'none')) : null) || { tier: 0 };
     return { wepTier: w.tier || 0, gearTier: g.tier || 0, enchTier: e.tier || 0 };
@@ -3184,10 +3550,12 @@
 
   // ===== SHADOW TOWER & DAILY TRIAL ROTATING MUTATORS (2x COINS!) =====
   const TOWER_MUTATORS = [
-    { id: 'roulette',  name: 'AVATAR ROULETTE',   desc: 'Both fighters shift to a new element every 15 seconds · 2× COINS', col: '#fde047' },
-    { id: 'supremacy', name: 'BENDING SUPREMACY', desc: '3× Bending regen · Normal strikes deal 50% dmg · 2× COINS',        col: '#38d8ff' },
-    { id: 'shattered', name: 'SHATTERED GUARD',   desc: 'Any blocked heavy blow causes instant Guard Shatter · 2× COINS',    col: '#ff951a' },
-    { id: 'volcanic',  name: 'VOLCANIC FLOOR',    desc: 'Standing still >2s erupts a magma geyser under you · 2× COINS',     col: '#ff4d2e' }
+    { id: 'roulette',      name: 'AVATAR ROULETTE',   desc: 'Both fighters shift to a new element every 15 seconds · 1.5× COINS', col: '#fde047' },
+    { id: 'supremacy',     name: 'BENDING SUPREMACY', desc: '3× Bending regen · Normal strikes deal 50% dmg · 1.5× COINS',        col: '#38d8ff' },
+    { id: 'shattered',     name: 'SHATTERED GUARD',   desc: 'Any blocked heavy blow causes instant Guard Shatter · 1.5× COINS',    col: '#ff951a' },
+    { id: 'volcanic',      name: 'VOLCANIC FLOOR',    desc: 'Standing still >2s erupts a magma geyser under you · 1.5× COINS',     col: '#ff4d2e' },
+    { id: 'shadow_siphon', name: 'SHADOW SIPHON',     desc: '+25% DMG for both fighters · Heavy hits leech 12% HP · 1.5× COINS',   col: '#c084fc' },
+    { id: 'frost_curse',   name: 'GLACIAL WIND',      desc: 'Chilling gusts every 6s · +40% Guard Poise break · 1.5× COINS',       col: '#78eeff' }
   ];
   function getDailyMutator() {
     const dayStr = new Date().toISOString().slice(0, 10);
@@ -3270,6 +3638,7 @@
   let p2 = createFighter('p2', 'fire');
   const match = {
     mode: 'duel', campaignStageIdx: -1, campaignBoutIdx: 0, boss: null, inMenu: true, endlessWave: 0,
+    tournamentStage: 0, survivalWave: 0, survivalKeepHp: 0, contractIdx: 0, contractRule: null,
     tutorialStep: 0, tutorialDone: false,
     wifiBiome: '', finishTarget: 'p2', wifiRematchP1: false, wifiRematchP2: false,
     bendingTheft: 0, bendingStolen: false, theftWarn50: false, theftWarn80: false, theftBeamF: 0,
@@ -3342,10 +3711,17 @@
     const bossHpMult = (f.id === 'p2' && match.boss) ? match.boss.hpMult : 1;
     const bonusHp = (match.mode === 'wifi') ? 0 : (f.id === 'p1' ? p1HpBonus() : 0);
     f.maxHp = Math.round(f.el.hp * bossHpMult + bonusHp); f.hp = f.maxHp; f.trailHp = f.maxHp;
-    f.magic = full ? 55 : Math.min(100, Math.max(55, f.magic * 0.6 + 30));
+    if (match.mode === 'contract' && match.contractRule && match.contractRule.id === 'one_hp_rush' && f.id === 'p1') {
+      f.hp = Math.max(1, Math.round(f.maxHp * 0.45)); f.trailHp = f.hp;
+    }
+    const baseMagic = full ? 55 : Math.min(100, Math.max(55, f.magic * 0.6 + 30));
+    const mLv = (match.mode !== 'wifi' && f.id === 'p1') ? getElMasteryLevel(f.el.id) : 1;
+    f.magic = Math.min(100, baseMagic + (mLv >= 3 ? 10 : 0));
     const gSpec = getGearSpec(f);
     const gPoise = (match.mode === 'wifi') ? (gSpec.id === 'sode' ? 25 : (gSpec.id === 'kasa' ? 10 : 0)) : (gSpec.poiseBonus || 0);
-    f.maxPoise = ((match.mode === 'wifi') ? 100 : (100 + (f.id === 'p1' ? getUpgradeRank('body') * 10 : (match.boss ? (match.boss.isRealmBoss ? 34 : 14) : 0)))) + gPoise;
+    const fSet = (match.mode !== 'wifi' && f.id === 'p1') ? getActiveClanSet(f) : null;
+    const setPoise = fSet ? (fSet.id === 'iron_shogun' ? 25 : (fSet.id === 'glacier_bastion' || fSet.id === 'avatar_ascendant' ? 20 : 0)) : 0;
+    f.maxPoise = ((match.mode === 'wifi') ? 100 : (100 + (f.id === 'p1' ? (getEffectiveUpgradeRank('body') * 10 + (mLv >= 8 ? 15 : 0) + setPoise) : (match.boss ? (match.boss.isRealmBoss ? 34 : 14) : 0)))) + gPoise;
     f.poise = f.maxPoise;
     f.octopusF = 0; f.octopusCd = 0; f.octopusGrabReady = false; f.octopusGrabCd = 0; f.octopusSwinging = false; f.airScooterF = 0; f.scooterHitCd = 0; f.fireJetF = 0; f.seismicWaveF = 0; f.gauntletsF = 0; f.frozenPrisonF = 0; f.irohBeamReady = false; f.stillF = 0; f.solarBuffF = 0; f.thunderBuffF = 0;
     f.dizzied = false; f.dizzyF = 0;
@@ -3357,7 +3733,7 @@
     f.fireStreak = 0; f.fireStreakT = 0; f.rockArmorF = 0; f.reflectStanceF = 0;
     f.disarmed = false; f.wallSplatted = false; f.chargingBend = false; f.bendChargeF = 0;
     f.multiHitsLeft = 0; f.multiHitCd = 0; f.lastClashMashF = -999; f.lastShiftF = -999;
-    f.rockReady = (f.el.id === 'earth' || f.el.id === 'metal') || (match.mode !== 'wifi' && f.id === 'p1' && getUpgradeRank('body') >= 3);
+    f.rockReady = (f.el.id === 'earth' || f.el.id === 'metal') || (match.mode !== 'wifi' && f.id === 'p1' && getEffectiveUpgradeRank('body') >= 3);
     f.avengerF = 0; f.mirrorF = 0; f.desperate = false;
     f.invisible = false; f.bossTimer = 0; f.lastFrameAdv = ''; f.lastMoveName = '';
     if (full) f.enlightUsed = false;
@@ -3483,12 +3859,18 @@
     clearMemoryStoryTimer();
     match.mode = opts.mode || (bossStage ? 'campaign' : 'duel');
     match.boss = bossStage;
-    match.campaignStageIdx = bossStage ? (bossStage.stageId ?? bossStage.id) : -1;
+    match.campaignStageIdx = typeof opts.campaignStageIdx === 'number' ? opts.campaignStageIdx : (bossStage ? (bossStage.stageId ?? bossStage.id ?? -1) : -1);
     match.campaignBoutIdx = bossStage && typeof bossStage.boutIdx === 'number' ? bossStage.boutIdx : 5;
     match.tutorialStep = 0; match.tutorialDone = false;
     match.dojoTrialStep = (match.mode === 'dojo' && PROG.dojoTrialsDone.includes(e1)) ? 3 : 0;
     match.mutator = opts.mutator || null;
     match.dailyTrial = Boolean(opts.dailyTrial);
+    match.endlessWave = opts.endlessWave ?? (match.mode === 'endless' ? 1 : 0);
+    match.tournamentStage = opts.tournamentStage ?? 0;
+    match.survivalWave = opts.survivalWave ?? (match.mode === 'survival' ? 1 : 0);
+    match.survivalKeepHp = 0;
+    match.contractIdx = opts.contractIdx ?? 0;
+    match.contractRule = opts.contractRule || null;
     match.wifiBiome = opts.wifiBiome || '';
     match.wifiMode = opts.wifiMode || 'standard';
     match.finishTarget = 'p2';
@@ -3518,7 +3900,9 @@
     const isCampaignBoss = match.mode === 'campaign' && bossStage && (bossStage.isRealmBoss || !bossStage.isMinion);
     match.toWin = isCampaignBoss
       ? 3
-      : (opts.toWin || ((opts.mode === 'dojo' || opts.mode === 'tutorial') ? 999 : (bossStage ? defaultCampaignWins : (opts.mode === 'endless' ? 1 : (settings.format === 'bo3' ? 2 : settings.format === 'bo5' ? 3 : 999)))));
+      : (opts.toWin || (bossStage && typeof bossStage.toWin === 'number'
+        ? bossStage.toWin
+        : ((opts.mode === 'dojo' || opts.mode === 'tutorial') ? 999 : (bossStage ? defaultCampaignWins : (opts.mode === 'endless' ? 1 : (settings.format === 'bo3' ? 2 : settings.format === 'bo5' ? 3 : 999))))));
     match.round = 1; match.p1W = 0; match.p2W = 0; match.winner = null; match.paused = false;
     match.finishHim = false; match.finishF = 0; match.eclipseFinished = false;
     match.stylePts = 0; match.styleRank = ''; match.styleT = 0; match.lastCat = '';
@@ -3544,15 +3928,21 @@
     return campaignElId;
   }
 
-  function startCampaignStage(stageIdx, boutIdx = null, skipDialogue = false) {
+  function startCampaignStage(stageIdx, boutIdx = null, skipDialogue = false, eclipseMode = false) {
     clearMemoryStoryTimer();
     const sIdx = Math.max(0, Math.min(CAMPAIGN_STAGES.length - 1, stageIdx));
+    const heroElId = getCampaignPlayerElId();
+    if (eclipseMode) {
+      const oppSpec = buildEclipseBossOpponent(sIdx);
+      const eMut = getEclipseMutator(sIdx);
+      startMatch(heroElId, oppSpec.el, oppSpec, { mode: 'campaign', mutator: eMut, campaignStageIdx: sIdx });
+      return;
+    }
     const prog = getRealmProgress(sIdx);
     const targetBout = (typeof boutIdx === 'number' && Number.isFinite(boutIdx))
       ? Math.max(0, Math.min(5, boutIdx))
       : Math.min(5, prog);
     const oppSpec = buildStageOpponent(sIdx, targetBout);
-    const heroElId = getCampaignPlayerElId();
     const foeElObj = ELEMENTS[oppSpec.el] || ELEMENTS.water;
     const altFoe = isAltPalettePair(heroElId, oppSpec.el) && Boolean(foeElObj.alt);
     const foeAccent = altFoe ? foeElObj.alt.glow : foeElObj.glow;
@@ -3561,21 +3951,82 @@
         speaker: d.who, text: d.line, art: oppSpec.el, heroEl: heroElId, altFoe,
         gear: oppSpec.gear || 'none', bossRegalia: oppSpec.bossRegalia || '', biome: oppSpec.hazardId, region: oppSpec.region, accent: foeAccent
       })), () => {
-        startMatch(heroElId, oppSpec.el, oppSpec, { mode: 'campaign' });
+        startMatch(heroElId, oppSpec.el, oppSpec, { mode: 'campaign', campaignStageIdx: sIdx });
       });
     } else {
-      startMatch(heroElId, oppSpec.el, oppSpec, { mode: 'campaign' });
+      startMatch(heroElId, oppSpec.el, oppSpec, { mode: 'campaign', campaignStageIdx: sIdx });
     }
   }
 
+  function startTowerRun(startFloor = 1) {
+    const fl = Math.max(1, Math.min(100, Math.round(Number(startFloor) || 1)));
+    const opp = buildTowerOpponent(fl);
+    const heroEl = (typeof sel1 === 'string' && isElUnlocked(sel1)) ? sel1 : getCampaignPlayerElId();
+    startMatch(heroEl, opp.el, opp, {
+      mode: 'endless', endlessWave: fl, toWin: opp.toWin || 1, mutator: opp.mutator || null
+    });
+  }
+
+  function startTournamentStage(stageIdx, tIdx = 0) {
+    const sIdx = Math.max(0, Math.min(CAMPAIGN_STAGES.length - 1, stageIdx || 0));
+    const ti = Math.max(0, Math.min(11, tIdx || 0));
+    const opp = buildTournamentOpponent(sIdx, ti);
+    startMatch(getCampaignPlayerElId(), opp.el, opp, {
+      mode: 'tournament', campaignStageIdx: sIdx, tournamentStage: ti, toWin: opp.toWin || 2
+    });
+  }
+
+  function startSurvivalRun(stageIdx) {
+    const sIdx = Math.max(0, Math.min(CAMPAIGN_STAGES.length - 1, stageIdx || 0));
+    const opp = buildSurvivalOpponent(sIdx, 0);
+    startMatch(getCampaignPlayerElId(), opp.el, opp, {
+      mode: 'survival', campaignStageIdx: sIdx, survivalWave: 1, toWin: 1
+    });
+  }
+
+  function startContractMatch(stageIdx, cIdx = 0) {
+    const sIdx = Math.max(0, Math.min(CAMPAIGN_STAGES.length - 1, stageIdx || 0));
+    const ci = Math.max(0, Math.min(2, cIdx || 0));
+    const c = getContractForRealm(sIdx, ci);
+    const opp = buildContractOpponent(sIdx, ci);
+    const cMut = c.rule.id === 'volcanic_oath' ? { id: 'volcanic_oath', name: c.rule.name, desc: c.rule.desc, col: c.rule.col } : null;
+    startMatch(getCampaignPlayerElId(), opp.el, opp, {
+      mode: 'contract', campaignStageIdx: sIdx, contractIdx: ci, contractRule: c.rule, mutator: cMut, toWin: 2
+    });
+  }
+
+  function startSiegeStage(stageIdx) {
+    const sIdx = Math.max(0, Math.min(11, stageIdx || 0));
+    const used = PROG.siegeUsedEls || [];
+    let heroEl = getCampaignPlayerElId();
+    if (used.includes(heroEl)) {
+      const avail = EL_ORDER.find(eid => isElUnlocked(eid) && !used.includes(eid));
+      if (!avail) { openCampaign('siege'); return; }
+      heroEl = avail;
+      campaignElId = avail;
+    }
+    const opp = buildSiegeOpponent(sIdx);
+    startMatch(heroEl, opp.el, opp, {
+      mode: 'siege', campaignStageIdx: sIdx, toWin: opp.toWin || 2
+    });
+  }
+
   function beginRound() {
-    if (match.mode === 'endless' && match.boss && typeof match.boss.theme === 'number') {
+    if ((match.mode === 'endless' || match.mode === 'survival') && match.boss && typeof match.boss.theme === 'number') {
       themeIdx = match.boss.theme;
       buildBackdrop();
     }
-    resetFighter(p1, false); resetFighter(p2, match.mode === 'endless');
+    resetFighter(p1, false); resetFighter(p2, match.mode === 'endless' || match.mode === 'survival');
+    if (match.mode === 'survival' && match.survivalKeepHp > 0) {
+      p1.hp = Math.min(p1.maxHp, match.survivalKeepHp);
+      p1.trailHp = p1.hp;
+    }
+    if (match.mode === 'contract' && match.contractRule && match.contractRule.id === 'one_hp_rush') {
+      p1.hp = Math.max(1, Math.round(p1.maxHp * 0.45));
+      p1.trailHp = p1.hp;
+    }
     p1.brazierBuffF = 0; p2.brazierBuffF = 0;
-    if (match.mode === 'campaign' && match.boss) {
+    if (match.boss && (match.mode === 'campaign' || match.mode === 'siege' || match.mode === 'tournament' || match.mode === 'contract')) {
       const rTier = (match.boss.stageId || 0) / 12;
       if (match.boss.isRealmBoss || !match.boss.isMinion) {
         const startMag = match.boss.isFinal
@@ -3609,14 +4060,27 @@
       const mTag = match.wifiMode && match.wifiMode !== 'standard' ? ` · ${match.wifiMode.toUpperCase()}` : '';
       showBanner(`ROUND ${match.round}${isDecider ? ' · MATCH POINT' : ''}`, `${getFighterDisplayName('p1')} VS ${getFighterDisplayName('p2')} · FIRST TO ${match.toWin}${mTag}`, isDecider ? '#fde68a' : '#7ce8ff', 48);
     } else if (match.mode === 'endless') {
-      const bestNote = PROG.endlessBest ? ` · BEST WAVE ${PROG.endlessBest}` : '';
-      const mSub = (match.mutator ? `${p2.el.fighter} · ${match.mutator.name}` : p2.el.fighter) + bestNote;
-      showBanner(`SHADOW TOWER · WAVE ${match.endlessWave}`, mSub, match.mutator ? match.mutator.col : p2.el.glow, 48);
+      const fl = match.endlessWave || 1;
+      const bestNote = PROG.endlessBest ? ` · BEST FL.${PROG.endlessBest}` : '';
+      const mSub = (match.mutator ? `${match.boss.title} · ${match.mutator.name}` : (match.boss ? match.boss.title : p2.el.fighter)) + bestNote;
+      showBanner(`SHADOW PAGODA · FLOOR ${fl}/100${match.toWin > 1 ? ` · RD ${match.round}` : ''}`, mSub, match.mutator ? match.mutator.col : p2.el.glow, 52);
+    } else if (match.mode === 'survival') {
+      showBanner(`SURVIVAL · WAVE ${match.survivalWave || 1}/10`, `VS ${match.boss ? match.boss.title : p2.el.fighter} · SHARED HP PIT`, p2.el.glow, 48);
+    } else if (match.mode === 'tournament') {
+      showBanner(`TOURNEY STAGE ${(match.tournamentStage || 0) + 1}/12 · RD ${match.round}`, `${match.boss ? match.boss.title : p2.el.fighter} · STAT-SYNCED`, p2.el.glow, 50);
+    } else if (match.mode === 'contract') {
+      const cName = match.contractRule ? match.contractRule.name : 'DARK CONTRACT';
+      showBanner(`${cName} · RD ${match.round}`, match.contractRule ? match.contractRule.desc : '', match.contractRule ? match.contractRule.col : '#fb7185', 56);
+    } else if (match.mode === 'siege') {
+      showBanner(`ACT II SIEGE · SEAL ${(match.campaignStageIdx >= 0 ? match.campaignStageIdx : 0) + 1}/12`, `${p1.el.name.toUpperCase()} VS ${match.boss ? match.boss.title : p2.el.fighter} · LOCKOUT RUN`, '#c084fc', 54);
     } else if (match.dailyTrial && match.mutator) {
-      showBanner(match.round === 1 ? 'DAILY TRIAL · 2× COINS' : `ROUND ${match.round}`, `${match.mutator.name} · VS ${p2.el.fighter}`, match.mutator.col, 52);
+      showBanner(match.round === 1 ? 'DAILY TRIAL · 1.5× COINS' : `ROUND ${match.round}`, `${match.mutator.name} · VS ${p2.el.fighter}`, match.mutator.col, 52);
     } else if (match.boss) {
       const bTitle = match.round === 1 ? match.boss.title : `ROUND ${match.round}${isDecider ? ' · MATCH POINT' : ''}`;
-      if (match.boss.isMinion) {
+      if (match.boss.isEclipse) {
+        const emTxt = match.mutator ? ` · ${match.mutator.name}` : '';
+        showBanner(`ECLIPSE · ${bTitle}`, `MYTHIC REMATCH${emTxt} · FIRST TO 3`, '#c084fc', 60);
+      } else if (match.boss.isMinion) {
         const subLine = match.round === 1 && match.boss.taunt
           ? `${match.boss.roleTwist} · "${match.boss.taunt}"`
           : `${match.boss.rank} · ${getWeaponSpec(p2).name.toUpperCase()}`;
@@ -4759,7 +5223,7 @@
     }
     f.desperate = f.hp > 0 && f.hp / f.maxHp < 0.2;
     const styleFlow = (match.mode !== 'wifi' && f.id === 'p1' && match.styleRank) ? (1 + ({ D: 0.04, C: 0.08, B: 0.14, A: 0.22, S: 0.30, AVATAR: 0.42 }[match.styleRank] || 0)) : 1;
-    const mutMagMult = (match.mutator && match.mutator.id === 'supremacy') ? 3.0 : 1.0;
+    const mutMagMult = ((match.mutator && match.mutator.id === 'supremacy') ? 3.0 : 1.0) * ((match.mode !== 'wifi' && match.contractRule && match.contractRule.id === 'bending_only') ? 1.8 : 1.0);
     const p1BendingSealed = f.id === 'p1' && Boolean(match.bendingStolen);
     if (p1BendingSealed) {
       f.magic = 0;
@@ -4820,12 +5284,13 @@
     }
 
     // Helper: Execute 35% Avatar Signature Bend OR 100% Avatar Ultimate!
+    const p1CtrNoScroll = Boolean(match.mode !== 'wifi' && f.id === 'p1' && match.contractRule && match.contractRule.id === 'no_scroll_curse');
     const triggerBend = (mb) => {
       if (p1BendingSealed) {
         if (isLocalFighter(f)) { triggerDenyShake(document.getElementById('btn-magic')); sfx.deny(); pushCallout('BENDING STOLEN!', '#ff4d6d', f.x, f.y - 190); }
         return false;
       }
-      if (f.magic >= 100) {
+      if (f.magic >= 100 && !p1CtrNoScroll) {
         f.magic = 0;
         const rAct = relDir(f, mb.dir);
         f.castArtIdx = getActiveArtIndex(f, mb.dir);
@@ -4844,8 +5309,8 @@
 
     // Helper: Execute Compendium Advanced Sub-Bending Art (45% meter, or 35% + 35% power with Grandmaster Scroll!)
     const triggerSubBend = () => {
-      if (p1BendingSealed) {
-        if (isLocalFighter(f)) { triggerDenyShake(document.getElementById('btn-sub')); sfx.deny(); pushCallout('BENDING STOLEN!', '#ff4d6d', f.x, f.y - 190); }
+      if (p1BendingSealed || p1CtrNoScroll) {
+        if (isLocalFighter(f)) { triggerDenyShake(document.getElementById('btn-sub')); sfx.deny(); pushCallout(p1CtrNoScroll ? 'SCROLL SEALED!' : 'BENDING STOLEN!', '#fb7185', f.x, f.y - 190); }
         return false;
       }
       const cost = hasFighterScroll(f, f.el.id) ? 35 : 45;
@@ -5237,6 +5702,9 @@
     f.vx = (fwd ? f.facing : -f.facing) * 16.5 * b;
     f.inv = (fwd ? (f.el.voltDash ? 9 : 5) : (f.el.voltDash ? 13 : 10)) + gearInv;
     f.afterTimer = f.el.voltDash ? 18 : 13;
+    if (match.mode !== 'wifi' && f.id === 'p1' && !f.statuses.chilock && !match.bendingStolen && getActiveClanSet(f)?.id === 'tempest_ronin') {
+      f.magic = Math.min(100, f.magic + 6);
+    }
     spawnDust(f.x, GROUND_Y, fwd ? -f.facing : f.facing, 9, pal.glow); sfx.whoosh(false);
     if (f.el.voltDash) { spawnSparks(f.x, f.y - 80, pal.primary, pal.core, 1.1); pushCallout('VOLT DASH', pal.glow, f.x, f.y - 170); }
   }
@@ -5369,7 +5837,8 @@
     const autoGuard = def.state === 'idle' && !m.unblockable && !m.overhead && m.h !== 'low';
     const holdingGuard = activeGuard || autoGuard;
     const overheadCrushesCrouch = m.overhead && (rel.down || def.state === 'crouch' || def.state === 'block_low');
-    const guarding = !def.dizzied && def.frozenPrisonF <= 0 && !m.isThrow && !m.unblockable && !overheadCrushesCrouch && def.y >= GROUND_Y - 0.5 && neutral && holdingGuard && (m.h === 'mid' || (m.h === 'low' && (rel.down || def.state === 'block_low')) || (m.h === 'high' && !rel.down));
+    const ctrNoBlock = Boolean(match.mode !== 'wifi' && match.contractRule && match.contractRule.id === 'no_block' && def.id === 'p1');
+    const guarding = !ctrNoBlock && !def.dizzied && def.frozenPrisonF <= 0 && !m.isThrow && !m.unblockable && !overheadCrushesCrouch && def.y >= GROUND_Y - 0.5 && neutral && holdingGuard && (m.h === 'mid' || (m.h === 'low' && (rel.down || def.state === 'block_low')) || (m.h === 'high' && !rel.down));
 
     if (atk.id === 'p1' && m.h === 'low') aiMem.lows = Math.min(10, aiMem.lows + 2);
     if (atk.id === 'p1' && m.isThrow) { aiMem.throws = Math.min(10, aiMem.throws + 2); advanceTutorial('throw'); }
@@ -5393,7 +5862,9 @@
       const gauntletPoise = (!isProj && atk.gauntletsF > 0) ? 1.40 : 1.0;
       const enchantPoise = (atkEnch && (atkEnch.id === 'seismic_crush' || atkEnch.id === 'ferric_rend' || atkEnch.id === 'eclipse_sovereign')) ? 1.45 : (atkEnch && (atkEnch.id === 'glacial_shatter' || atkEnch.id === 'magma_core') ? 1.24 : 1.0);
       const hookPoise = (!isProj && m.wep && (wSpec.perk === 'hook_pull' || wSpec.perk === 'eclipse_cleave')) ? 1.32 : 1.0;
-      const poiseMult = ((m.wep && wSpec.perk === 'naginata_chip') ? 1.6 : ((m.wep && wSpec.perk === 'cleaver_crush') || m.guardCrush ? 1.85 : 1.0)) * gauntletPoise * enchantPoise * hookPoise;
+      const shogunPoise = (match.mode !== 'wifi' && atk.id === 'p1' && getActiveClanSet(atk)?.id === 'iron_shogun') ? 1.20 : 1.0;
+      const frostMutPoise = (match.mutator && match.mutator.id === 'frost_curse') ? 1.40 : 1.0;
+      const poiseMult = ((m.wep && wSpec.perk === 'naginata_chip') ? 1.6 : ((m.wep && wSpec.perk === 'cleaver_crush') || m.guardCrush ? 1.85 : 1.0)) * gauntletPoise * enchantPoise * hookPoise * shogunPoise * frostMutPoise;
       const gearPoiseMit = defGear === 'obsidian_plate' ? 0.66 : defGear === 'sode' ? 0.75 : (defGear === 'kasa' || defGear === 'dragon_helm' ? 0.85 : 1.0);
       const poiseLoss = perf ? 0 : Math.round((12 + m.dmg * 0.22) * poiseMult * gearPoiseMit * (chillWear ? 1.25 : 1));
       if (!perf) def.poise = Math.max(0, def.poise - poiseLoss);
@@ -5447,6 +5918,8 @@
           if (match.mode !== 'wifi') {
             recordDailyProgress('parry', 1);
             if (match.p1Parries >= 3) unlockAchievement('parry_ace');
+            const defParrySet = getActiveClanSet(def);
+            if (defParrySet && defParrySet.id === 'glacier_bastion') applyStatus(atk, 'chill', 140);
           }
           // SHATTER THE SEAL! Perfect Parry vs Shadow Avatar breaks the Bending-Theft Seal once per round!
           if (atk.id === 'p2' && match.bendingStolen && !match.sealShattered) {
@@ -5522,10 +5995,12 @@
       const effDef = 1 + Math.max(0, match.boss.defMult - 1) * (1 - pen);
       mult /= Math.max(1, effDef);
     }
-    // Forged Armor/Headgear Damage Reduction + Iron Spirit Resilience protect P1 from brutal Tribe strikes!
+    // Forged Armor/Headgear Damage Reduction + Iron Spirit Resilience + Clan Sets protect P1 from brutal Tribe strikes!
     if (def.id === 'p1' && match.mode !== 'wifi') {
       const defGearSpec = getGearSpec(def);
-      const armorRed = Math.min(0.68, (defGearSpec.dmgRed || 0) + getUpgradeRank('body') * 0.04);
+      const defSet = getActiveClanSet(def);
+      const setArmor = (defSet && (defSet.id === 'iron_shogun' || defSet.id === 'glacier_bastion')) ? 0.08 : 0;
+      const armorRed = Math.min(0.72, (defGearSpec.dmgRed || 0) + getEffectiveUpgradeRank('body') * 0.04 + setArmor);
       mult *= (1 - armorRed);
     }
     let crit = m.crit;
@@ -5540,9 +6015,10 @@
     const atkEnch = getActiveEnchant(atk);
     if (atkEnch) {
       if (match.mode !== 'wifi' && atk.id === 'p1') {
-        mult *= (1 + (atkEnch.allDmgBonus || 0));
+        const eForge = 1 + getForgeLevel('e', atkEnch.id) * 0.05;
+        mult *= (1 + (atkEnch.allDmgBonus || 0) * eForge);
         if (def.id === 'p2' && match.boss && (match.boss.isRealmBoss || match.boss.isFinal)) {
-          mult *= (1 + (atkEnch.bossDmgBonus || 0));
+          mult *= (1 + (atkEnch.bossDmgBonus || 0) * eForge);
         }
       }
       if (!isProj && m.wep && !atk.disarmed) {
@@ -5682,6 +6158,41 @@
       spawnSparks(ix, iy, '#ff5210', '#fff5cc', 2.0);
       if (FX3D) { FX3D.spawnFloorRing(def.x, '#ff6a18', 200, 24); FX3D.spawnBurst(def.x, def.y - 80, '#ff8a28', 16, false); }
       pushCallout('COMBUSTION!', '#ff951a', def.x, def.y - 224);
+    }
+
+    if (match.mode !== 'wifi') {
+      const ctrId = match.contractRule ? match.contractRule.id : '';
+      if (ctrId === 'one_hp_rush' && atk.id === 'p1') mult *= 2.0;
+      else if (ctrId === 'bending_only') {
+        if (isProj) mult *= 1.35;
+        else if (m.wep) mult *= 0.50;
+      } else if (ctrId === 'headhunter' && atk.id === 'p1') {
+        mult *= isHeadHit ? 1.85 : 0.65;
+      } else if (ctrId === 'no_scroll_curse' && atk.id === 'p1' && m.wep && !isProj) {
+        mult *= 1.45;
+      }
+      if (match.mutator && match.mutator.id === 'shadow_siphon') {
+        mult *= 1.25;
+        if (isHeavyStrike) {
+          const drain = Math.round(m.dmg * 0.12);
+          atk.hp = Math.min(atk.maxHp, atk.hp + drain);
+          atk.trailHp = Math.max(atk.trailHp, atk.hp);
+        }
+      }
+      if (atk.id === 'p1') {
+        const atkSet = getActiveClanSet(atk);
+        if (atkSet) {
+          if (atkSet.id === 'crimson_vanguard' && m.wep) mult *= 1.18;
+          else if (atkSet.id === 'iron_shogun' && isHeavyStrike) mult *= 1.14;
+          else if (atkSet.id === 'shadow_reaper' && (isHeadHit || crit)) {
+            atk.hp = Math.min(atk.maxHp, atk.hp + Math.round(atk.maxHp * 0.04));
+            atk.trailHp = Math.max(atk.trailHp, atk.hp);
+          } else if (atkSet.id === 'avatar_ascendant') {
+            mult *= 1.15;
+          }
+        }
+        if (getElMasteryLevel(atk.el.id) >= 10) mult *= 1.10;
+      }
     }
 
     const scale = Math.max(0.42, 1 - (cCount - 1) * 0.11);
@@ -6001,6 +6512,15 @@
       p2.magic = Math.min(100, p2.magic + 36);
       spawnSparks(p2.x, p2.y - 110, p2.el.glow, '#ffffff', 2.0);
       pushCallout(`ECLIPSE SHIFT: ${p2.el.name.toUpperCase()}`, p2.el.glow, p2.x, p2.y - 214);
+      sfx.elemBend(p2.el.id);
+    } else if (rule === 'tower_chimera' && p2.bossTimer % 260 === 0) {
+      const pool = (match.boss && Array.isArray(match.boss.chimeraEls) && match.boss.chimeraEls.length) ? match.boss.chimeraEls : ['shadow', 'fire', 'lightning'];
+      p2.avatarElIdx = ((p2.avatarElIdx || 0) + 1) % pool.length;
+      p2.el = ELEMENTS[pool[p2.avatarElIdx]] || p2.el;
+      p2.avatarFlash = 28;
+      p2.magic = Math.min(100, p2.magic + 28);
+      spawnSparks(p2.x, p2.y - 108, p2.el.glow, '#ffffff', 1.8);
+      pushCallout(`CHIMERA: ${p2.el.name.toUpperCase()}`, p2.el.glow, p2.x, p2.y - 210);
       sfx.elemBend(p2.el.id);
     }
   }
@@ -6653,7 +7173,7 @@
         if (FX3D) { FX3D.spawnFloorRing(p1.x, p1.el.glow, 220, 26); FX3D.spawnFloorRing(p2.x, p2.el.glow, 220, 26); FX3D.flashSky('#fde047', 0.32); }
         pushCallout(`ROULETTE: ${p1.el.name.toUpperCase()}`, p1.el.glow, p1.x, p1.y - 210);
         pushCallout(`ROULETTE: ${p2.el.name.toUpperCase()}`, p2.el.glow, p2.x, p2.y - 210);
-      } else if (match.mutator.id === 'volcanic') {
+      } else if (match.mutator.id === 'volcanic' || match.mutator.id === 'volcanic_oath') {
         [p1, p2].forEach(f => {
           if (f.lastX === undefined) f.lastX = f.x;
           if (f.y >= GROUND_Y - 2 && Math.abs(f.x - f.lastX) < 1.2 && f.state !== 'ko' && f.state !== 'grabbed') {
@@ -6672,6 +7192,9 @@
             f.lastX = f.x;
           }
         });
+      } else if (match.mutator.id === 'frost_curse' && match.mutTimer % 360 === 0) {
+        [p1, p2].forEach(f => { if (f.hp > 0) applyStatus(f, 'chill', 110); });
+        pushCallout('GLACIAL WIND', '#78eeff', 700, 240);
       }
     }
 
@@ -7774,7 +8297,7 @@
 
   function buildMatchCardHtml(opts) {
     const {
-      isWifi, isWin, reward, lossTenth, xpGain, elId,
+      isWifi, isWin, reward, shards, lossTenth, xpGain, elId,
       gauntletCur, gauntletMax, chestBonus, milestoneBonus, armoryCue
     } = opts;
     if (isWifi) {
@@ -7805,8 +8328,9 @@
       chestBonus ? `MID-REALM CHEST +${chestBonus}C` : '',
       milestoneBonus ? `TOWER MILESTONE +${milestoneBonus}C` : ''
     ].filter(Boolean).join(' · ');
+    const shardTxt = shards > 0 ? ` · +${shards} SHARDS` : '';
     return `
-      <div class="mc-row"><b>${rk.name} · ${elName} LV.${mLv}</b><span>+${reward} COINS${lossTenth ? ' (1/10 CONSOLATION)' : ''} · +${xpGain} XP</span></div>
+      <div class="mc-row"><b>${rk.name} · ${elName} LV.${mLv}</b><span>+${reward} COINS${lossTenth ? ' (1/10 CONSOLATION)' : ''}${shardTxt} · +${xpGain} XP</span></div>
       ${extraLine ? `<div class="mc-row" style="color:#fde68a"><b>${extraLine}</b><span>TOTAL: ${PROG.coins}C</span></div>` : ''}
       <div class="mc-grid">
         <div class="mc-stat"><span>STYLE</span><b>${match.styleRank || 'C'}</b></div>
@@ -7826,57 +8350,93 @@
 
     const fightScale = Math.pow(1.5, getUnlockedEconomyTier());
 
-    // Endless Shadow Tower escalating survival + Rotating Mutators every 3 waves + Milestone Rewards!
+    // 100-Floor Shadow Pagoda: checkpoints every 5 floors, multi-round Gatekeepers every 10 floors, Chimeras 25/50/75, Floor-100 Roof Boss!
     if (match.mode === 'endless') {
-      if (w === 'p1') {
-        const clearedWave = match.endlessWave;
-        if (clearedWave > PROG.endlessBest) PROG.endlessBest = clearedWave;
-        const mutMult = match.mutator ? 1.5 : 1;
-        const baseWaveCoins = Math.round((14 + clearedWave * 3) * mutMult * fightScale);
-        const milestoneBase = clearedWave === 5 ? 25 : clearedWave === 10 ? 45 : clearedWave === 15 ? 70 : clearedWave === 20 ? 100 : 0;
-        const milestoneBonus = Math.round(milestoneBase * fightScale);
-        const waveCoins = baseWaveCoins + milestoneBonus;
+      if (match.p1W >= match.toWin) {
+        const clearedFloor = Math.max(1, Math.min(100, match.endlessWave || 1));
+        const isBossFloor = clearedFloor % 5 === 0 || clearedFloor === 100;
+        if (clearedFloor > PROG.endlessBest) PROG.endlessBest = clearedFloor;
+        PROG.towerFloor = Math.max(PROG.towerFloor || 1, clearedFloor + 1);
+        if (clearedFloor % 5 === 0) PROG.towerCheckpoint = Math.max(PROG.towerCheckpoint || 1, clearedFloor);
+        const mutMult = match.mutator ? 1.35 : 1;
+        const baseCoins = Math.round((16 + clearedFloor * 3) * mutMult * fightScale);
+        const milestoneCoins = clearedFloor === 100 ? Math.round(320 * fightScale) : (clearedFloor % 10 === 0 ? Math.round(65 * fightScale) : (clearedFloor % 5 === 0 ? Math.round(30 * fightScale) : 0));
+        const waveCoins = baseCoins + milestoneCoins;
+        const shardGain = clearedFloor === 100 ? 35 : (clearedFloor % 10 === 0 ? 12 : (clearedFloor % 5 === 0 ? 6 : 2));
         PROG.coins += waveCoins;
-        awardXpAndMastery(p1.el.id, 30 + clearedWave * 4, 24);
+        PROG.shards = (PROG.shards || 0) + shardGain;
+        const xpGain = 32 + clearedFloor * 3;
+        awardXpAndMastery(p1.el.id, xpGain, 28);
         recordDailyProgress('tower', 1);
-        if (clearedWave >= 5) unlockAchievement('tower_5');
-        if (clearedWave >= 10) unlockAchievement('tower_10');
-        saveProg();
-        match.endlessWave = clearedWave + 1;
-        const nextEl = EL_ORDER[(match.endlessWave - 1) % EL_ORDER.length];
-        const waveScale = 1 + (match.endlessWave - 1) * 0.09;
-        match.boss = {
-          id: 100 + match.endlessWave, el: nextEl, title: `SHADOW WAVE ${match.endlessWave}`,
-          region: 'Shadow Tower', rank: `Wave ${match.endlessWave}`,
-          hpMult: waveScale, dmgMult: 0.98 + (match.endlessWave - 1) * 0.06, defMult: 1 + (match.endlessWave - 1) * 0.04,
-          magicGain: 1.15, theme: (match.endlessWave - 1) % 3,
-          ai: AI_CFG[match.endlessWave < 3 ? 'warrior' : match.endlessWave < 6 ? 'master' : 'shadow']
-        };
-        if (match.endlessWave >= 3) {
-          match.mutator = TOWER_MUTATORS[Math.floor((match.endlessWave - 3) / 3) % TOWER_MUTATORS.length];
-        } else {
-          match.mutator = null;
+        if (clearedFloor >= 5) unlockAchievement('tower_5');
+        if (clearedFloor >= 10) unlockAchievement('tower_10');
+        if (clearedFloor >= 25) unlockAchievement('tower_25');
+        if (clearedFloor >= 50) unlockAchievement('tower_50');
+        if (clearedFloor >= 100) {
+          unlockAchievement('tower_100');
+          if (!Array.isArray(PROG.eclipseWeapons)) PROG.eclipseWeapons = [];
+          if (!PROG.eclipseWeapons.includes('relic_pagoda')) PROG.eclipseWeapons.push('relic_pagoda');
+          if (PROG.eclipseWeapons.length >= 14) unlockAchievement('relic_all');
         }
-        p2.el = ELEMENTS[nextEl];
-        match.screen = 'round_over'; match.over = 100;
-        const msTag = milestoneBonus ? ` · MILESTONE +${milestoneBonus}C!` : '';
-        const nextMutTag = match.mutator ? ` · NEXT: ${match.mutator.name}` : '';
-        showBanner(`${getFighterDisplayName('p1')} WINS`, `WAVE ${clearedWave} CLEARED · +${waveCoins} COINS${msTag}${nextMutTag}`, '#fde68a', 96);
-        return;
-      } else {
-        match.screen = 'match_over'; match.winner = 'p2';
-        const wavePotential = Math.round((14 + (match.endlessWave || 1) * 3) * fightScale);
-        const lossCoins = Math.max(1, Math.round(wavePotential * 0.1));
-        PROG.coins += lossCoins;
-        awardXpAndMastery(p1.el.id, 12, 10);
         saveProg();
-        match.lastMatchCardHtml = buildMatchCardHtml({
-          isWifi: false, isWin: false, reward: lossCoins, lossTenth: true, xpGain: 12, elId: p1.el.id,
-          armoryCue: hasAffordableArmoryItem()
-        });
-        showBanner(`${getFighterDisplayName('p2')} WINS`, `BEST STREAK: ${PROG.endlessBest} WAVES · +${lossCoins} COINS`, '#4be3ff', 99999);
+        match.endlessWave = clearedFloor + 1;
+        if (isBossFloor || clearedFloor >= 100) {
+          match.screen = 'match_over'; match.winner = 'p1';
+          const cpNote = clearedFloor >= 100 ? ' · RELIC EARNED: SKY PAGODA CROWNBLADE!' : ` · CHECKPOINT FL.${PROG.towerCheckpoint} UNLOCKED!`;
+          match.lastMatchCardHtml = buildMatchCardHtml({
+            isWifi: false, isWin: true, reward: waveCoins, shards: shardGain, xpGain, elId: p1.el.id,
+            armoryCue: hasAffordableArmoryItem()
+          });
+          showBanner(
+            clearedFloor >= 100 ? 'PAGODA FLOOR 100 CONQUERED!' : `FLOOR ${clearedFloor} CLEARED`,
+            `+${waveCoins}C · +${shardGain}S${cpNote}`,
+            '#fde68a', 99999
+          );
+          haptic('ko');
+          return;
+        }
+        const nextBoss = buildTowerOpponent(match.endlessWave);
+        match.boss = nextBoss;
+        match.toWin = nextBoss.toWin || 1;
+        match.mutator = nextBoss.mutator || null;
+        match.p1W = 0; match.p2W = 0; match.round = 0;
+        p2.el = ELEMENTS[nextBoss.el];
+        match.screen = 'round_over'; match.over = 96;
+        const nextMutTag = match.mutator ? ` · NEXT: ${match.mutator.name}` : '';
+        showBanner(`${getFighterDisplayName('p1')} WINS`, `FLOOR ${clearedFloor}/100 CLEARED · +${waveCoins}C · +${shardGain}S${nextMutTag}`, '#fde68a', 92);
+        haptic('ko');
         return;
       }
+      if (match.p2W >= match.toWin) {
+        match.screen = 'match_over'; match.winner = 'p2';
+        const wavePotential = Math.round((16 + (match.endlessWave || 1) * 3) * fightScale);
+        const lossCoins = Math.max(1, Math.round(wavePotential * 0.1));
+        PROG.coins += lossCoins;
+        awardXpAndMastery(p1.el.id, 14, 10);
+        saveProg();
+        match.lastMatchCardHtml = buildMatchCardHtml({
+          isWifi: false, isWin: false, reward: lossCoins, lossTenth: true, xpGain: 14, elId: p1.el.id,
+          armoryCue: hasAffordableArmoryItem()
+        });
+        showBanner(`${getFighterDisplayName('p2')} WINS`, `FELL ON FLOOR ${match.endlessWave || 1}/100 · BEST: FL.${PROG.endlessBest} · +${lossCoins}C`, '#4be3ff', 99999);
+        haptic('ko');
+        return;
+      }
+    }
+
+    // 10-Wave Survival Pit: advance continuous waves until Wave 10 victory or P2 defeat
+    if (match.mode === 'survival' && w === 'p1' && (match.survivalWave || 1) < 10) {
+      const doneWave = match.survivalWave || 1;
+      match.survivalKeepHp = Math.min(p1.maxHp, Math.max(1, Math.round(p1.hp + p1.maxHp * 0.18)));
+      match.survivalWave = doneWave + 1;
+      const nextBoss = buildSurvivalOpponent(match.campaignStageIdx >= 0 ? match.campaignStageIdx : 0, match.survivalWave - 1);
+      match.boss = nextBoss;
+      match.toWin = 1; match.p1W = 0; match.p2W = 0; match.round = 0;
+      p2.el = ELEMENTS[nextBoss.el];
+      match.screen = 'round_over'; match.over = 92;
+      haptic('ko');
+      showBanner(`${getFighterDisplayName('p1')} · WAVE ${doneWave}/10`, `+18% HP RECOVERED · WAVE ${match.survivalWave}/10 NEXT`, '#fde68a', 88);
+      return;
     }
 
     if (match.p1W >= match.toWin || match.p2W >= match.toWin) {
@@ -7920,15 +8480,16 @@
         return;
       }
 
-      // Harmonized 1.5x Economy: 2 Story fights + ~5 Fight Mode wins affords the NEXT Armory upgrade (not the whole shop); losses earn exact 1/10th!
+      // Harmonized 1.5x Economy + Endgame Realm Modes & Shards
       const isCampaign = Boolean(match.boss && match.mode === 'campaign');
-      const econScale = isCampaign ? Math.pow(1.5, match.boss.stageId || 0) : fightScale;
+      const econStageId = (match.campaignStageIdx >= 0) ? match.campaignStageIdx : ((match.boss && match.boss.stageId >= 0) ? match.boss.stageId : getUnlockedEconomyTier());
+      const econScale = (isCampaign || ['tournament', 'survival', 'contract', 'siege'].includes(match.mode)) ? Math.pow(1.5, econStageId) : fightScale;
       const styleBonus = Math.round(({ D: 1, C: 2, B: 3, A: 5, S: 7, AVATAR: 10 }[match.styleRank] || 0) * econScale);
       const finisherBonus = match.eclipseFinished ? Math.round(6 * econScale) : 0;
       const skillBonus = Math.round((Math.min(4, Math.floor((match.maxComboP1 || 0) * 0.6)) + Math.min(4, (match.headHitsP1 || 0))) * econScale);
       const baseWin = isCampaign ? Math.round((match.boss.isMinion ? 10 : 18) * econScale) : Math.round(22 * econScale);
       let winPotential = baseWin + skillBonus + styleBonus + finisherBonus;
-      if (match.dailyTrial || match.mutator) winPotential = Math.round(winPotential * 1.5);
+      if (match.dailyTrial || match.mutator || match.contractRule) winPotential = Math.round(winPotential * 1.5);
 
       let showMemoryStage = null;
       let chestBonus = 0;
@@ -7936,65 +8497,159 @@
       let gauntletMax = 0;
       let subTxt = '';
       let reward = 0;
+      let shardsEarned = 0;
 
       if (isCampaign) {
         const st = match.boss;
         const stageObj = CAMPAIGN_STAGES[st.stageId] || st;
         const curProg = getRealmProgress(st.stageId);
-        gauntletMax = 6;
-        if (st.isMinion) {
-          const nextBout = (st.boutIdx || 0) + 1;
-          const isFirstBout = nextBout > curProg;
-          const boutBounty = isFirstBout ? st.bounty : Math.round(st.bounty * 0.25);
-          if (st.boutIdx === 2 && isFirstBout) chestBonus = Math.round(18 * econScale);
-          winPotential += boutBounty + chestBonus;
-          if (match.winner === 'p1') {
-            reward = winPotential;
-            if (!PROG.realmProgress || typeof PROG.realmProgress !== 'object') PROG.realmProgress = {};
-            PROG.realmProgress[st.stageId] = Math.max(curProg, nextBout);
-            gauntletCur = PROG.realmProgress[st.stageId];
-            const nextNote = nextBout < 5
-              ? `${st.isFinalLegion ? 'ECLIPSE GENERAL' : 'WARRIOR'} ${nextBout + 1}/5 NEXT`
-              : (st.isFinalLegion ? 'SHADOW AVATAR THRONE UNLOCKED!' : `${stageObj.title} UNLOCKED!`);
-            subTxt = `${st.title} DEFEATED · ${nextNote} · +${reward} COINS`;
-          } else {
-            reward = Math.max(1, Math.round(winPotential * 0.1));
-            gauntletCur = curProg;
-            subTxt = `${match.p1W} — ${match.p2W} · +${reward} COINS (1/10) · EARN COINS IN FIGHT MODE & UPGRADE!`;
-          }
-        } else {
-          const firstClear = !PROG.cleared.includes(stageObj.id);
-          const bossBaseBounty = typeof st.bounty === 'number' ? st.bounty : Math.round(40 * econScale * (stageObj.isFinal ? 1.35 : 1));
-          const bossBounty = firstClear ? bossBaseBounty : Math.round(bossBaseBounty * 0.25);
+        if (st.isEclipse) {
+          const bossBounty = Math.round(48 * econScale);
           winPotential += bossBounty;
           if (match.winner === 'p1') {
-            if (!PROG.realmProgress || typeof PROG.realmProgress !== 'object') PROG.realmProgress = {};
-            PROG.realmProgress[st.stageId] = 6;
-            gauntletCur = 6;
-            const rawTrial = checkRegionalTrial(stageObj);
-            const trialBonus = rawTrial ? Math.round(16 * econScale) : 0;
-            reward = winPotential + trialBonus;
-            if (firstClear) {
-              PROG.cleared.push(stageObj.id);
-              if (!PROG.unlockedElements.includes(stageObj.el)) PROG.unlockedElements.push(stageObj.el);
-              showMemoryStage = stageObj;
+            reward = winPotential;
+            if (!Array.isArray(PROG.eclipseCleared)) PROG.eclipseCleared = [];
+            const firstEc = !PROG.eclipseCleared.includes(stageObj.id);
+            if (firstEc) PROG.eclipseCleared.push(stageObj.id);
+            shardsEarned = (firstEc ? 12 : 6) + stageObj.id * 2;
+            PROG.shards = (PROG.shards || 0) + shardsEarned;
+            const dropRelic = ECLIPSE_RELICS.find(r => r.stageId === stageObj.id);
+            let relicNote = '';
+            if (dropRelic) {
+              if (!Array.isArray(PROG.eclipseWeapons)) PROG.eclipseWeapons = [];
+              if (!PROG.eclipseWeapons.includes(dropRelic.id)) {
+                PROG.eclipseWeapons.push(dropRelic.id);
+                relicNote = ` · RELIC: ${dropRelic.name.toUpperCase()}!`;
+              }
             }
-            if (stageObj.id === 0) unlockAchievement('realm_1');
-            if (PROG.cleared.length >= 6) unlockAchievement('realm_6');
-            if (stageObj.isFinal) {
-              PROG.avatarUnlocked = true;
-              if (!PROG.ownedGear.includes('crown')) { PROG.ownedGear.push('crown'); PROG.equippedGear = 'crown'; }
-              unlockAchievement('shadow_fall');
-              if (!match.everLostBending) unlockAchievement('untouched_seal');
-              subTxt = `THE SHADOW AVATAR VANQUISHED · AVATAR STATE UNLOCKED · +${reward} COINS`;
-            } else {
-              subTxt = `${ELEMENTS[stageObj.el].name.toUpperCase()} GRANDMASTER DEFEATED · +${reward} COINS${trialBonus ? ' · SCROLL MASTERED!' : ''}`;
-            }
+            unlockAchievement('eclipse_1');
+            if (PROG.eclipseCleared.length >= 13) unlockAchievement('eclipse_all');
+            if ((PROG.eclipseWeapons || []).length >= 14) unlockAchievement('relic_all');
+            subTxt = `ECLIPSE ${stageObj.title.toUpperCase()} SLAIN · +${reward}C · +${shardsEarned}S${relicNote}`;
           } else {
             reward = Math.max(1, Math.round(winPotential * 0.1));
-            gauntletCur = curProg;
-            subTxt = `${match.p1W} — ${match.p2W} · +${reward} COINS (1/10) · FORGE ENCHANTMENT SEAL TO BREAK THIS MASTER!`;
+            subTxt = `${match.p1W} — ${match.p2W} · +${reward}C (1/10) · FORGE GEAR TO +5 & TEST CLAN SETS!`;
           }
+        } else {
+          gauntletMax = 6;
+          if (st.isMinion) {
+            const nextBout = (st.boutIdx || 0) + 1;
+            const isFirstBout = nextBout > curProg;
+            const boutBounty = isFirstBout ? st.bounty : Math.round(st.bounty * 0.25);
+            if (st.boutIdx === 2 && isFirstBout) chestBonus = Math.round(18 * econScale);
+            winPotential += boutBounty + chestBonus;
+            if (match.winner === 'p1') {
+              reward = winPotential;
+              shardsEarned = isFirstBout ? 2 : 1;
+              PROG.shards = (PROG.shards || 0) + shardsEarned;
+              if (!PROG.realmProgress || typeof PROG.realmProgress !== 'object') PROG.realmProgress = {};
+              PROG.realmProgress[st.stageId] = Math.max(curProg, nextBout);
+              gauntletCur = PROG.realmProgress[st.stageId];
+              const nextNote = nextBout < 5
+                ? `${st.isFinalLegion ? 'ECLIPSE GENERAL' : 'WARRIOR'} ${nextBout + 1}/5 NEXT`
+                : (st.isFinalLegion ? 'SHADOW AVATAR THRONE UNLOCKED!' : `${stageObj.title} UNLOCKED!`);
+              subTxt = `${st.title} DEFEATED · ${nextNote} · +${reward}C · +${shardsEarned}S`;
+            } else {
+              reward = Math.max(1, Math.round(winPotential * 0.1));
+              gauntletCur = curProg;
+              subTxt = `${match.p1W} — ${match.p2W} · +${reward} COINS (1/10) · TRY TOURNEY / SURVIVAL OR ARMORY!`;
+            }
+          } else {
+            const firstClear = !PROG.cleared.includes(stageObj.id);
+            const bossBaseBounty = typeof st.bounty === 'number' ? st.bounty : Math.round(40 * econScale * (stageObj.isFinal ? 1.35 : 1));
+            const bossBounty = firstClear ? bossBaseBounty : Math.round(bossBaseBounty * 0.25);
+            winPotential += bossBounty;
+            if (match.winner === 'p1') {
+              if (!PROG.realmProgress || typeof PROG.realmProgress !== 'object') PROG.realmProgress = {};
+              PROG.realmProgress[st.stageId] = 6;
+              gauntletCur = 6;
+              const rawTrial = checkRegionalTrial(stageObj);
+              const trialBonus = rawTrial ? Math.round(16 * econScale) : 0;
+              reward = winPotential + trialBonus;
+              shardsEarned = firstClear ? (4 + Math.floor(stageObj.id / 2)) : 2;
+              PROG.shards = (PROG.shards || 0) + shardsEarned;
+              if (firstClear) {
+                PROG.cleared.push(stageObj.id);
+                if (!PROG.unlockedElements.includes(stageObj.el)) PROG.unlockedElements.push(stageObj.el);
+                showMemoryStage = stageObj;
+              }
+              if (stageObj.id === 0) unlockAchievement('realm_1');
+              if (PROG.cleared.length >= 6) unlockAchievement('realm_6');
+              if (stageObj.isFinal) {
+                PROG.avatarUnlocked = true;
+                if (!PROG.ownedGear.includes('crown')) { PROG.ownedGear.push('crown'); PROG.equippedGear = 'crown'; }
+                unlockAchievement('shadow_fall');
+                if (!match.everLostBending) unlockAchievement('untouched_seal');
+                subTxt = `THE SHADOW AVATAR VANQUISHED · AVATAR STATE, ECLIPSE & ACT II SIEGE OPEN · +${reward}C · +${shardsEarned}S`;
+              } else {
+                subTxt = `${ELEMENTS[stageObj.el].name.toUpperCase()} GRANDMASTER DEFEATED · +${reward}C · +${shardsEarned}S${trialBonus ? ' · SCROLL MASTERED!' : ''}`;
+              }
+            } else {
+              reward = Math.max(1, Math.round(winPotential * 0.1));
+              gauntletCur = curProg;
+              subTxt = `${match.p1W} — ${match.p2W} · +${reward} COINS (1/10) · FORGE ENCHANTMENT SEAL TO BREAK THIS MASTER!`;
+            }
+          }
+        }
+      } else if (match.mode === 'tournament') {
+        const tBout = match.tournamentStage || 0;
+        const winPay = Math.round(winPotential * (0.95 + tBout * 0.08) + 12 * econScale);
+        if (match.winner === 'p1') {
+          reward = winPay;
+          if (!PROG.tourneyProgress || typeof PROG.tourneyProgress !== 'object') PROG.tourneyProgress = {};
+          PROG.tourneyProgress[econStageId] = Math.max(PROG.tourneyProgress[econStageId] || 0, tBout + 1);
+          shardsEarned = tBout === 11 ? (10 + econStageId * 2) : (2 + Math.floor(econStageId / 2));
+          PROG.shards = (PROG.shards || 0) + shardsEarned;
+          if (tBout === 11) unlockAchievement('tourney_1');
+          subTxt = `${tBout === 11 ? 'TOURNEY CHAMPION!' : `TOURNEY STAGE ${tBout + 1}/12 CLEARED`} · +${reward}C · +${shardsEarned}S`;
+        } else {
+          reward = Math.max(1, Math.round(winPay * 0.1));
+          subTxt = `TOURNEY STAGE ${tBout + 1}/12 LOST · +${reward}C (1/10)`;
+        }
+      } else if (match.mode === 'survival') {
+        const winPay = Math.round(winPotential * 1.9 + 25 * econScale);
+        if (match.winner === 'p1') {
+          reward = winPay;
+          if (!Array.isArray(PROG.survivalCleared)) PROG.survivalCleared = [];
+          if (!PROG.survivalCleared.includes(econStageId)) PROG.survivalCleared.push(econStageId);
+          shardsEarned = 8 + econStageId * 2;
+          PROG.shards = (PROG.shards || 0) + shardsEarned;
+          unlockAchievement('survival_10');
+          subTxt = `10-WAVE SURVIVAL CONQUERED · +${reward}C · +${shardsEarned}S!`;
+        } else {
+          reward = Math.max(1, Math.round(winPay * ((match.survivalWave || 1) / 25)));
+          subTxt = `FELL ON WAVE ${match.survivalWave || 1}/10 · +${reward}C`;
+        }
+      } else if (match.mode === 'contract') {
+        const cObj = getContractForRealm(econStageId, match.contractIdx || 0);
+        if (match.winner === 'p1') {
+          reward = cObj.coins + Math.round(winPotential * 0.45);
+          if (!Array.isArray(PROG.contractsCleared)) PROG.contractsCleared = [];
+          const firstCtr = !PROG.contractsCleared.includes(cObj.key);
+          if (firstCtr) PROG.contractsCleared.push(cObj.key);
+          shardsEarned = firstCtr ? cObj.shards : Math.max(2, Math.floor(cObj.shards * 0.5));
+          PROG.shards = (PROG.shards || 0) + shardsEarned;
+          if (PROG.contractsCleared.length >= 6) unlockAchievement('contract_6');
+          subTxt = `CONTRACT FULFILLED (${cObj.rule.name}) · +${reward}C · +${shardsEarned}S`;
+        } else {
+          reward = Math.max(1, Math.round(cObj.coins * 0.1));
+          subTxt = `CONTRACT FAILED · +${reward}C (1/10)`;
+        }
+      } else if (match.mode === 'siege') {
+        const winPay = Math.round(winPotential * 1.65 + 32 * econScale);
+        if (match.winner === 'p1') {
+          reward = winPay;
+          if (!Array.isArray(PROG.siegeCleared)) PROG.siegeCleared = [];
+          if (!Array.isArray(PROG.siegeUsedEls)) PROG.siegeUsedEls = [];
+          if (!PROG.siegeCleared.includes(econStageId)) PROG.siegeCleared.push(econStageId);
+          if (!PROG.siegeUsedEls.includes(p1.el.id)) PROG.siegeUsedEls.push(p1.el.id);
+          shardsEarned = 10 + econStageId;
+          PROG.shards = (PROG.shards || 0) + shardsEarned;
+          if (PROG.siegeCleared.length >= 12) unlockAchievement('siege_victor');
+          subTxt = `ACT II SEAL ${PROG.siegeCleared.length}/12 BROKEN · ${p1.el.name.toUpperCase()} EXHAUSTED · +${reward}C · +${shardsEarned}S`;
+        } else {
+          reward = Math.max(1, Math.round(winPay * 0.1));
+          subTxt = `ACT II SEAL HELD · ELEMENT PRESERVED · +${reward}C (1/10)`;
         }
       } else {
         const extraTags = [
@@ -8022,7 +8677,7 @@
       }
       saveProg();
       match.lastMatchCardHtml = buildMatchCardHtml({
-        isWifi: false, isWin, reward, lossTenth: !isWin, xpGain, elId: p1.el.id,
+        isWifi: false, isWin, reward, shards: shardsEarned, lossTenth: !isWin, xpGain, elId: p1.el.id,
         gauntletCur, gauntletMax, chestBonus: isWin ? chestBonus : 0, armoryCue: hasAffordableArmoryItem()
       });
       showBanner(`${winName} WINS`, subTxt, isWin ? '#ffae34' : '#4be3ff', 99999);
@@ -13085,18 +13740,20 @@
       if (lf.disarmed) {
         elRefs.wepBtnIco.innerHTML = FIST_SVG;
       } else {
-        const wObj = WEAPON_CATALOG.find(x => x.id === lfWepSpec.id);
+        const wObj = findWeaponById(lfWepSpec.id);
         elRefs.wepBtnIco.innerHTML = (wObj && wObj.ico) ? wObj.ico : SVG_ICONS.default;
       }
     }
-    const mutKey = match.mutator ? `${match.mutator.id}:${match.dailyTrial ? 1 : 0}` : '';
+    const activeRulePill = match.contractRule || match.mutator;
+    const mutKey = activeRulePill ? `${activeRulePill.id}:${match.dailyTrial ? 1 : 0}:${match.contractRule ? 'c' : (match.boss && match.boss.isEclipse ? 'e' : 'm')}` : '';
     if (elRefs.mutPill && mutKey !== lastMutKey) {
       lastMutKey = mutKey;
-      elRefs.mutPill.classList.toggle('hidden', !match.mutator);
-      if (match.mutator) {
-        elRefs.mutTitle.textContent = `${match.dailyTrial ? 'DAILY TRIAL · ' : ''}${match.mutator.name}`;
-        elRefs.mutTitle.style.color = match.mutator.col;
-        elRefs.mutDesc.textContent = match.mutator.desc;
+      elRefs.mutPill.classList.toggle('hidden', !activeRulePill);
+      if (activeRulePill) {
+        const pref = match.dailyTrial ? 'DAILY TRIAL · ' : (match.contractRule ? 'CONTRACT · ' : (match.boss && match.boss.isEclipse ? 'ECLIPSE · ' : ''));
+        elRefs.mutTitle.textContent = `${pref}${activeRulePill.name}`;
+        elRefs.mutTitle.style.color = activeRulePill.col;
+        elRefs.mutDesc.textContent = activeRulePill.desc;
       }
     }
 
@@ -13269,10 +13926,27 @@
         const isMinionWin = Boolean(match.boss && match.boss.isMinion);
         const hasNextBout = isMinionWin && match.campaignBoutIdx < 5;
         const hasNextRealm = !isMinionWin && match.campaignStageIdx >= 0 && match.campaignStageIdx < CAMPAIGN_STAGES.length - 1;
-        const canAdvance = hasActs && !isWifi && match.winner === 'p1' && match.mode === 'campaign' && (hasNextBout || hasNextRealm);
+        const isEclipseWin = Boolean(match.boss && match.boss.isEclipse);
+        const canPagodaNext = match.mode === 'endless' && (match.endlessWave || 1) <= 100;
+        const canAdvance = hasActs && !isWifi && match.winner === 'p1' && (
+          (match.mode === 'campaign' && (isEclipseWin || hasNextBout || hasNextRealm))
+          || canPagodaNext
+          || match.mode === 'tournament'
+          || match.mode === 'siege'
+        );
         elRefs.btnNextBoss.classList.toggle('hidden', !canAdvance);
         if (canAdvance) {
-          if (hasNextBout) {
+          if (match.mode === 'endless') {
+            elRefs.btnNextBoss.textContent = `CLIMB FLOOR ${match.endlessWave || 1}`;
+          } else if (match.mode === 'tournament') {
+            const nt = (match.tournamentStage || 0) + 1;
+            elRefs.btnNextBoss.textContent = nt < 12 ? `NEXT BOUT (${nt + 1}/12)` : 'WORLD MAP';
+          } else if (match.mode === 'siege') {
+            elRefs.btnNextBoss.textContent = 'SIEGE MAP';
+          } else if (isEclipseWin) {
+            const nxt = match.campaignStageIdx + 1;
+            elRefs.btnNextBoss.textContent = (nxt < CAMPAIGN_STAGES.length && PROG.cleared.includes(nxt)) ? 'NEXT ECLIPSE' : 'WORLD MAP';
+          } else if (hasNextBout) {
             if (match.campaignBoutIdx === 4) {
               elRefs.btnNextBoss.textContent = match.boss.isFinalLegion ? 'FACE SHADOW AVATAR' : 'CHALLENGE GRANDMASTER';
             } else {
@@ -13292,6 +13966,8 @@
             const myRm = WIFI.role === 'host' ? match.wifiRematchP1 : match.wifiRematchP2;
             const oppRm = WIFI.role === 'host' ? match.wifiRematchP2 : match.wifiRematchP1;
             elRefs.btnRematch.textContent = myRm ? 'WAITING FOR PEER...' : (oppRm ? 'ACCEPT REMATCH' : 'REMATCH');
+          } else if (match.mode === 'endless') {
+            elRefs.btnRematch.textContent = `CHECKPOINT FL.${Math.max(1, Math.min(100, PROG.towerCheckpoint || 1))}`;
           } else {
             elRefs.btnRematch.textContent = 'REMATCH';
           }
@@ -13874,9 +14550,14 @@
       const el = ELEMENTS[eid];
       const lv = getElMasteryLevel(eid);
       const trialOk = PROG.dojoTrialsDone && PROG.dojoTrialsDone.includes(eid);
+      const perkNote = lv >= 10 ? '+10 Chi · +10% Flow · +15 Poise · +10% DMG'
+        : lv >= 8 ? '+10 Chi · +10% Flow · +15 Poise'
+        : lv >= 5 ? '+10 Chi · +10% Flow'
+        : lv >= 3 ? '+10 Start Chi (Lv.5: +Flow)'
+        : 'Lv.3: +10 Chi · Lv.5: +Flow';
       return `<div class="ach-card ${lv >= 5 ? 'unlocked' : ''}">
         <b style="color:${el.glow}">${el.name.toUpperCase()} · LV.${lv}/10</b>
-        <span>${trialOk ? 'Dojo Trial Mastered' : 'Train in Dojo or Duel to rank up'}</span>
+        <span>${perkNote}${trialOk ? ' · Trial OK' : ''}</span>
       </div>`;
     }).join('');
     const achHtml = ACHIEVEMENTS.map(a => {
@@ -13887,18 +14568,19 @@
         <small>${has ? 'UNLOCKED' : `REWARD: +${a.reward} COINS`}</small>
       </div>`;
     }).join('');
+    const curFloor = (PROG.towerFloor || 1) > 100 ? '100 CLEARED' : `${PROG.towerFloor || 1}/100`;
     chroniclesModal.innerHTML = `
       <section class="panel-modal" style="max-width:760px">
         <div class="panel-head">
           <div>
             <h1>WARRIOR CHRONICLES · ${rk.name}</h1>
-            <p>${PROG.xp || 0} XP · ${unlockedCount}/${ACHIEVEMENTS.length} Achievements · Best Tower Wave: ${PROG.endlessBest || 0}</p>
+            <p>${PROG.xp || 0} XP · ${PROG.shards || 0} Shards · ${unlockedCount}/${ACHIEVEMENTS.length} Ach · Pagoda: ${curFloor} · Relics: ${(PROG.eclipseWeapons||[]).length}/14</p>
           </div>
           <button class="pill" id="ch-close">CLOSE</button>
         </div>
         <div style="font-family:var(--font-head);font-size:11px;color:var(--gold-light);margin:4px 0">ACHIEVEMENTS</div>
         <div class="ach-grid">${achHtml}</div>
-        <div style="font-family:var(--font-head);font-size:11px;color:var(--gold-light);margin:8px 0 4px">ELEMENT MASTERY (LV.1–10)</div>
+        <div style="font-family:var(--font-head);font-size:11px;color:var(--gold-light);margin:8px 0 4px">ELEMENT MASTERY PERKS (LV.3 CHI · LV.5 FLOW · LV.8 POISE · LV.10 +DMG)</div>
         <div class="ach-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));max-height:24vh">${masteryHtml}</div>
       </section>`;
     chroniclesModal.classList.remove('hidden');
@@ -13929,8 +14611,11 @@
       ? 'THE FULL AVATAR · ALL 12 ELEMENTS RESTORED'
       : (elCount > 0 ? `THE HOLLOW AVATAR · ${elCount} / 12 RECLAIMED` : 'THE HOLLOW AVATAR');
     document.getElementById('mm-coins').textContent = String(PROG.coins);
-    document.getElementById('mm-story-sub').textContent = PROG.cleared.length === 0 ? 'Begin The Hollow Avatar' : `Continue · ${CAMPAIGN_STAGES[getNextStoryStageIdx()].rank}`;
-    document.getElementById('mm-avatar-badge').textContent = PROG.avatarUnlocked ? 'AVATAR STATE UNLOCKED' : (PROG.cleared.includes(0) ? 'SHADOW TOWER UNLOCKED' : '');
+    document.getElementById('mm-story-sub').textContent = PROG.cleared.length === 0
+      ? 'Begin The Hollow Avatar'
+      : (elCount >= 12 && PROG.avatarUnlocked ? `Act II Siege ${(PROG.siegeCleared||[]).length}/12 · Eclipse ${(PROG.eclipseCleared||[]).length}/13` : `Continue · ${CAMPAIGN_STAGES[getNextStoryStageIdx()].rank}`);
+    const pagStr = PROG.cleared.includes(0) ? `PAGODA FL.${Math.min(100, PROG.towerFloor || 1)}/100 · ${PROG.shards || 0}S` : (PROG.shards ? `${PROG.shards} SHARDS` : '');
+    document.getElementById('mm-avatar-badge').textContent = PROG.avatarUnlocked ? `AVATAR STATE · ${pagStr}` : pagStr;
     renderDailyBar();
     // Keep live ambient sparring behind menu
     resetFighter(p1, true); resetFighter(p2, true);
@@ -14274,10 +14959,19 @@
   }
 
   // ===== QUICK DUEL / DOJO ALLY SPARRING / DAILY TRIAL / ENDLESS SHADOW TOWER PICKER =====
+  let towerStartFloor = 1;
+  function getUnlockedTowerCheckpoints() {
+    const maxCp = Math.min(100, Math.max(1, PROG.towerCheckpoint || 1));
+    const list = [1];
+    for (let f = 5; f <= maxCp; f += 5) list.push(f);
+    if ((PROG.towerFloor || 1) > 100 && !list.includes(100)) list.push(100);
+    return list;
+  }
   function openRoster(mode = 'duel') {
     closeAllModals(); match.paused = true; rosterMode = mode;
-    sel1 = ELEMENTS[p1.el.id] ? p1.el.id : 'water';
+    sel1 = (mode === 'duel' && !isElUnlocked(p1.el.id)) ? getCampaignPlayerElId() : (ELEMENTS[p1.el.id] ? p1.el.id : 'water');
     sel2 = ELEMENTS[p2.el.id] ? p2.el.id : 'fire';
+    towerStartFloor = Math.max(1, Math.min(100, PROG.towerCheckpoint || 1));
     picking = 'p1';
     rosterModal.classList.remove('hidden'); renderRoster();
   }
@@ -14286,12 +14980,16 @@
     const dailyMut = getDailyMutator();
     const altPair = isAltPalettePair(sel1, sel2);
     const foeAlt = altPair && ELEMENTS[sel2] && ELEMENTS[sel2].alt ? ELEMENTS[sel2].alt : null;
+    const cps = getUnlockedTowerCheckpoints();
+    if (!cps.includes(towerStartFloor)) towerStartFloor = cps[cps.length - 1];
+    const cpIdx = cps.indexOf(towerStartFloor);
+    const towerUnlocked = PROG.cleared.includes(0) || Boolean(PROG.avatarUnlocked);
     rosterModal.innerHTML = `
       <section class="panel-modal">
         <div class="panel-head">
           <div>
-            <h1>${rosterMode === 'dojo' ? 'DOJO TRAINING & ALLY SPARRING' : 'QUICK DUEL, DAILY TRIAL & TOWER'}</h1>
-            <p>${rosterMode === 'dojo' ? 'All 12 Elements unlocked for practice & ally sparring.' : `All 12 Elements ready! Daily Trial: ${dailyMut.name} (${dailyMut.desc})`}</p>
+            <h1>${rosterMode === 'dojo' ? 'DOJO TRAINING & ALLY SPARRING' : 'QUICK DUEL, DAILY TRIAL & 100-FLOOR PAGODA'}</h1>
+            <p>${rosterMode === 'dojo' ? 'All 12 Elements unlocked for practice & ally sparring.' : `Your Fighter uses Story-unlocked Elements (Foe open!). Daily Trial: ${dailyMut.name}`}</p>
           </div>
           <div class="pill-row">
             <button class="pill ${picking==='p1'?'primary':''}" id="pk1">You: ${ELEMENTS[sel1].name}</button>
@@ -14301,16 +14999,17 @@
         <div class="ecards">
           ${EL_ORDER.map(id => {
             const el = ELEMENTS[id];
+            const p1StoryLocked = rosterMode === 'duel' && picking === 'p1' && !isElUnlocked(id);
             const showFoeAlt = sel2 === id && foeAlt && sel1 !== id;
             const cPrim = showFoeAlt ? foeAlt.primary : el.primary;
             const cGlow = showFoeAlt ? foeAlt.glow : el.glow;
             const p2TagTxt = (sel2 === id && foeAlt) ? 'FOE·ALT' : 'FOE';
             const p2TagStyle = (sel2 === id && foeAlt) ? `style="background:${foeAlt.glow};color:#0b1016"` : '';
-            return `<button class="ecard ${sel1===id?'sp1':''} ${sel2===id?'sp2':''}" data-el="${id}" style="--cc:${cPrim};--cg:${cGlow}">
+            return `<button class="ecard ${sel1===id?'sp1':''} ${sel2===id?'sp2':''} ${p1StoryLocked?'locked':''}" data-el="${id}" style="--cc:${cPrim};--cg:${cGlow}" ${p1StoryLocked?'disabled title="Conquer this Realm in Story Mode to unlock for Quick Duel"':''}>
               <div class="ctags">${sel1===id?'<span class="ctag p1">YOU</span>':''}${sel2===id?`<span class="ctag p2" ${p2TagStyle}>${p2TagTxt}</span>`:''}</div>
               <div class="ccrest">${el.svg}</div>
               <div class="cname">${el.name.toUpperCase()}</div>
-              <div class="csub">${el.archetype} · LV.${getElMasteryLevel(id)}</div>
+              <div class="csub">${p1StoryLocked ? '<span style="color:#fca5a5">STORY LOCKED</span>' : `${el.archetype} · LV.${getElMasteryLevel(id)}`}</div>
             </button>`;
           }).join('')}
         </div>
@@ -14323,7 +15022,11 @@
           <div class="pill-row">
             ${rosterMode === 'duel' ? `
               <button class="pill primary" id="r-daily" style="border-color:${dailyMut.col};color:#fff6dc">DAILY TRIAL: ${dailyMut.name} (1.5× COINS)</button>
-              <button class="pill" id="r-tower" ${!(PROG.cleared.includes(0) || PROG.avatarUnlocked) ? 'disabled title="Clear Realm 1 to unlock Shadow Tower"' : ''}>SHADOW TOWER ${PROG.endlessBest ? `(Best ${PROG.endlessBest})` : (!(PROG.cleared.includes(0) || PROG.avatarUnlocked) ? '(Clear Realm 1)' : '')}</button>` : `<button class="pill primary" id="r-tut">${PROG.dojoLessonDone ? 'REPLAY DOJO LESSON' : 'GUIDED LESSON (+40 COINS)'}</button>`}
+              <span class="tower-step-wrap">
+                ${towerUnlocked && cps.length > 1 ? `<button class="pill" id="r-tw-prev" ${cpIdx <= 0 ? 'disabled' : ''} title="Lower Checkpoint">◀</button>` : ''}
+                <button class="pill" id="r-tower" ${!towerUnlocked ? 'disabled title="Clear Realm 1 to unlock Shadow Pagoda"' : ''}>SHADOW PAGODA · FL ${towerStartFloor}/100${PROG.endlessBest ? ` (Best ${PROG.endlessBest})` : (!towerUnlocked ? ' (Clear Realm 1)' : '')}</button>
+                ${towerUnlocked && cps.length > 1 ? `<button class="pill" id="r-tw-next" ${cpIdx >= cps.length - 1 ? 'disabled' : ''} title="Higher Checkpoint">▶</button>` : ''}
+              </span>` : `<button class="pill primary" id="r-tut">${PROG.dojoLessonDone ? 'REPLAY DOJO LESSON' : 'GUIDED LESSON (+40 COINS)'}</button>`}
             <button class="pill" id="r-theme">Arena: ${THEMES[themeIdx].label}</button>
           </div>
           <div class="pill-row">
@@ -14335,7 +15038,10 @@
     rosterModal.querySelector('#pk1').onclick = () => { picking = 'p1'; renderRoster(); };
     rosterModal.querySelector('#pk2').onclick = () => { picking = 'p2'; renderRoster(); };
     rosterModal.querySelectorAll('[data-el]').forEach(b => b.onclick = () => {
-      if (picking === 'p1') { sel1 = b.dataset.el; picking = 'p2'; } else sel2 = b.dataset.el;
+      if (picking === 'p1') {
+        if (rosterMode === 'duel' && !isElUnlocked(b.dataset.el)) return;
+        sel1 = b.dataset.el; picking = 'p2';
+      } else sel2 = b.dataset.el;
       renderRoster();
     });
     rosterModal.querySelectorAll('[data-ally]').forEach(b => b.onclick = () => {
@@ -14351,13 +15057,14 @@
       const dailyFoe = EL_ORDER[dayIdx] === sel1 ? EL_ORDER[(dayIdx + 1) % EL_ORDER.length] : EL_ORDER[dayIdx];
       startMatch(sel1, dailyFoe, null, { mode: 'duel', mutator: dailyMut, dailyTrial: true });
     };
+    const rTwPrev = rosterModal.querySelector('#r-tw-prev');
+    if (rTwPrev) rTwPrev.onclick = () => { if (cpIdx > 0) { towerStartFloor = cps[cpIdx - 1]; sfx.bend(); renderRoster(); } };
+    const rTwNext = rosterModal.querySelector('#r-tw-next');
+    if (rTwNext) rTwNext.onclick = () => { if (cpIdx < cps.length - 1) { towerStartFloor = cps[cpIdx + 1]; sfx.bend(); renderRoster(); } };
     const rTower = rosterModal.querySelector('#r-tower');
     if (rTower) rTower.onclick = () => {
-      closeAllModals(); match.endlessWave = 1;
-      startMatch(sel1, EL_ORDER[0], {
-        id: 100, el: EL_ORDER[0], title: 'SHADOW WAVE 1', region: 'Shadow Tower', rank: 'Wave 1',
-        hpMult: 1.0, dmgMult: 0.95, defMult: 1.0, magicGain: 1.1, theme: 2, ai: AI_CFG.warrior
-      }, { mode: 'endless', mutator: null });
+      closeAllModals();
+      startTowerRun(towerStartFloor);
     };
     rosterModal.querySelector('#r-back').onclick = closeAllModals;
     rosterModal.querySelector('#r-go').onclick = () => { closeAllModals(); startMatch(sel1, sel2, null, { mode: rosterMode }); };
@@ -14365,16 +15072,34 @@
 
   // ===== INTERACTIVE 12-REGION INK WORLD MAP ('THE HOLLOW AVATAR' CAMPAIGN) =====
   let mapBoutIdx = -1;
-  function openCampaign() {
+  let mapModeTab = 'story';
+  let mapEclipseMode = false;
+  let mapTourneyBout = 0;
+  let mapContractIdx = 0;
+  let mapSiegeView = false;
+  function openCampaign(initialTab = null) {
     closeAllModals(); match.paused = true;
+    if (typeof initialTab === 'string') {
+      if (initialTab === 'siege' && isSiegeUnlocked()) mapSiegeView = true;
+      else if (['story', 'tournament', 'survival', 'contract'].includes(initialTab)) {
+        mapSiegeView = false;
+        mapModeTab = initialTab;
+      }
+    } else if (!['story', 'tournament', 'survival', 'contract'].includes(mapModeTab)) {
+      mapModeTab = 'story';
+    }
+    if (mapSiegeView && !isSiegeUnlocked()) mapSiegeView = false;
     mapSelIdx = getNextStoryStageIdx();
     mapBoutIdx = Math.min(5, getRealmProgress(mapSelIdx));
+    mapTourneyBout = Math.min(11, getTourneyProgress(mapSelIdx));
+    if (mapEclipseMode && !PROG.cleared.includes(mapSelIdx)) mapEclipseMode = false;
     campaignElId = getCampaignPlayerElId();
     campaignModal.classList.remove('hidden');
     renderCampaign();
   }
 
   function renderCampaign() {
+    if (mapSiegeView && mapSelIdx > 11) mapSelIdx = 11;
     const st = CAMPAIGN_STAGES[mapSelIdx];
     const el = ELEMENTS[st.el];
     const cleared = PROG.cleared.includes(st.id);
@@ -14382,9 +15107,11 @@
     const realmProg = getRealmProgress(st.id);
     const maxAllowedBout = unlocked ? (cleared ? 5 : Math.min(5, realmProg)) : 0;
     if (mapBoutIdx < 0 || mapBoutIdx > maxAllowedBout) mapBoutIdx = maxAllowedBout;
-    const selOpp = buildStageOpponent(st.id, mapBoutIdx);
-    const selWep = WEAPON_CATALOG.find(w => w.id === selOpp.weapon);
-    const selWepName = selWep ? selWep.name : (ELEMENTS[selOpp.el]?.weapon || 'Signature Weapon');
+    if (!cleared) mapEclipseMode = false;
+    const siegeOpen = isSiegeUnlocked();
+    const siegeCleared = PROG.siegeCleared || [];
+    const siegeUsed = PROG.siegeUsedEls || [];
+
     const activeStoryEl = getCampaignPlayerElId();
     const trialDone = st.trial && PROG.completedTrials.includes(st.trial.id);
     const starFull = `<svg viewBox="0 0 20 20" fill="currentColor"><polygon points="10,1.6 12.6,7 18.6,7.8 14.2,12 15.3,18 10,15.1 4.7,18 5.8,12 1.4,7.8 7.4,7"/></svg>`;
@@ -14399,29 +15126,161 @@
     const oldMap = campaignModal.querySelector('#map-canvas');
     if (oldMap && (oldMap.width > 1 || oldMap.height > 1)) { oldMap.width = 1; oldMap.height = 1; }
 
-    const pipsHtml = Array.from({ length: 6 }, (_, bi) => {
-      const isBossPip = bi === 5;
-      const done = bi < realmProg;
-      const locked = !unlocked || bi > maxAllowedBout;
-      const isCur = bi === mapBoutIdx && unlocked;
-      const lbl = isBossPip ? 'BOSS' : String(bi + 1);
-      return `<button class="gpip ${isBossPip ? 'boss' : ''} ${done ? 'done' : ''} ${isCur ? 'cur' : ''} ${locked ? 'locked' : ''}" data-bout="${bi}" ${locked ? 'disabled' : ''}>${lbl}</button>`;
-    }).join('');
-    const fightBtnTxt = !unlocked
-      ? 'LOCKED'
-      : (mapBoutIdx === 5
-        ? (st.isFinal ? 'FACE SHADOW AVATAR' : (cleared ? 'REMATCH GRANDMASTER' : 'CHALLENGE GRANDMASTER'))
-        : (mapBoutIdx < realmProg ? `REMATCH ${st.isFinal ? 'GENERAL' : 'WARRIOR'} ${mapBoutIdx + 1}/5` : `FIGHT ${st.isFinal ? 'GENERAL' : 'WARRIOR'} ${mapBoutIdx + 1}/5`));
+    let detailBodyHtml = '';
+    let fightDisabled = !unlocked;
+    let fightBtnTxt = 'LOCKED';
+
+    if (mapSiegeView && siegeOpen) {
+      const sDone = siegeCleared.includes(st.id);
+      const sOpp = buildSiegeOpponent(st.id);
+      const sWep = findWeaponById(sOpp.weapon);
+      const elExhausted = siegeUsed.includes(activeStoryEl);
+      fightDisabled = elExhausted;
+      fightBtnTxt = elExhausted
+        ? 'ELEMENT EXHAUSTED — PICK ANOTHER'
+        : (sDone ? 'REMATCH SIEGE SEAL' : 'BREAK SIEGE SEAL');
+      detailBodyHtml = `
+        <div class="gauntlet-box" style="border-color:rgba(192,132,252,0.55)">
+          <div class="g-meta" style="margin-bottom:4px">
+            <span style="color:#d8b4fe;font-weight:800">ACT II · 12-ELEMENT LOCKOUT SIEGE</span>
+            <span>${siegeCleared.length}/12 SEALS</span>
+          </div>
+          <div style="font-size:11px;color:#e6d9c5;line-height:1.4">
+            Each winning Element is exhausted for the rest of this Siege. ${sDone ? 'Seal already broken!' : `Target: <b>${escapeHtml(sOpp.title)}</b> (${escapeHtml(sWep ? sWep.name : 'Relic Blade')}) · +${10 + st.id} Shards`}
+          </div>
+          ${elExhausted ? `<div style="margin-top:4px;font-size:10.5px;color:#fca5a5">${ELEMENTS[activeStoryEl].name} is exhausted. Select an available Element below!</div>` : ''}
+        </div>
+        <div class="wm-gear-rec ready"><b>ACT II RULE · NO DUPLICATES</b><span>Exhausted: ${siegeUsed.length}/12 Elements${siegeUsed.length ? ' · Reset anytime to replay fresh' : ''}</span></div>`;
+    } else {
+      const tProg = getTourneyProgress(st.id);
+      const maxTourneyBout = unlocked ? Math.min(11, tProg) : 0;
+      if (mapTourneyBout < 0 || mapTourneyBout > maxTourneyBout) mapTourneyBout = maxTourneyBout;
+      const sCleared = (PROG.survivalCleared || []).includes(st.id);
+      const eCleared = (PROG.eclipseCleared || []).includes(st.id);
+
+      const modeTabsHtml = `
+        <div class="wm-mode-tabs">
+          <button class="wmtab ${mapModeTab==='story'?'active':''}" data-wmtab="story">Story ${realmProg}/6</button>
+          <button class="wmtab ${mapModeTab==='tournament'?'active':''}" data-wmtab="tournament">Tourney ${tProg}/12</button>
+          <button class="wmtab ${mapModeTab==='survival'?'active':''}" data-wmtab="survival">Survival ${sCleared?'✓':'10W'}</button>
+          <button class="wmtab ${mapModeTab==='contract'?'active':''}" data-wmtab="contract">Contracts</button>
+        </div>`;
+
+      if (mapModeTab === 'story') {
+        if (mapEclipseMode && cleared) {
+          const eOpp = buildEclipseBossOpponent(st.id);
+          const eWep = findWeaponById(eOpp.weapon);
+          const eMut = getEclipseMutator(st.id);
+          const eRelic = ECLIPSE_RELICS.find(r => r.stageId === st.id);
+          const relicOwned = eRelic && ownsRelic(eRelic.id);
+          fightDisabled = false;
+          fightBtnTxt = eCleared ? 'REMATCH ECLIPSE GRANDMASTER' : 'CHALLENGE ECLIPSE GRANDMASTER';
+          detailBodyHtml = `
+            ${modeTabsHtml}
+            <div class="gauntlet-box" style="border-color:rgba(192,132,252,0.58);background:rgba(36,16,52,0.45)">
+              <div class="g-meta" style="margin-bottom:4px">
+                <span style="color:#d8b4fe;font-weight:800">ECLIPSE REMATCH · MUTATOR: ${escapeHtml(eMut.name.toUpperCase())}</span>
+                <span style="color:${eCleared ? '#86efac' : '#f6c453'}">${eCleared ? 'ECLIPSED' : 'MYTHIC HUNT'}</span>
+              </div>
+              <div style="font-size:11px;color:#efe3cf;line-height:1.4">
+                <b>${escapeHtml(eOpp.title)}</b> (${escapeHtml(eWep ? eWep.name : 'Mythic Blade')}) · ${escapeHtml(eMut.desc)}
+              </div>
+              ${eRelic ? `<div style="margin-top:4px;font-size:10.5px;color:${relicOwned ? '#86efac' : '#f6c453'}">${relicOwned ? `RELIC OWNED: ${escapeHtml(eRelic.name)}` : `FIRST-CLEAR RELIC: ${escapeHtml(eRelic.name)}`} · +${12 + st.id * 2} Shards</div>` : ''}
+            </div>
+            <p class="md-desc">${st.storyDesc}</p>`;
+        } else {
+          const selOpp = buildStageOpponent(st.id, mapBoutIdx);
+          const selWep = findWeaponById(selOpp.weapon);
+          const selWepName = selWep ? selWep.name : (ELEMENTS[selOpp.el]?.weapon || 'Signature Weapon');
+          const pipsHtml = Array.from({ length: 6 }, (_, bi) => {
+            const isBossPip = bi === 5;
+            const done = bi < realmProg;
+            const locked = !unlocked || bi > maxAllowedBout;
+            const isCur = bi === mapBoutIdx && unlocked;
+            const lbl = isBossPip ? 'BOSS' : String(bi + 1);
+            return `<button class="gpip ${isBossPip ? 'boss' : ''} ${done ? 'done' : ''} ${isCur ? 'cur' : ''} ${locked ? 'locked' : ''}" data-bout="${bi}" ${locked ? 'disabled' : ''}>${lbl}</button>`;
+          }).join('');
+          fightBtnTxt = !unlocked
+            ? 'LOCKED'
+            : (mapBoutIdx === 5
+              ? (st.isFinal ? 'FACE SHADOW AVATAR' : (cleared ? 'REMATCH GRANDMASTER' : 'CHALLENGE GRANDMASTER'))
+              : (mapBoutIdx < realmProg ? `REMATCH ${st.isFinal ? 'GENERAL' : 'WARRIOR'} ${mapBoutIdx + 1}/5` : `FIGHT ${st.isFinal ? 'GENERAL' : 'WARRIOR'} ${mapBoutIdx + 1}/5`));
+          const rec = getRecommendedGearForBout(st.id, mapBoutIdx);
+          detailBodyHtml = `
+            ${modeTabsHtml}
+            <div class="gauntlet-box" id="realm-gauntlet">
+              <div class="gauntlet-row">${pipsHtml}</div>
+              <div class="g-meta">
+                <span><b>${escapeHtml(selOpp.title)}</b> · ${escapeHtml(selWepName)}</span>
+                <span>${realmProg}/6</span>
+              </div>
+            </div>
+            <div class="wm-gear-rec ${rec.ready ? 'ready' : 'warn'}"><b>${rec.ready ? 'POWER MATCH' : `RECOMMENDED · ${rec.step}`}</b><span>${escapeHtml(rec.label)}</span></div>
+            <p class="md-desc">${st.storyDesc}</p>`;
+        }
+      } else if (mapModeTab === 'tournament') {
+        const tOpp = buildTournamentOpponent(st.id, mapTourneyBout);
+        const tWep = findWeaponById(tOpp.weapon);
+        const tPipsHtml = Array.from({ length: 12 }, (_, ti) => {
+          const done = ti < tProg;
+          const locked = !unlocked || ti > maxTourneyBout;
+          const isCur = ti === mapTourneyBout && unlocked;
+          return `<button class="gpip ${ti===11?'boss':''} ${done?'done':''} ${isCur?'cur':''} ${locked?'locked':''}" data-tbout="${ti}" ${locked?'disabled':''}>${ti===11?'FIN':ti+1}</button>`;
+        }).join('');
+        const rwShards = mapTourneyBout === 11 ? (10 + st.id * 2) : (2 + Math.floor(st.id / 2));
+        fightBtnTxt = !unlocked ? 'LOCKED' : `FIGHT STAGE ${mapTourneyBout + 1}/12`;
+        detailBodyHtml = `
+          ${modeTabsHtml}
+          <div class="gauntlet-box" id="realm-gauntlet">
+            <div class="gauntlet-row" style="grid-template-columns:repeat(6,1fr)">${tPipsHtml}</div>
+            <div class="g-meta">
+              <span><b>${escapeHtml(tOpp.title)}</b> · ${escapeHtml(tWep ? tWep.name : 'Katana')}</span>
+              <span>+${rwShards} Shards</span>
+            </div>
+          </div>
+          <div class="wm-gear-rec ready"><b>12-STAGE BRACKET · STAT-SYNCED T${Math.min(13, st.id + 2)}</b><span>Escalating clan challengers across ${escapeHtml(st.region)} · Final Champion yields bonus Shards.</span></div>`;
+      } else if (mapModeTab === 'survival') {
+        fightBtnTxt = !unlocked ? 'LOCKED' : (sCleared ? 'REPLAY 10-WAVE SURVIVAL' : 'ENTER 10-WAVE SURVIVAL');
+        detailBodyHtml = `
+          ${modeTabsHtml}
+          <div class="gauntlet-box">
+            <div class="g-meta" style="margin-bottom:4px">
+              <span style="color:#f6c453;font-weight:800">ENDLESS PIT OF ${escapeHtml(st.region.toUpperCase())}</span>
+              <span style="color:${sCleared?'#86efac':'#e8d5b8'}">${sCleared ? '10/10 CLEARED' : '10 WAVES'}</span>
+            </div>
+            <div style="font-size:11px;color:#e6d9c5;line-height:1.45">
+              Fight 10 continuous shadow challengers back-to-back with carried HP (+18% health recovery per wave).
+              Victory grants <b>+${8 + st.id * 2} Shards</b> and realm coins.
+            </div>
+          </div>
+          <div class="wm-gear-rec ready"><b>STAT-SYNC CAP · TIER ${Math.min(13, st.id + 2)}</b><span>Mastery &amp; timing decide endurance under shared health.</span></div>`;
+      } else {
+        const ctrHtml = [0, 1, 2].map(ci => {
+          const c = getContractForRealm(st.id, ci);
+          const done = (PROG.contractsCleared || []).includes(c.key);
+          return `<button class="ctr-row ${mapContractIdx === ci ? 'active' : ''}" data-wctr="${ci}" ${!unlocked ? 'disabled' : ''}>
+            <span class="ctr-head"><b style="color:${c.rule.col}">${escapeHtml(c.rule.name)}</b><small>${done ? 'CLEARED' : `+${c.shards}S · +${c.coins}C`}</small></span>
+            <span class="ctr-desc">${escapeHtml(c.rule.desc)}</span>
+          </button>`;
+        }).join('');
+        fightBtnTxt = !unlocked ? 'LOCKED' : `SIGN CONTRACT ${mapContractIdx + 1}/3`;
+        detailBodyHtml = `
+          ${modeTabsHtml}
+          <div class="ctr-list">${ctrHtml}</div>`;
+      }
+    }
 
     campaignModal.innerHTML = `
-      <section class="wm-screen" style="--accent:${el.glow}">
+      <section class="wm-screen" style="--accent:${(mapSiegeView || mapEclipseMode) ? '#c084fc' : el.glow}">
         <header class="wm-topbar">
           <div class="wm-brand">
             <span class="wm-brand-ico">${spiralSvg}</span>
-            <h1>THE HOLLOW AVATAR · WORLD MAP</h1>
+            <h1>${mapSiegeView ? 'ACT II · 12-ELEMENT LOCKOUT SIEGE' : 'THE HOLLOW AVATAR · WORLD MAP'}</h1>
           </div>
           <div class="pill-row">
+            ${siegeOpen ? `<button class="pill ${mapSiegeView ? 'primary' : ''}" id="c-siege-tog" style="border-color:#c084fc">${mapSiegeView ? 'ACT I REALMS' : `ACT II: SIEGE (${siegeCleared.length}/12)`}</button>` : ''}
             <button class="pill" id="c-intro">REPLAY INTRO</button>
+            <span class="shard-badge" style="padding:4px 9px;font-size:11px">SHARDS · ${PROG.shards || 0}</span>
             <span class="coin-hex">${coinSvg}<span>${PROG.coins}</span></span>
             <button class="oct-btn" id="c-settings" title="Settings" aria-label="Settings">${gearSvg}</button>
           </div>
@@ -14436,28 +15295,20 @@
                   <div class="md-title">${st.title}</div>
                   <div class="md-sub">${st.region} · ${st.rank}</div>
                 </div>
+                ${!mapSiegeView && cleared ? `<button class="pill ${mapEclipseMode ? 'primary' : ''}" id="c-eclipse" style="border-color:#c084fc;padding:4px 9px;font-size:10px;white-space:nowrap">${mapEclipseMode ? 'ECLIPSE ON' : 'ECLIPSE'}</button>` : ''}
               </div>
               <div class="wm-stars">${starsHtml}</div>
-              <div class="gauntlet-box" id="realm-gauntlet">
-                <div class="gauntlet-row">${pipsHtml}</div>
-                <div class="g-meta">
-                  <span><b>${escapeHtml(selOpp.title)}</b> · ${escapeHtml(selWepName)}</span>
-                  <span>${realmProg}/6</span>
-                </div>
-              </div>
-              ${(() => {
-                const rec = getRecommendedGearForBout(st.id, mapBoutIdx);
-                return `<div class="wm-gear-rec ${rec.ready ? 'ready' : 'warn'}"><b>${rec.ready ? 'POWER MATCH' : `RECOMMENDED · ${rec.step}`}</b><span>${escapeHtml(rec.label)}</span></div>`;
-              })()}
-              <p class="md-desc">${st.storyDesc}</p>
+              ${detailBodyHtml}
               <div class="wm-div"><span></span></div>
-              ${st.trial ? `<div class="md-trial"><b>REGIONAL TRIAL ${trialDone ? '· COMPLETED' : `· +${st.trial.reward} COINS`}</b><span style="display:inline-flex;align-items:center;gap:5px"><svg viewBox="0 0 10 10" width="8" height="8" fill="#e6a93c"><polygon points="5,0 10,5 5,10 0,5"/></svg>${st.trial.desc}</span></div>` : ''}
+              ${!mapSiegeView && st.trial && mapModeTab === 'story' && !mapEclipseMode ? `<div class="md-trial"><b>REGIONAL TRIAL ${trialDone ? '· COMPLETED' : `· +${st.trial.reward} COINS`}</b><span style="display:inline-flex;align-items:center;gap:5px"><svg viewBox="0 0 10 10" width="8" height="8" fill="#e6a93c"><polygon points="5,0 10,5 5,10 0,5"/></svg>${st.trial.desc}</span></div>` : ''}
             </div>
             <div class="wm-actions">
               <button class="pill with-ico" id="c-armory">${bladesSvg}<span>ARMORY</span></button>
-              <button class="pill primary with-ico" id="c-fight" ${!unlocked ? 'disabled' : ''}>${toriiSvg}<span>${fightBtnTxt}</span></button>
+              <button class="pill primary with-ico" id="c-fight" ${fightDisabled ? 'disabled' : ''}>${toriiSvg}<span>${fightBtnTxt}</span></button>
             </div>
-            ${cleared && st.honorable ? `<button class="pill" id="c-spar" style="width:100%">SPAR ALLY (DOJO)</button>` : ''}
+            ${mapSiegeView && siegeOpen && (siegeUsed.length > 0 || siegeCleared.length > 0)
+              ? `<button class="pill" id="c-siege-reset" style="width:100%">RESET SIEGE PROGRESS (${siegeCleared.length}/12)</button>`
+              : (!mapSiegeView && cleared && st.honorable && mapModeTab === 'story' && !mapEclipseMode ? `<button class="pill" id="c-spar" style="width:100%">SPAR ALLY (DOJO)</button>` : '')}
           </div>
         </div>
         <footer class="wm-foot">
@@ -14465,7 +15316,8 @@
             <span style="font-size:11.5px;color:var(--gold-light);font-family:var(--font-head);letter-spacing:0.08em;white-space:nowrap">Element:</span>
             ${EL_ORDER.filter(isElUnlocked).map(eid => {
               const eObj = ELEMENTS[eid];
-              return `<button class="el-chip ${activeStoryEl===eid?'active':''}" style="--ec:${eObj.glow}" data-p1el="${eid}">${eObj.svg}<span>${eObj.name}</span></button>`;
+              const isExh = mapSiegeView && siegeUsed.includes(eid);
+              return `<button class="el-chip ${activeStoryEl===eid?'active':''} ${isExh?'exhausted':''}" style="--ec:${eObj.glow}" data-p1el="${eid}">${eObj.svg}<span>${eObj.name}${isExh ? ' (USED)' : ''}</span></button>`;
             }).join('')}
           </div>
           <button class="pill" id="c-back" style="flex-shrink:0">CLOSE</button>
@@ -14479,19 +15331,47 @@
       const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       let best = mapSelIdx, bestD = 0.08;
       CAMPAIGN_STAGES.forEach(s => {
+        if (mapSiegeView && s.id >= 12) return;
         const d = Math.hypot(s.mx - x, s.my - y);
         if (d < bestD) { bestD = d; best = s.id; }
       });
       if (best !== mapSelIdx) {
         mapSelIdx = best;
         mapBoutIdx = Math.min(5, getRealmProgress(best));
+        mapTourneyBout = Math.min(11, getTourneyProgress(best));
+        if (mapEclipseMode && !PROG.cleared.includes(best)) mapEclipseMode = false;
         sfx.bend(); renderCampaign();
       }
     };
+    const cSiegeTog = campaignModal.querySelector('#c-siege-tog');
+    if (cSiegeTog) cSiegeTog.onclick = () => { mapSiegeView = !mapSiegeView; sfx.bend(); renderCampaign(); };
+    const cSiegeReset = campaignModal.querySelector('#c-siege-reset');
+    if (cSiegeReset) cSiegeReset.onclick = () => {
+      PROG.siegeCleared = []; PROG.siegeUsedEls = []; saveProg(); sfx.gong(); renderCampaign();
+    };
+    const cEc = campaignModal.querySelector('#c-eclipse');
+    if (cEc) cEc.onclick = () => { mapEclipseMode = !mapEclipseMode; mapModeTab = 'story'; sfx.bend(); renderCampaign(); };
+    campaignModal.querySelectorAll('[data-wmtab]').forEach(b => b.onclick = () => {
+      mapModeTab = b.dataset.wmtab;
+      if (mapModeTab !== 'story') mapEclipseMode = false;
+      sfx.bend(); renderCampaign();
+    });
     campaignModal.querySelectorAll('[data-bout]').forEach(b => b.onclick = () => {
       const bi = Number(b.dataset.bout);
       if (Number.isFinite(bi) && bi >= 0 && bi <= maxAllowedBout) {
         mapBoutIdx = bi; sfx.bend(); renderCampaign();
+      }
+    });
+    campaignModal.querySelectorAll('[data-tbout]').forEach(b => b.onclick = () => {
+      const ti = Number(b.dataset.tbout);
+      if (Number.isFinite(ti) && ti >= 0 && ti < 12) {
+        mapTourneyBout = ti; sfx.bend(); renderCampaign();
+      }
+    });
+    campaignModal.querySelectorAll('[data-wctr]').forEach(b => b.onclick = () => {
+      const ci = Number(b.dataset.wctr);
+      if (Number.isFinite(ci) && ci >= 0 && ci <= 2) {
+        mapContractIdx = ci; sfx.bend(); renderCampaign();
       }
     });
     campaignModal.querySelectorAll('[data-p1el]').forEach(b => b.onclick = () => {
@@ -14499,7 +15379,16 @@
       if (match.inMenu) { p1.el = ELEMENTS[campaignElId]; lastE1 = ''; }
       sfx.elemBend(campaignElId); renderCampaign();
     });
-    campaignModal.querySelector('#c-fight').onclick = () => { closeAllModals(); startCampaignStage(mapSelIdx, mapBoutIdx); };
+    campaignModal.querySelector('#c-fight').onclick = () => {
+      if (fightDisabled) return;
+      closeAllModals();
+      if (mapSiegeView && siegeOpen) { startSiegeStage(mapSelIdx); return; }
+      if (mapModeTab === 'tournament') { startTournamentStage(mapSelIdx, mapTourneyBout); return; }
+      if (mapModeTab === 'survival') { startSurvivalRun(mapSelIdx); return; }
+      if (mapModeTab === 'contract') { startContractMatch(mapSelIdx, mapContractIdx); return; }
+      if (mapEclipseMode && cleared) { startCampaignStage(mapSelIdx, 5, false, true); return; }
+      startCampaignStage(mapSelIdx, mapBoutIdx, false, false);
+    };
     const sparBtn = campaignModal.querySelector('#c-spar');
     if (sparBtn) sparBtn.onclick = () => { closeAllModals(); startMatch(getCampaignPlayerElId(), st.el, null, { mode: 'dojo' }); };
     campaignModal.querySelector('#c-armory').onclick = openArmory;
@@ -14632,23 +15521,33 @@
       const x = s.mx * w, y = s.my * h;
       const el = ELEMENTS[s.el];
       const cleared = PROG.cleared.includes(s.id);
-      const unlocked = isStageUnlocked(s.id);
+      const eclipseDone = (PROG.eclipseCleared || []).includes(s.id);
+      const siegeDone = !s.isFinal && (PROG.siegeCleared || []).includes(s.id);
+      const unlocked = mapSiegeView ? !s.isFinal : isStageUnlocked(s.id);
       const selected = s.id === mapSelIdx;
       const rad = s.isFinal ? 19 : 13.5;
 
       g.save();
-      const pinCol = s.isFinal ? '#f6bd58' : el.glow;
-      if (selected || s.isFinal) {
+      const pinCol = (mapSiegeView || mapEclipseMode) ? '#c084fc' : (s.isFinal ? '#f6bd58' : el.glow);
+      if (selected || s.isFinal || eclipseDone || siegeDone) {
         const rg = g.createRadialGradient(x, y, rad * 0.7, x, y, rad + 16);
         rg.addColorStop(0, pinCol + '78'); rg.addColorStop(1, 'rgba(0,0,0,0)');
         g.fillStyle = rg; g.beginPath(); g.arc(x, y, rad + 16, 0, Math.PI * 2); g.fill();
+      }
+      if (eclipseDone) {
+        g.strokeStyle = '#c084fc'; g.lineWidth = 2.0;
+        g.beginPath(); g.arc(x, y, rad + 3.2, 0, Math.PI * 2); g.stroke();
+      }
+      if (siegeDone) {
+        g.strokeStyle = '#f472b6'; g.lineWidth = 2.0;
+        g.beginPath(); g.arc(x, y, rad + 6.4, -Math.PI * 0.85, Math.PI * 0.15); g.stroke();
       }
       if (selected) {
         g.strokeStyle = pinCol; g.lineWidth = 2.4;
         g.beginPath(); g.arc(x, y, rad + 5, 0, Math.PI * 2); g.stroke();
       }
-      g.fillStyle = cleared ? '#1a2417' : unlocked ? '#18120e' : '#120e0c';
-      g.strokeStyle = selected ? '#fff3d4' : (cleared ? '#6be28e' : unlocked ? pinCol : '#7a6c5e');
+      g.fillStyle = (mapSiegeView && siegeDone) ? '#271333' : (cleared ? '#1a2417' : unlocked ? '#18120e' : '#120e0c');
+      g.strokeStyle = selected ? '#fff3d4' : (siegeDone ? '#f472b6' : (eclipseDone ? '#c084fc' : (cleared ? '#6be28e' : unlocked ? pinCol : '#7a6c5e')));
       g.lineWidth = selected ? 2.6 : 1.9;
       g.beginPath(); g.arc(x, y, rad, 0, Math.PI * 2); g.fill(); g.stroke();
 
@@ -14690,7 +15589,8 @@
   // ===== SHADOW FIGHT 2 3-COLUMN ARMORY FORGE (Weapons | Enchants | Scrolls | Gear | Mastery) =====
   let armorySwingAt = 0;
   function getDefaultArmorySel(tab) {
-    if (tab === 'weapons') return PROG.equippedWeapon || 'default';
+    if (tab === 'weapons') return (PROG.equippedWeapon && WEAPON_CATALOG.some(w => w.id === PROG.equippedWeapon)) ? PROG.equippedWeapon : 'default';
+    if (tab === 'relics') return (PROG.equippedWeapon && ECLIPSE_RELICS.some(w => w.id === PROG.equippedWeapon)) ? PROG.equippedWeapon : ECLIPSE_RELICS[0].id;
     if (tab === 'enchants') return PROG.equippedEnchant || 'none';
     if (tab === 'scrolls') return p1.el.id || 'water';
     if (tab === 'gear') return PROG.equippedGear || 'none';
@@ -14710,6 +15610,7 @@
 
   function renderArmory() {
     const items = armoryTab === 'weapons' ? WEAPON_CATALOG
+      : armoryTab === 'relics' ? ECLIPSE_RELICS
       : armoryTab === 'enchants' ? ENCHANT_CATALOG
       : armoryTab === 'scrolls' ? SCROLL_CATALOG
       : armoryTab === 'gear' ? GEAR_CATALOG
@@ -14718,29 +15619,57 @@
     armorySelId = sel.id;
 
     let actionBtn = '';
-    const tierTag = sel.tier ? ` · TIER ${sel.tier}` : '';
-    const catLabel = armoryTab === 'weapons' ? `WEAPON CLASS${tierTag}`
-      : armoryTab === 'enchants' ? `MASTER-SLAYER SEAL${tierTag}`
+    let forgeBtn = '';
+    const tierTag = sel.tier ? ` · T${sel.tier}` : '';
+    const fKind = armoryTab === 'gear' ? 'g' : (armoryTab === 'enchants' ? 'e' : ((armoryTab === 'weapons' || armoryTab === 'relics') ? 'w' : ''));
+    const fLv = fKind ? getForgeLevel(fKind, sel.id) : 0;
+    const forgeTag = (fLv > 0 && sel.id !== 'default' && sel.id !== 'none') ? ` +${fLv}` : '';
+    const catLabel = armoryTab === 'weapons' ? `WEAPON CLASS${tierTag}${forgeTag}`
+      : armoryTab === 'relics' ? `MYTHIC ECLIPSE RELIC${forgeTag}`
+      : armoryTab === 'enchants' ? `MASTER-SLAYER SEAL${tierTag}${forgeTag}`
       : armoryTab === 'scrolls' ? 'GRANDMASTER SCROLL'
-      : armoryTab === 'gear' ? `ARMOR & HEADGEAR${tierTag}`
+      : armoryTab === 'gear' ? `ARMOR & HEADGEAR${tierTag}${forgeTag}`
       : 'DOJO MASTERY';
 
+    let itemOwned = false;
     if (armoryTab === 'weapons') {
-      const owned = ownsWeapon(sel.id), eq = PROG.equippedWeapon === sel.id;
-      actionBtn = `<button class="pill ${eq ? '' : 'primary'}" id="arm-act" ${!owned && PROG.coins < sel.cost ? 'disabled' : ''}>${eq ? 'EQUIPPED' : owned ? 'EQUIP' : `BUY · ${sel.cost}`}</button>`;
+      itemOwned = ownsWeapon(sel.id);
+      const eq = PROG.equippedWeapon === sel.id;
+      actionBtn = `<button class="pill ${eq ? '' : 'primary'}" id="arm-act" ${!itemOwned && PROG.coins < sel.cost ? 'disabled' : ''}>${eq ? 'EQUIPPED' : itemOwned ? 'EQUIP' : `BUY · ${sel.cost}`}</button>`;
+    } else if (armoryTab === 'relics') {
+      itemOwned = ownsRelic(sel.id);
+      const eq = PROG.equippedWeapon === sel.id;
+      actionBtn = `<button class="pill ${eq ? '' : (itemOwned ? 'primary' : '')}" id="arm-act" ${itemOwned ? '' : 'disabled'}>${eq ? 'EQUIPPED' : itemOwned ? 'EQUIP RELIC' : 'ECLIPSE DROP'}</button>`;
     } else if (armoryTab === 'enchants') {
-      const owned = ownsEnchant(sel.id), eq = PROG.equippedEnchant === sel.id;
-      actionBtn = `<button class="pill ${eq ? '' : 'primary'}" id="arm-act" ${!owned && PROG.coins < sel.cost ? 'disabled' : ''}>${eq ? 'SEALED' : owned ? 'ENGRAVE' : `FORGE · ${sel.cost}`}</button>`;
+      itemOwned = ownsEnchant(sel.id);
+      const eq = PROG.equippedEnchant === sel.id;
+      actionBtn = `<button class="pill ${eq ? '' : 'primary'}" id="arm-act" ${!itemOwned && PROG.coins < sel.cost ? 'disabled' : ''}>${eq ? 'SEALED' : itemOwned ? 'ENGRAVE' : `FORGE · ${sel.cost}`}</button>`;
     } else if (armoryTab === 'scrolls') {
       const mastered = hasScrollMastery(sel.id);
       actionBtn = `<button class="pill ${mastered ? '' : 'primary'}" id="arm-act" ${mastered || PROG.coins < sel.cost ? 'disabled' : ''}>${mastered ? 'MASTERED' : `UNLOCK · ${sel.cost}`}</button>`;
     } else if (armoryTab === 'gear') {
-      const owned = ownsGear(sel.id), eq = PROG.equippedGear === sel.id;
-      actionBtn = `<button class="pill ${eq ? '' : 'primary'}" id="arm-act" ${!owned && PROG.coins < sel.cost ? 'disabled' : ''}>${eq ? 'EQUIPPED' : owned ? 'EQUIP' : `BUY · ${sel.cost}`}</button>`;
+      itemOwned = ownsGear(sel.id);
+      const eq = PROG.equippedGear === sel.id;
+      actionBtn = `<button class="pill ${eq ? '' : 'primary'}" id="arm-act" ${!itemOwned && PROG.coins < sel.cost ? 'disabled' : ''}>${eq ? 'EQUIPPED' : itemOwned ? 'EQUIP' : `BUY · ${sel.cost}`}</button>`;
     } else {
       const lv = getUpgradeRank(sel.id), maxed = lv >= sel.max, cost = getUpgradeCost(sel, lv);
       actionBtn = `<button class="pill ${maxed ? '' : 'primary'}" id="arm-act" ${maxed || PROG.coins < cost ? 'disabled' : ''}>${maxed ? 'MASTERED' : `TRAIN · ${cost}`}</button>`;
     }
+
+    if (fKind && itemOwned && sel.id !== 'default' && sel.id !== 'none') {
+      if (fLv >= 5) {
+        forgeBtn = `<button class="pill" id="arm-forge" disabled>FORGE MAX +5</button>`;
+      } else {
+        const fc = getForgeCost(sel.tier || 1, fLv);
+        const canF = (PROG.shards || 0) >= fc.shards && PROG.coins >= fc.coins;
+        forgeBtn = `<button class="pill ${canF ? 'primary' : ''}" id="arm-forge" ${canF ? '' : 'disabled'}>FORGE +${fLv + 1} (${fc.shards}S · ${fc.coins}C)</button>`;
+      }
+    }
+
+    const activeSet = getActiveClanSet(p1);
+    const setHtml = activeSet
+      ? `<div class="set-badge on"><b>SET · ${escapeHtml(activeSet.name)}</b><span>${escapeHtml(activeSet.desc)}</span></div>`
+      : `<div class="set-badge"><span>Equip matching 3-Piece Weapon + Armor + Seal for Clan Set Passives</span></div>`;
 
     if (armoryPreviewRaf) { cancelAnimationFrame(armoryPreviewRaf); armoryPreviewRaf = 0; }
     const oldPrev = armoryModal.querySelector('#armory-preview');
@@ -14753,6 +15682,7 @@
             <h1>ARMORY FORGE</h1>
             <div class="tabs">
               <button class="tab ${armoryTab==='weapons'?'active':''}" data-at="weapons">Weapons</button>
+              <button class="tab ${armoryTab==='relics'?'active':''}" data-at="relics">Relics (${(PROG.eclipseWeapons||[]).length}/14)</button>
               <button class="tab ${armoryTab==='enchants'?'active':''}" data-at="enchants">Enchants</button>
               <button class="tab ${armoryTab==='scrolls'?'active':''}" data-at="scrolls">Scrolls</button>
               <button class="tab ${armoryTab==='gear'?'active':''}" data-at="gear">Armor</button>
@@ -14760,6 +15690,7 @@
             </div>
           </div>
           <div class="pill-row">
+            <span class="shard-badge">SHARDS · ${PROG.shards || 0}</span>
             <span class="coin-badge">COINS · ${PROG.coins}</span>
             <button class="pill" id="a-close">DONE</button>
           </div>
@@ -14770,27 +15701,33 @@
               const isSel = it.id === sel.id;
               let statusTxt = '', isEq = false;
               const tPre = it.tier ? `T${it.tier} · ` : '';
+              const rowFk = armoryTab === 'gear' ? 'g' : (armoryTab === 'enchants' ? 'e' : ((armoryTab === 'weapons' || armoryTab === 'relics') ? 'w' : ''));
+              const rowFlv = (rowFk && it.id !== 'default' && it.id !== 'none') ? getForgeLevel(rowFk, it.id) : 0;
+              const fStr = rowFlv > 0 ? ` +${rowFlv}` : '';
               if (armoryTab === 'weapons') {
                 isEq = PROG.equippedWeapon === it.id;
-                statusTxt = isEq ? `${tPre}EQUIPPED` : ownsWeapon(it.id) ? `${tPre}OWNED` : `${tPre}${it.cost} COINS`;
+                statusTxt = (isEq ? `${tPre}EQUIPPED` : ownsWeapon(it.id) ? `${tPre}OWNED` : `${tPre}${it.cost} COINS`) + fStr;
+              } else if (armoryTab === 'relics') {
+                isEq = PROG.equippedWeapon === it.id;
+                statusTxt = (isEq ? 'EQUIPPED' : ownsRelic(it.id) ? 'OWNED RELIC' : it.dropSource) + fStr;
               } else if (armoryTab === 'enchants') {
                 isEq = PROG.equippedEnchant === it.id;
-                statusTxt = isEq ? `${tPre}ENGRAVED` : ownsEnchant(it.id) ? `${tPre}OWNED` : `${tPre}${it.cost} COINS`;
+                statusTxt = (isEq ? `${tPre}ENGRAVED` : ownsEnchant(it.id) ? `${tPre}OWNED` : `${tPre}${it.cost} COINS`) + fStr;
               } else if (armoryTab === 'scrolls') {
                 isEq = hasScrollMastery(it.id);
                 statusTxt = isEq ? 'MASTERED' : `${it.cost} COINS · OR TRIAL`;
               } else if (armoryTab === 'gear') {
                 isEq = PROG.equippedGear === it.id;
-                statusTxt = isEq ? `${tPre}EQUIPPED` : ownsGear(it.id) ? `${tPre}OWNED` : `${tPre}${it.cost} COINS`;
+                statusTxt = (isEq ? `${tPre}EQUIPPED` : ownsGear(it.id) ? `${tPre}OWNED` : `${tPre}${it.cost} COINS`) + fStr;
               } else {
                 const lv = getUpgradeRank(it.id);
                 statusTxt = `LV ${lv} / ${it.max}`;
               }
-              const icoStyle = (armoryTab === 'enchants' && it.col) ? `style="color:${it.col}"` : (armoryTab === 'scrolls' && it.glow) ? `style="color:${it.glow}"` : '';
+              const icoStyle = ((armoryTab === 'enchants' || armoryTab === 'relics') && it.col) ? `style="color:${it.col}"` : (armoryTab === 'scrolls' && it.glow) ? `style="color:${it.glow}"` : '';
               return `<button class="item-row ${isSel?'selected':''} ${isEq?'equipped':''}" data-aid="${it.id}">
                 <span class="ir-ico" ${icoStyle}>${it.ico || SVG_ICONS.default}</span>
                 <span class="ir-meta">
-                  <span class="ir-nm">${armoryTab === 'scrolls' ? `${ELEMENTS[it.id].name}: ${it.lbl}` : it.name}</span>
+                  <span class="ir-nm">${armoryTab === 'scrolls' ? `${ELEMENTS[it.id].name}: ${it.lbl}` : `${it.name}${fStr}`}</span>
                   <span class="ir-st">${statusTxt}</span>
                 </span>
               </button>`;
@@ -14798,13 +15735,13 @@
           </div>
           <div class="armory-preview-box" id="armory-preview-box">
             <canvas id="armory-preview"></canvas>
-            <span class="armory-tap-hint">${armoryTab === 'weapons' || armoryTab === 'enchants' ? 'TAP TO TEST SWING' : (armoryTab === 'scrolls' ? `${ELEMENTS[sel.id].name.toUpperCase()} SUB-ART` : p1.el.fighter)}</span>
+            <span class="armory-tap-hint">${armoryTab === 'weapons' || armoryTab === 'relics' || armoryTab === 'enchants' ? 'TAP TO TEST SWING' : (armoryTab === 'scrolls' ? `${ELEMENTS[sel.id].name.toUpperCase()} SUB-ART` : p1.el.fighter)}</span>
           </div>
           <div class="armory-info">
             <div>
               <div class="ai-tag">${catLabel}</div>
-              <div class="ai-name">${sel.name}</div>
-              <p class="ai-desc">${sel.bonus || sel.desc}</p>
+              <div class="ai-name">${sel.name}${forgeTag}</div>
+              <p class="ai-desc">${sel.bonus || sel.desc}${armoryTab === 'relics' ? ` · Source: ${sel.dropSource}` : ''}${(fLv > 0 && sel.id !== 'default' && sel.id !== 'none') ? ` · Forge +${fLv} (+${fLv * (armoryTab === 'gear' ? 8 : armoryTab === 'enchants' ? 5 : 6)}% Bonus)` : ''}</p>
               ${armoryTab !== 'mastery' ? `
                 <div class="pip-list">
                   <div class="pip-row"><span>Speed</span>${renderPips(sel.speed || 3)}</div>
@@ -14814,9 +15751,11 @@
                 <div class="pip-list">
                   <div class="pip-row"><span>Rank</span>${renderPips(Math.min(5, Math.ceil(getUpgradeRank(sel.id) * 0.5)))}</div>
                 </div>`}
+              ${setHtml}
             </div>
             <div class="armory-actions">
               ${actionBtn}
+              ${forgeBtn}
               <button class="pill" id="a-camp">WORLD MAP</button>
             </div>
           </div>
@@ -14843,6 +15782,8 @@
           if (PROG.ownedWeapons.length >= 14) unlockAchievement('arsenal_all');
           saveProg(); sfx.gong(); haptic('medium');
         }
+      } else if (armoryTab === 'relics') {
+        if (ownsRelic(sel.id)) { PROG.equippedWeapon = sel.id; saveProg(); sfx.elemBend(p1.el.id); haptic('medium'); }
       } else if (armoryTab === 'enchants') {
         if (ownsEnchant(sel.id)) { PROG.equippedEnchant = sel.id; saveProg(); sfx.bladeClash(); haptic('light'); }
         else if (PROG.coins >= sel.cost) { PROG.coins -= sel.cost; PROG.ownedEnchants.push(sel.id); PROG.equippedEnchant = sel.id; saveProg(); sfx.gong(); sfx.bladeClash(); haptic('medium'); }
@@ -14864,7 +15805,24 @@
       armorySwingAt = performance.now();
       renderArmory();
     };
-    armoryModal.querySelector('#a-camp').onclick = openCampaign;
+    const fBtn = armoryModal.querySelector('#arm-forge');
+    if (fBtn && fKind && itemOwned && fLv < 5) {
+      fBtn.onclick = () => {
+        const fc = getForgeCost(sel.tier || 1, fLv);
+        if ((PROG.shards || 0) >= fc.shards && PROG.coins >= fc.coins) {
+          PROG.shards -= fc.shards;
+          PROG.coins -= fc.coins;
+          if (!PROG.forgeLevels || typeof PROG.forgeLevels !== 'object') PROG.forgeLevels = {};
+          PROG.forgeLevels[`${fKind}:${sel.id}`] = fLv + 1;
+          if (fLv + 1 >= 5) unlockAchievement('forge_max');
+          saveProg();
+          sfx.gong(); sfx.bladeClash(); haptic('heavy');
+          armorySwingAt = performance.now();
+          renderArmory();
+        }
+      };
+    }
+    armoryModal.querySelector('#a-camp').onclick = () => openCampaign();
     armoryModal.querySelector('#a-close').onclick = () => { closeAllModals(); if (match.inMenu) openMainMenu(); };
     // Keep selected item comfortably scrolled into view
     const selRow = armoryModal.querySelector('.item-row.selected');
@@ -14893,8 +15851,9 @@
       const previewEnch = armoryTab === 'enchants'
         ? (ENCHANT_CATALOG.find(e => e.id === armorySelId) || null)
         : getActiveEnchant(p1);
-      const sealGlow = (previewEnch && previewEnch.id !== 'none') ? previewEnch.col : el.glow;
-      const sealCore = (previewEnch && previewEnch.id !== 'none') ? '#ffffff' : el.core;
+      const relicSpec = armoryTab === 'relics' ? (ECLIPSE_RELICS.find(r => r.id === armorySelId) || null) : null;
+      const sealGlow = relicSpec ? relicSpec.col : ((previewEnch && previewEnch.id !== 'none') ? previewEnch.col : el.glow);
+      const sealCore = (relicSpec || (previewEnch && previewEnch.id !== 'none')) ? '#ffffff' : el.core;
       const floorY = ch * 0.84;
 
       // Bespoke Candlelit Dojo Weapons Forge Backdrop (Nano Banana armory_forge.webp!)
@@ -14928,8 +15887,8 @@
       g.beginPath(); g.moveTo(0, floorY); g.lineTo(cw, floorY); g.stroke();
 
       // Determine active preview weapon, gear, breathing & tap-to-swing flourish!
-      const prevWep = armoryTab === 'weapons'
-        ? (armorySelId === 'default' ? el.wType : (WEAPON_CATALOG.find(x => x.id === armorySelId)?.wType || el.wType))
+      const prevWep = (armoryTab === 'weapons' || armoryTab === 'relics')
+        ? (armorySelId === 'default' ? el.wType : (findWeaponById(armorySelId)?.wType || el.wType))
         : (armoryTab === 'scrolls' ? el.wType : getWeaponSpec(p1).wType);
       const prevGear = armoryTab === 'gear' ? armorySelId : PROG.equippedGear;
       const now = performance.now();
@@ -15060,7 +16019,7 @@
     };
 
     const VALID_ELS = new Set(EL_ORDER);
-    const VALID_WEPS = new Set(WEAPON_CATALOG.map(w => w.id));
+    const VALID_WEPS = new Set(WEAPON_CATALOG.concat(ECLIPSE_RELICS).map(w => w.id));
     const VALID_ENCHANTS = new Set(ENCHANT_CATALOG.map(e => e.id));
     const VALID_GEAR = new Set(GEAR_CATALOG.map(g => g.id));
     const VALID_BIOMES = new Set(WIFI_STAGES.map(s => s.id));
@@ -16657,8 +17616,8 @@
     const altPair = isAltPalettePair(e1.id, e2.id);
     const e2Alt = altPair && e2.alt ? e2.alt : null;
     const e2Glow = e2Alt ? e2Alt.glow : e2.glow;
-    const w1Name = (WEAPON_CATALOG.find(x => x.id === st.p1Lob.weapon) || WEAPON_CATALOG[0]).name;
-    const w2Name = (WEAPON_CATALOG.find(x => x.id === st.p2Lob.weapon) || WEAPON_CATALOG[0]).name;
+    const w1Name = (findWeaponById(st.p1Lob.weapon) || WEAPON_CATALOG[0]).name;
+    const w2Name = (findWeaponById(st.p2Lob.weapon) || WEAPON_CATALOG[0]).name;
     const en1Name = (ENCHANT_CATALOG.find(x => x.id === st.p1Lob.enchant) || ENCHANT_CATALOG[0]).name;
     const en2Name = (ENCHANT_CATALOG.find(x => x.id === st.p2Lob.enchant) || ENCHANT_CATALOG[0]).name;
     const g1Obj = GEAR_CATALOG.find(x => x.id === st.p1Lob.gear);
@@ -16711,7 +17670,7 @@
           <div class="wifi-row">
             <span class="wifi-row-lbl">WEAPON</span>
             <div class="wifi-chips">
-              ${WEAPON_CATALOG.map(w => `<button class="wchip ${mine.weapon === w.id ? 'on' : ''}" data-wwep="${w.id}">${w.ico}${w.name}</button>`).join('')}
+              ${WEAPON_CATALOG.concat(ECLIPSE_RELICS.filter(r => ownsRelic(r.id) || mine.weapon === r.id)).map(w => `<button class="wchip ${mine.weapon === w.id ? 'on' : ''}" data-wwep="${w.id}">${w.ico}${w.name}</button>`).join('')}
             </div>
           </div>
           <div class="wifi-row">
@@ -16805,6 +17764,29 @@
   document.getElementById('btn-pause').onclick = () => { unlockAudio(); togglePause(); };
   document.getElementById('btn-next-boss').onclick = () => {
     unlockAudio();
+    if (match.mode === 'endless') {
+      startTowerRun(match.endlessWave || Math.max(1, PROG.towerFloor || 1));
+      return;
+    }
+    if (match.mode === 'tournament') {
+      const nextT = (match.tournamentStage || 0) + 1;
+      if (nextT < 12) startTournamentStage(match.campaignStageIdx, nextT);
+      else openCampaign('tournament');
+      return;
+    }
+    if (match.mode === 'siege') {
+      openCampaign('siege');
+      return;
+    }
+    if (match.boss && match.boss.isEclipse) {
+      const nxt = match.campaignStageIdx + 1;
+      if (nxt < CAMPAIGN_STAGES.length && PROG.cleared.includes(nxt)) {
+        startCampaignStage(nxt, 5, false, true);
+      } else {
+        openCampaign('story');
+      }
+      return;
+    }
     if (match.boss && match.boss.isMinion && match.campaignBoutIdx < 5) {
       startCampaignStage(match.campaignStageIdx, match.campaignBoutIdx + 1);
     } else {
@@ -16819,11 +17801,23 @@
     unlockAudio();
     if (match.mode === 'wifi' && WIFI) { WIFI.requestRematch(); return; }
     if (match.mode === 'endless') {
-      match.endlessWave = 1;
-      startMatch(p1.el.id, EL_ORDER[0], {
-        id: 100, el: EL_ORDER[0], title: 'SHADOW WAVE 1', region: 'Shadow Tower', rank: 'Wave 1',
-        hpMult: 1.0, dmgMult: 0.95, defMult: 1.0, magicGain: 1.1, theme: 2, ai: AI_CFG.warrior
-      }, { mode: 'endless', mutator: null });
+      startTowerRun(Math.max(1, Math.min(100, PROG.towerCheckpoint || 1)));
+      return;
+    }
+    if (match.mode === 'survival') {
+      startSurvivalRun(match.campaignStageIdx >= 0 ? match.campaignStageIdx : 0);
+      return;
+    }
+    if (match.mode === 'tournament') {
+      startTournamentStage(match.campaignStageIdx >= 0 ? match.campaignStageIdx : 0, match.tournamentStage || 0);
+      return;
+    }
+    if (match.mode === 'contract') {
+      startContractMatch(match.campaignStageIdx >= 0 ? match.campaignStageIdx : 0, match.contractIdx || 0);
+      return;
+    }
+    if (match.mode === 'siege') {
+      startSiegeStage(match.campaignStageIdx >= 0 ? match.campaignStageIdx : 0);
       return;
     }
     startMatch(p1.el.id, p2.el.id, match.boss, { mode: match.mode, mutator: match.mutator, dailyTrial: match.dailyTrial });
