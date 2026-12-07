@@ -351,6 +351,13 @@
       background: radial-gradient(circle at 35% 30%, rgba(246,196,72,0.94), rgba(166,86,14,0.94));
       border-color: #fde9a8; color: #1b0c04;
     }
+    .b-power {
+      width: clamp(42px, 9.2vh, 52px); height: clamp(42px, 9.2vh, 52px);
+      background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--pw-col, #c084fc) 70%, #1d1424), rgba(20, 14, 26, 0.95));
+      border-color: var(--pw-col, #c084fc); color: #fff8eb;
+    }
+    .b-power.ready { opacity: 1; box-shadow: 0 0 14px color-mix(in srgb, var(--pw-col, #c084fc) 78%, transparent); }
+    .b-power.on-cd { opacity: 0.45; filter: grayscale(0.75); box-shadow: none; }
     .b-magic, .b-sub {
       width: clamp(62px, 14.8vh, 76px); height: clamp(62px, 14.8vh, 76px);
       background: radial-gradient(circle at 35% 30%, rgba(76, 66, 56, 0.84), rgba(30, 24, 20, 0.9));
@@ -375,6 +382,13 @@
       border-color: #fde047;
       box-shadow: 0 0 18px rgba(253, 224, 71, 0.85), inset 0 0 10px rgba(253, 224, 71, 0.35);
     }
+    .cbtn.chi-sealed {
+      border-color: #f472b6 !important;
+      filter: grayscale(0.65); opacity: 0.62 !important;
+      box-shadow: 0 0 14px rgba(244, 114, 182, 0.72) !important;
+      animation: chiPulse 0.7s ease-in-out infinite alternate;
+    }
+    @keyframes chiPulse { from { transform: scale(1); } to { transform: scale(0.95); } }
     .b-magic.swiping { transform: scale(1.08); opacity: 1; border-color: #fff6dc; }
     @keyframes orbPulse {
       from { transform: scale(1); opacity: 0.92; }
@@ -1100,8 +1114,53 @@
     .ecard.locked { opacity: 0.42; filter: grayscale(0.7); cursor: not-allowed; }
     .el-chip.exhausted { opacity: 0.48; border-color: rgba(248, 113, 113, 0.58); color: #fca5a5; }
     .tower-step-wrap { display: inline-flex; align-items: center; gap: 4px; }
+    .fmode-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 4px 0; }
+    .fmode-card {
+      position: relative; text-align: left; cursor: pointer;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 5px;
+      padding: 11px 12px; border-radius: 7px; color: #f6ead7;
+      background: linear-gradient(165deg, rgba(38, 28, 22, 0.94), rgba(16, 12, 10, 0.96));
+      border: 1.5px solid color-mix(in srgb, var(--fc, #f6c453) 48%, rgba(255,255,255,0.14));
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      transition: transform 0.1s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .fmode-card:hover { transform: translateY(-2px); border-color: var(--fc, #f6c453); box-shadow: 0 10px 24px rgba(0,0,0,0.6), 0 0 14px color-mix(in srgb, var(--fc, #f6c453) 35%, transparent); }
+    .fmode-card.locked-soft { opacity: 0.78; }
+    .fmc-badge {
+      align-self: flex-start; padding: 2px 7px; border-radius: 3px;
+      font-family: var(--font-head); font-size: 9px; font-weight: 900; letter-spacing: 0.08em;
+      background: color-mix(in srgb, var(--fc, #f6c453) 20%, rgba(12, 9, 7, 0.9));
+      border: 1px solid color-mix(in srgb, var(--fc, #f6c453) 65%, transparent); color: var(--fc, #f6c453);
+    }
+    .fmc-title { font-family: var(--font-head); font-size: 14px; font-weight: 900; letter-spacing: 0.06em; color: #fff6e4; }
+    .fmc-loc { font-size: 10.5px; font-weight: 800; color: var(--fc, #f6c453); }
+    .fmc-desc { font-size: 10.5px; color: #d9c8b0; line-height: 1.32; flex: 1; }
+    .fmc-foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding-top: 5px; border-top: 1px solid rgba(255, 224, 178, 0.12); font-size: 9.8px; font-weight: 800; color: #fde68a; }
+    .frealm-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin: 2px 0; }
+    .frealm-card { padding: 7px 5px; }
+    .frealm-card .ccrest { width: 22px; height: 22px; }
+    .fhub-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .fhub-el-strip { display: flex; align-items: center; gap: 5px; overflow-x: auto; max-width: 100%; padding-bottom: 2px; flex: 1; min-width: 0; }
+    @media (max-width: 600px) { .fmode-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
     @media (max-height: 480px) {
+      .fhub-modal, .fhub-setup { padding: 8px 11px; gap: 5px; max-height: 94vh; overflow-y: auto; }
+      .fhub-modal .panel-head, .fhub-setup .panel-head { gap: 6px; }
+      .fhub-modal .panel-head h1, .fhub-setup .panel-head h1 { font-size: 13px; }
+      .fhub-modal .panel-head p, .fhub-setup .panel-head p { font-size: 9.2px; }
+      .fmode-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 2px 0; }
+      .fmode-card { padding: 7px 7px; gap: 3px; }
+      .fmc-badge { font-size: 7.5px; padding: 1.5px 5px; }
+      .fmc-title { font-size: 11px; }
+      .fmc-loc { font-size: 8.8px; line-height: 1.15; }
+      .fmc-desc { font-size: 8.4px; line-height: 1.2; }
+      .fmc-foot { font-size: 8px; padding-top: 3px; }
+      .frealm-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+      .frealm-card { padding: 4px 3px; min-height: 0; }
+      .frealm-card .ccrest { width: 17px; height: 17px; }
+      .frealm-card .cname { font-size: 8.4px; }
+      .frealm-card .csub { font-size: 7.3px; }
+      .fhub-foot { gap: 6px; flex-wrap: nowrap; }
       .style-rank { top: 92px; left: 12px; padding: 2px 8px 2px 6px; }
       .style-rank .sr-grade { font-size: 15px; }
       .combo.c1 { top: 122px; left: 12px; }
@@ -1391,6 +1450,7 @@
 
       <div class="action-cluster" id="action-cluster">
         <div class="action-row shift-row">
+          <button class="cbtn b-power hidden" id="btn-power" title="Forbidden Power (E / R-Shift)"><span class="act-ico" id="power-ico"></span><span class="h" id="power-lbl">POWER</span></button>
           <button class="cbtn b-avatar hidden" id="btn-avatar" title="Avatar Element Shift (Q)">
             <span class="act-ico" style="color:#1b0c04"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span>
             <span class="h" style="color:#1b0c04">SHIFT</span>
@@ -1442,7 +1502,7 @@
         </button>
         <button class="mm-btn" id="mm-fight">
           <span class="mm-ico"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 29L28 8"/><path d="M29 29L8 8"/><path d="M10 22l4 4"/><path d="M26 22l-4 4"/></svg></span>
-          <div class="mm-txt"><b>FIGHT</b><small>Quick Duel, Daily Trial &amp; Tower</small></div>
+          <div class="mm-txt"><b>FIGHT</b><small>Quick Duel, Tourney, Survival &amp; Pagoda</small></div>
           <span class="arr"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="5,3 10,7 5,11"/></svg></span>
         </button>
         <button class="mm-btn wifi-accent" id="mm-wifi">
@@ -2712,6 +2772,15 @@
   window.__ES_VERIFY_CODE = isValidSandboxCode;
   window.__ES_GET_PACK_ID = () => (typeof PROG === 'object' && PROG ? PROG.gameId : '');
 
+  const FORBIDDEN_POWERS = [
+    { id: 'chrono_step', name: 'Chrono Step', short: 'CHRONO', cd: 14, col: '#c084fc', source: 'Shadow Pagoda Fl.25', desc: 'Slows time for 1.5s & shadow-blinks behind your opponent with brief invulnerability frames.', ico: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3.5 2"/></svg>` },
+    { id: 'kusari_hook', name: 'Kusari Hook', short: 'HOOK', cd: 12, col: '#f6c453', source: 'Tournament Champion', desc: 'Launches an unblockable steel shadow chain that yanks distant or downed foes into melee range and restands them.', ico: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 18L16 6"/><path d="M13 5h5v5"/><circle cx="5" cy="19" r="2"/></svg>` },
+    { id: 'seismic_pull', name: 'Seismic Slam', short: 'SLAM', cd: 13, col: '#6ee7b7', source: '10-Wave Ninja Survival', desc: 'Cleanses Chi-Block immediately and slams the earth to pull & launch grounded opponents.', ico: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v10M8 10l4 4 4-4"/><path d="M3 18h18M6 21h12"/></svg>` },
+    { id: 'astral_mirror', name: 'Astral Mirror', short: 'MIRROR', cd: 15, col: '#38bdf8', source: '6 Dark Contracts', desc: 'Projects a 3.5s astral barrier that reflects projectiles back at casters and restores full Poise.', ico: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12,3 20,8 20,16 12,21 4,16 4,8"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg>` },
+    { id: 'mirage_twin', name: 'Mirage Twin', short: 'MIRAGE', cd: 13, col: '#fbbf24', source: 'First Eclipse Boss', desc: 'Summons an attacking shadow twin to ambush your opponent while restoring +15% Chi.', ico: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="7" r="3"/><circle cx="16" cy="7" r="2.5"/><path d="M4 19v-2a4 4 0 0 1 4-4h2a4 4 0 0 1 4 4v2"/><path d="M15 13h2a3 3 0 0 1 3 3v3"/></svg>` },
+    { id: 'hollow_grasp', name: 'Hollow Grasp', short: 'GRASP', cd: 14, col: '#f472b6', source: '6 Act II Siege Seals', desc: 'Steals 25% of the enemy\'s Chi meter and inflicts Chi-Block for 4 seconds from across the arena.', ico: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3c4.5 3.5 6 7 6 10a6 6 0 1 1-12 0c0-3 1.5-6.5 6-10z"/><path d="M9 14l3-3 3 3"/></svg>` }
+  ];
+
   function loadSave() {
     const initialPackId = getOrInitPersistentPackId('');
     const def = {
@@ -2722,6 +2791,7 @@
       ownedWeapons: ['default'], equippedWeapon: 'default',
       ownedEnchants: ['none'], equippedEnchant: 'none',
       unlockedScrolls: [], forgeLevels: {},
+      unlockedPowers: [], equippedPower: '',
       playerName: 'SHADOW',
       storyIntroSeen: false, tutorialSeen: false, dojoLessonDone: false, avatarUnlocked: false,
       endlessBest: 0, towerFloor: 1, towerCheckpoint: 1, allySelected: '', armoryUnlockAll: false, sandboxUnlockAll: false, playerTag: 'smart',
@@ -2731,7 +2801,7 @@
       dailyStreak: 0, lastDailyDate: '', dailyChestDate: '', dailyChalsDate: '', dailyChals: [],
       dojoTrialsDone: [], wifiWins: 0, totalWins: 0,
       sandboxCodeVerified: false, sandboxCodeUsed: '',
-      v33Save: true, v34Save: true, v35Save: true, v38Save: true, v39Save: true, v313Save: true
+      v33Save: true, v34Save: true, v35Save: true, v38Save: true, v39Save: true, v313Save: true, v314Save: true
     };
     try {
       const raw = localStorage.getItem(SAVE_KEY) || localStorage.getItem('elemental_shadows_save_v1');
@@ -2751,6 +2821,21 @@
       const oldBest = typeof d.endlessBest === 'number' ? Math.max(0, Math.trunc(d.endlessBest)) : 0;
       const towerFloor = typeof d.towerFloor === 'number' ? Math.max(1, Math.min(101, Math.trunc(d.towerFloor))) : Math.min(101, Math.max(1, oldBest + 1));
       const towerCheckpoint = typeof d.towerCheckpoint === 'number' ? Math.max(1, Math.min(100, Math.trunc(d.towerCheckpoint))) : Math.max(1, Math.min(100, Math.floor(oldBest / 5) * 5 || 1));
+      const tourneyProgress = (d.tourneyProgress && typeof d.tourneyProgress === 'object') ? { ...d.tourneyProgress } : {};
+      const survivalCleared = Array.isArray(d.survivalCleared) ? d.survivalCleared : [];
+      const contractsCleared = Array.isArray(d.contractsCleared) ? d.contractsCleared : [];
+      const eclipseCleared = Array.isArray(d.eclipseCleared) ? d.eclipseCleared : [];
+      const siegeCleared = Array.isArray(d.siegeCleared) ? d.siegeCleared : [];
+      const validPowerIds = new Set(FORBIDDEN_POWERS.map(p => p.id));
+      const unlockedPowers = Array.isArray(d.unlockedPowers) ? d.unlockedPowers.filter(id => validPowerIds.has(id)) : [];
+      if ((towerFloor > 25 || oldBest >= 25) && !unlockedPowers.includes('chrono_step')) unlockedPowers.push('chrono_step');
+      if (Object.values(tourneyProgress).some(v => Number(v) >= 12) && !unlockedPowers.includes('kusari_hook')) unlockedPowers.push('kusari_hook');
+      if (survivalCleared.length > 0 && !unlockedPowers.includes('seismic_pull')) unlockedPowers.push('seismic_pull');
+      if (contractsCleared.length >= 6 && !unlockedPowers.includes('astral_mirror')) unlockedPowers.push('astral_mirror');
+      if (eclipseCleared.length > 0 && !unlockedPowers.includes('mirage_twin')) unlockedPowers.push('mirage_twin');
+      if (siegeCleared.length >= 6 && !unlockedPowers.includes('hollow_grasp')) unlockedPowers.push('hollow_grasp');
+      let equippedPower = (typeof d.equippedPower === 'string' && unlockedPowers.includes(d.equippedPower)) ? d.equippedPower : '';
+      if (!equippedPower && !d.v314Save && unlockedPowers.length > 0) equippedPower = unlockedPowers[0];
       return {
         gameId,
         coins: typeof d.coins === 'number' ? d.coins : 35,
@@ -2768,6 +2853,8 @@
         equippedEnchant: d.equippedEnchant || 'none',
         unlockedScrolls: Array.isArray(d.unlockedScrolls) ? d.unlockedScrolls : [],
         forgeLevels: (d.forgeLevels && typeof d.forgeLevels === 'object') ? { ...d.forgeLevels } : {},
+        unlockedPowers,
+        equippedPower,
         playerName: (typeof d.playerName === 'string' && d.playerName.trim()) ? d.playerName.trim().slice(0, 14).toUpperCase() : 'SHADOW',
         storyIntroSeen: Boolean(d.storyIntroSeen),
         tutorialSeen: Boolean(d.tutorialSeen),
@@ -2782,12 +2869,12 @@
         armoryUnlockAll,
         sandboxUnlockAll: false,
         playerTag: ['smart', 'always', 'minimal'].includes(d.playerTag) ? d.playerTag : 'smart',
-        tourneyProgress: (d.tourneyProgress && typeof d.tourneyProgress === 'object') ? { ...d.tourneyProgress } : {},
-        survivalCleared: Array.isArray(d.survivalCleared) ? d.survivalCleared : [],
-        contractsCleared: Array.isArray(d.contractsCleared) ? d.contractsCleared : [],
-        eclipseCleared: Array.isArray(d.eclipseCleared) ? d.eclipseCleared : [],
+        tourneyProgress,
+        survivalCleared,
+        contractsCleared,
+        eclipseCleared,
         eclipseWeapons: Array.isArray(d.eclipseWeapons) ? d.eclipseWeapons : [],
-        siegeCleared: Array.isArray(d.siegeCleared) ? d.siegeCleared : [],
+        siegeCleared,
         siegeUsedEls: Array.isArray(d.siegeUsedEls) ? d.siegeUsedEls : [],
         xp: typeof d.xp === 'number' ? d.xp : (cleared.length * 140),
         elMastery: (d.elMastery && typeof d.elMastery === 'object') ? { ...d.elMastery } : {},
@@ -2805,7 +2892,8 @@
         v35Save: true,
         v38Save: true,
         v39Save: true,
-        v313Save: true
+        v313Save: true,
+        v314Save: true
       };
     } catch { return def; }
   }
@@ -2861,7 +2949,8 @@
     { id: 'relic_all', name: 'Mythic Collector', desc: 'Collect all 14 Boss & Pagoda Relics.', reward: 180 },
     { id: 'siege_victor', name: 'True Avatar Unbound', desc: 'Break all 12 Act II Siege Seals using unique Elements.', reward: 160 },
     { id: 'forge_max', name: 'Master Blacksmith', desc: 'Temper any piece of gear or relic to Forge +5.', reward: 65 },
-    { id: 'mastery_10', name: 'Grandmaster Affinity', desc: 'Reach Mastery Lv.10 with any Element.', reward: 70 }
+    { id: 'mastery_10', name: 'Grandmaster Affinity', desc: 'Reach Mastery Lv.10 with any Element.', reward: 70 },
+    { id: 'powers_all', name: 'Forbidden Master', desc: 'Unlock all 6 Gameplay-Earned Forbidden Powers.', reward: 150 }
   ];
   function unlockAchievement(id) {
     if (!id || PROG.achievements.includes(id)) return null;
@@ -3138,10 +3227,11 @@
     const sIdx = Math.max(0, Math.min(CAMPAIGN_STAGES.length - 1, stageId || 0));
     const ci = Math.max(0, Math.min(2, cIdx || 0));
     const rule = CONTRACT_RULES[(sIdx * 3 + ci) % CONTRACT_RULES.length];
+    const scaleIdx = Math.max(sIdx, getUnlockedEconomyTier());
     return {
       key: `${sIdx}_${ci}`, stageId: sIdx, cIdx: ci, rule,
-      coins: Math.round((42 + ci * 16) * Math.pow(1.5, sIdx)),
-      shards: 6 + sIdx + ci * 2
+      coins: Math.round((88 + ci * 28) * Math.pow(1.5, scaleIdx)),
+      shards: 8 + sIdx + ci * 2
     };
   }
   function buildEclipseBossOpponent(stageId) {
@@ -3173,7 +3263,7 @@
     const wTier = Math.min(13, Math.max(1, sIdx + 1 + (ti >= 8 ? 1 : ti < 3 ? -1 : 0)));
     const gTier = Math.min(13, Math.max(1, sIdx + 1));
     return {
-      ...st, stageId: sIdx, el: elId, isMinion: false, isRealmBoss: ti === 11, isFinal: false, isFinalLegion: false,
+      ...st, stageId: sIdx, el: elId, arenaBiome: 'imperial_tournament', isMinion: false, isRealmBoss: ti === 11, isFinal: false, isFinalLegion: false,
       title: ti === 11 ? `${st.region.toUpperCase()} CHAMPION` : `${elObj.name.toUpperCase()} CONTENDER #${ti + 1}`,
       rank: `Tourney Stage ${ti + 1}/12`,
       weapon: (WEAPON_CATALOG.find(w => w.tier === wTier) || WEAPON_CATALOG[1]).id,
@@ -3195,20 +3285,21 @@
     const elObj = ELEMENTS[elId] || ELEMENTS.water;
     const realmFrac = sIdx / 12;
     const waveFrac = wi / 9;
-    const tier = Math.min(13, Math.max(1, sIdx + 1));
+    const ninjaWeapons = ['twin_sai', 'dual_katana', 'kusarigama', 'nunchaku', 'hook_swords', 'war_fans'];
+    const ninjaGears = ['tengu', 'kitsune', 'kasa', 'cloak'];
     return {
-      ...st, stageId: sIdx, el: elId, isMinion: false, isRealmBoss: wi === 9, isFinal: false, isFinalLegion: false,
-      title: wi === 9 ? `${st.region.toUpperCase()} APEX` : `PIT FIGHTER ${wi + 1}/10 · ${elObj.name.toUpperCase()}`,
-      rank: `Survival Wave ${wi + 1}/10`,
-      weapon: (WEAPON_CATALOG.find(w => w.tier === tier) || WEAPON_CATALOG[1]).id,
-      gear: (GEAR_CATALOG.find(g => g.tier === tier) || GEAR_CATALOG[1]).id,
+      ...st, stageId: sIdx, el: elId, isNinja: true, arenaBiome: 'moonlit_bamboo', isMinion: false, isRealmBoss: wi === 9, isFinal: false, isFinalLegion: false,
+      title: wi === 9 ? `${st.region.toUpperCase()} KAGE` : `SHADOW SHINOBI ${wi + 1}/10 · ${elObj.name.toUpperCase()}`,
+      rank: `Ninja Survival ${wi + 1}/10`,
+      weapon: ninjaWeapons[(sIdx + wi) % 6],
+      gear: ninjaGears[(sIdx + wi) % 4],
       hazardActive: wi >= 6, ruleId: wi === 9 ? st.ruleId : '', toWin: 1,
       hpMult: Number((0.86 + realmFrac * 1.9 + waveFrac * 0.8).toFixed(2)),
       dmgMult: Number((0.88 + realmFrac * 1.2 + waveFrac * 0.42).toFixed(2)),
       defMult: Number((0.98 + realmFrac * 0.6 + waveFrac * 0.24).toFixed(2)),
       magicGain: Number((1.0 + realmFrac * 0.5 + waveFrac * 0.25).toFixed(2)),
       theme: (sIdx + Math.floor(wi / 3)) % THEMES.length,
-      ai: { ...st.ai, agg: Math.min(0.94, 0.50 + waveFrac * 0.34 + realmFrac * 0.12), guard: Math.min(0.84, 0.36 + waveFrac * 0.36), kdPause: wi >= 7 ? 3 : 10 }
+      ai: { ...st.ai, agg: Math.min(0.95, 0.56 + waveFrac * 0.34 + realmFrac * 0.12), guard: Math.min(0.84, 0.36 + waveFrac * 0.36), evade: Math.min(0.86, 0.54 + waveFrac * 0.28), kdPause: wi >= 7 ? 3 : 8 }
     };
   }
   function buildContractOpponent(stageId, cIdx = 0) {
@@ -3220,7 +3311,7 @@
     const tier = Math.min(13, Math.max(1, sIdx + 1));
     const realmFrac = sIdx / 12;
     return {
-      ...st, stageId: sIdx, el: elId, isMinion: false, isRealmBoss: true, isFinal: false, isFinalLegion: false,
+      ...st, stageId: sIdx, el: elId, arenaBiome: 'crimson_shrine', isMinion: false, isRealmBoss: true, isFinal: false, isFinalLegion: false,
       title: `BOUNTY · ${c.rule.name}`,
       rank: `Dark Contract · Realm ${sIdx + 1}`,
       weapon: (WEAPON_CATALOG.find(w => w.tier === tier) || WEAPON_CATALOG[1]).id,
@@ -3234,6 +3325,12 @@
       ai: { ...st.ai, agg: Math.min(0.96, 0.62 + realmFrac * 0.25 + ci * 0.04), guard: Math.min(0.86, 0.48 + realmFrac * 0.3), parry: Math.min(0.55, 0.18 + realmFrac * 0.25), kdPause: 3 }
     };
   }
+  const PAGODA_BIOMES = [
+    'dew_shrine', 'blazing_dojo', 'gale_tailwind', 'glacier_floor',
+    'seismic_tremor', 'storm_spire', 'eclipse_sanctum', 'obsidian_caldera',
+    'ironclad_foundry', 'verdant_grove', 'mirage_dunes', 'astral_sanctum',
+    'imperial_tournament', 'moonlit_bamboo', 'crimson_shrine', 'avatar_convergence'
+  ];
   function buildTowerOpponent(floor = 1) {
     const fl = Math.max(1, Math.min(100, Math.round(Number(floor) || 1)));
     const isRoofBoss = fl === 100;
@@ -3251,8 +3348,9 @@
       : isGatekeeper ? `GATEKEEPER FL.${fl}`
       : isMini ? `PAGODA WARDEN FL.${fl}`
       : `PAGODA CHALLENGER FL.${fl}`;
+    const arenaBiome = isRoofBoss ? 'avatar_convergence' : PAGODA_BIOMES[Math.floor((fl - 1) / 5) % PAGODA_BIOMES.length];
     return {
-      id: 200 + fl, stageId: -1, el: baseEl, title,
+      id: 200 + fl, stageId: -1, el: baseEl, arenaBiome, title,
       region: 'Shadow Pagoda', rank: `Floor ${fl}/100`,
       isMinion: false, isRealmBoss: isRoofBoss || isChimera || isGatekeeper, isFinal: isRoofBoss,
       chimeraEls: chEls, ruleId, mutator: mut, hazardActive: isRoofBoss || isChimera || isGatekeeper,
@@ -3309,6 +3407,18 @@
     return WEAPON_CATALOG.find(x => x.id === id) || ECLIPSE_RELICS.find(x => x.id === id) || null;
   }
   function ownsRelic(id) { return Boolean(id && Array.isArray(PROG.eclipseWeapons) && PROG.eclipseWeapons.includes(id)); }
+  function ownsPower(id) { return Boolean(id && Array.isArray(PROG.unlockedPowers) && PROG.unlockedPowers.includes(id)); }
+  function unlockPower(id) {
+    const def = FORBIDDEN_POWERS.find(p => p.id === id);
+    if (!def) return null;
+    if (!Array.isArray(PROG.unlockedPowers)) PROG.unlockedPowers = [];
+    if (PROG.unlockedPowers.includes(id)) return null;
+    PROG.unlockedPowers.push(id);
+    if (!PROG.equippedPower) PROG.equippedPower = id;
+    if (PROG.unlockedPowers.length >= FORBIDDEN_POWERS.length) unlockAchievement('powers_all');
+    saveProg();
+    return def;
+  }
   function ownsWeapon(id) {
     if (ECLIPSE_RELICS.some(r => r.id === id)) return ownsRelic(id);
     return id === 'default' || isArmoryStoreUnlocked() || PROG.ownedWeapons.includes(id);
@@ -3622,11 +3732,11 @@
       multiHitsLeft: 0, multiHitCd: 0, lastClashMashF: -999, lastShiftF: -999,
       state: 'idle', sf: 0, inv: 0, armor: 0, stun: 0, guardFrame: -999, freezeRec: 0, avatarFlash: 0,
       move: null, moveId: null, hitDone: false, ms: 0, ma: 0, mr: 0, flash: 0, afterTimer: 0,
-      enlightUsed: false, rockReady: (elId === 'earth' || elId === 'metal') || (id === 'p1' && getUpgradeRank('body') >= 3), avengerF: 0, mirrorF: 0, desperate: false,
+      enlightUsed: false, rockReady: (elId === 'earth' || elId === 'metal') || (id === 'p1' && getUpgradeRank('body') >= 3), avengerF: 0, mirrorF: 0, astralMirrorF: 0, desperate: false,
       statuses: {},
       dir: { x: 0, y: 0 }, buf: [], held: new Set(), lastTapX: 0, lastTapF: -999, prevX: 0, dblTap: null,
       pose: null, pTail: 0.25, pTailV: 0, sash: 0.4, sashV: 0, lastX: id === 'p1' ? 405 : 875,
-      wTrail: [], kTrail: [], acroCd: 0, telegraphF: 0,
+      wTrail: [], kTrail: [], acroCd: 0, telegraphF: 0, powerCd: 0, powerFlash: 0,
       invisible: false, bossTimer: 0, avatarElIdx: 0, lastFrameAdv: '', lastMoveName: ''
     };
   }
@@ -3640,7 +3750,7 @@
     mode: 'duel', campaignStageIdx: -1, campaignBoutIdx: 0, boss: null, inMenu: true, endlessWave: 0,
     tournamentStage: 0, survivalWave: 0, survivalKeepHp: 0, contractIdx: 0, contractRule: null,
     tutorialStep: 0, tutorialDone: false,
-    wifiBiome: '', finishTarget: 'p2', wifiRematchP1: false, wifiRematchP2: false,
+    wifiBiome: '', duelBiome: '', finishTarget: 'p2', wifiRematchP1: false, wifiRematchP2: false,
     bendingTheft: 0, bendingStolen: false, theftWarn50: false, theftWarn80: false, theftBeamF: 0,
     round: 1, p1W: 0, p2W: 0, toWin: 2, timer: 99, tTick: 0, roundElapsed: 0, paused: false,
     lastSideOrder: 1, crossupTagF: 0,
@@ -3725,7 +3835,8 @@
     f.poise = f.maxPoise;
     f.octopusF = 0; f.octopusCd = 0; f.octopusGrabReady = false; f.octopusGrabCd = 0; f.octopusSwinging = false; f.airScooterF = 0; f.scooterHitCd = 0; f.fireJetF = 0; f.seismicWaveF = 0; f.gauntletsF = 0; f.frozenPrisonF = 0; f.irohBeamReady = false; f.stillF = 0; f.solarBuffF = 0; f.thunderBuffF = 0;
     f.dizzied = false; f.dizzyF = 0;
-    if (full) { f.phase2 = false; f.phase2Used = false; }
+    if (full) { f.phase2 = false; f.phase2Used = false; f.powerCd = 0; }
+    f.powerFlash = 0;
     f.state = 'idle'; f.sf = 0; f.inv = 0; f.armor = 0; f.stun = 0; f.freezeRec = 0; f.avatarFlash = 0;
     f.acroCd = 0; f.telegraphF = 0;
     f.move = null; f.moveId = null; f.hitDone = false; f.flash = 0; f.afterTimer = 0; f.guardWear = 0;
@@ -3734,7 +3845,7 @@
     f.disarmed = false; f.wallSplatted = false; f.chargingBend = false; f.bendChargeF = 0;
     f.multiHitsLeft = 0; f.multiHitCd = 0; f.lastClashMashF = -999; f.lastShiftF = -999;
     f.rockReady = (f.el.id === 'earth' || f.el.id === 'metal') || (match.mode !== 'wifi' && f.id === 'p1' && getEffectiveUpgradeRank('body') >= 3);
-    f.avengerF = 0; f.mirrorF = 0; f.desperate = false;
+    f.avengerF = 0; f.mirrorF = 0; f.astralMirrorF = 0; f.desperate = false;
     f.invisible = false; f.bossTimer = 0; f.lastFrameAdv = ''; f.lastMoveName = '';
     if (full) f.enlightUsed = false;
     f.statuses = {}; f.buf = []; f.held.clear(); f.dir = { x: 0, y: 0 }; f.prevX = 0; f.dblTap = null; f.wTrail = []; f.kTrail = [];
@@ -3872,6 +3983,7 @@
     match.contractIdx = opts.contractIdx ?? 0;
     match.contractRule = opts.contractRule || null;
     match.wifiBiome = opts.wifiBiome || '';
+    match.duelBiome = opts.duelBiome || '';
     match.wifiMode = opts.wifiMode || 'standard';
     match.finishTarget = 'p2';
     match.wifiRematchP1 = false; match.wifiRematchP2 = false;
@@ -3910,7 +4022,7 @@
     match.p1Dmg = 0; match.p2Dmg = 0; match.p1Parries = 0; match.p2Parries = 0;
     match.p1Blocked = false; match.p1QuickBends = 0; match.p1AirWins = false;
     match.p1WallSplats = 0; match.p1Clashes = 0; match.p2Clashes = 0; match.p1Reactions = 0; match.allyUsed = false;
-    lastE1 = ''; lastE2 = ''; lastSubKey = ''; lastWepIco = ''; lastBanKey = ''; lastJw = ''; lastPingTxt = ''; lastLocalMagEl = '';
+    lastE1 = ''; lastE2 = ''; lastSubKey = ''; lastWepIco = ''; lastBanKey = ''; lastJw = ''; lastPingTxt = ''; lastLocalMagEl = ''; lastPowKey = ''; lastBtnState = '';
     enterBattleUI();
     buildBackdrop();
     resetFighter(p1, true); resetFighter(p2, true);
@@ -3958,39 +4070,42 @@
     }
   }
 
-  function startTowerRun(startFloor = 1) {
+  function startTowerRun(startFloor = 1, heroElId = null) {
     const fl = Math.max(1, Math.min(100, Math.round(Number(startFloor) || 1)));
     const opp = buildTowerOpponent(fl);
-    const heroEl = (typeof sel1 === 'string' && isElUnlocked(sel1)) ? sel1 : getCampaignPlayerElId();
+    const heroEl = (typeof heroElId === 'string' && isElUnlocked(heroElId)) ? heroElId : ((typeof sel1 === 'string' && isElUnlocked(sel1)) ? sel1 : getCampaignPlayerElId());
     startMatch(heroEl, opp.el, opp, {
       mode: 'endless', endlessWave: fl, toWin: opp.toWin || 1, mutator: opp.mutator || null
     });
   }
 
-  function startTournamentStage(stageIdx, tIdx = 0) {
+  function startTournamentStage(stageIdx, tIdx = 0, heroElId = null) {
     const sIdx = Math.max(0, Math.min(CAMPAIGN_STAGES.length - 1, stageIdx || 0));
     const ti = Math.max(0, Math.min(11, tIdx || 0));
     const opp = buildTournamentOpponent(sIdx, ti);
-    startMatch(getCampaignPlayerElId(), opp.el, opp, {
+    const heroEl = (typeof heroElId === 'string' && isElUnlocked(heroElId)) ? heroElId : getCampaignPlayerElId();
+    startMatch(heroEl, opp.el, opp, {
       mode: 'tournament', campaignStageIdx: sIdx, tournamentStage: ti, toWin: opp.toWin || 2
     });
   }
 
-  function startSurvivalRun(stageIdx) {
+  function startSurvivalRun(stageIdx, heroElId = null) {
     const sIdx = Math.max(0, Math.min(CAMPAIGN_STAGES.length - 1, stageIdx || 0));
     const opp = buildSurvivalOpponent(sIdx, 0);
-    startMatch(getCampaignPlayerElId(), opp.el, opp, {
+    const heroEl = (typeof heroElId === 'string' && isElUnlocked(heroElId)) ? heroElId : getCampaignPlayerElId();
+    startMatch(heroEl, opp.el, opp, {
       mode: 'survival', campaignStageIdx: sIdx, survivalWave: 1, toWin: 1
     });
   }
 
-  function startContractMatch(stageIdx, cIdx = 0) {
+  function startContractMatch(stageIdx, cIdx = 0, heroElId = null) {
     const sIdx = Math.max(0, Math.min(CAMPAIGN_STAGES.length - 1, stageIdx || 0));
     const ci = Math.max(0, Math.min(2, cIdx || 0));
     const c = getContractForRealm(sIdx, ci);
     const opp = buildContractOpponent(sIdx, ci);
     const cMut = c.rule.id === 'volcanic_oath' ? { id: 'volcanic_oath', name: c.rule.name, desc: c.rule.desc, col: c.rule.col } : null;
-    startMatch(getCampaignPlayerElId(), opp.el, opp, {
+    const heroEl = (typeof heroElId === 'string' && isElUnlocked(heroElId)) ? heroElId : getCampaignPlayerElId();
+    startMatch(heroEl, opp.el, opp, {
       mode: 'contract', campaignStageIdx: sIdx, contractIdx: ci, contractRule: c.rule, mutator: cMut, toWin: 2
     });
   }
@@ -4012,8 +4127,8 @@
   }
 
   function beginRound() {
-    if ((match.mode === 'endless' || match.mode === 'survival') && match.boss && typeof match.boss.theme === 'number') {
-      themeIdx = match.boss.theme;
+    if ((match.mode === 'endless' || match.mode === 'survival') && match.boss) {
+      if (typeof match.boss.theme === 'number') themeIdx = match.boss.theme;
       buildBackdrop();
     }
     resetFighter(p1, false); resetFighter(p2, match.mode === 'endless' || match.mode === 'survival');
@@ -4039,6 +4154,12 @@
       }
     }
     bendingWaves = []; hazards = []; particles = []; ghosts = []; droppedWeapons = []; rockWalls = []; decoyClones = [];
+    if (match.mode === 'survival' && match.boss && match.boss.isNinja) {
+      p2.y = GROUND_Y - 220;
+      p2.vy = 2;
+      spawnDust(p2.x, GROUND_Y, 0, 12, '#94a3b8');
+      spawnSparks(p2.x, GROUND_Y - 120, '#6ee7b7', '#ffffff', 1.1);
+    }
     if (FX3D) FX3D.clearTransients();
     braziers = [
       { x: ARENA_L + 135, intact: true, hitFlash: 0 },
@@ -4065,9 +4186,9 @@
       const mSub = (match.mutator ? `${match.boss.title} · ${match.mutator.name}` : (match.boss ? match.boss.title : p2.el.fighter)) + bestNote;
       showBanner(`SHADOW PAGODA · FLOOR ${fl}/100${match.toWin > 1 ? ` · RD ${match.round}` : ''}`, mSub, match.mutator ? match.mutator.col : p2.el.glow, 52);
     } else if (match.mode === 'survival') {
-      showBanner(`SURVIVAL · WAVE ${match.survivalWave || 1}/10`, `VS ${match.boss ? match.boss.title : p2.el.fighter} · SHARED HP PIT`, p2.el.glow, 48);
+      showBanner(`NINJA SURVIVAL · WAVE ${match.survivalWave || 1}/10`, `VS ${match.boss ? match.boss.title : p2.el.fighter} · CHI-BLOCKING SHINOBI`, '#6ee7b7', 50);
     } else if (match.mode === 'tournament') {
-      showBanner(`TOURNEY STAGE ${(match.tournamentStage || 0) + 1}/12 · RD ${match.round}`, `${match.boss ? match.boss.title : p2.el.fighter} · STAT-SYNCED`, p2.el.glow, 50);
+      showBanner(`TOURNEY STAGE ${(match.tournamentStage || 0) + 1}/12 · RD ${match.round}`, `${match.boss ? match.boss.title : p2.el.fighter} · IMPERIAL ARENA · 2.2× COINS`, p2.el.glow, 50);
     } else if (match.mode === 'contract') {
       const cName = match.contractRule ? match.contractRule.name : 'DARK CONTRACT';
       showBanner(`${cName} · RD ${match.round}`, match.contractRule ? match.contractRule.desc : '', match.contractRule ? match.contractRule.col : '#fb7185', 56);
@@ -5132,7 +5253,8 @@
     else f.trailHp = f.hp;
     if (f.inv > 0) f.inv--; if (f.flash > 0) f.flash--; if (f.afterTimer > 0) f.afterTimer--; if (f.avatarFlash > 0) f.avatarFlash--;
     if (f.acroCd > 0) f.acroCd--; if (f.telegraphF > 0) f.telegraphF--;
-    if (f.avengerF > 0) f.avengerF--; if (f.mirrorF > 0) f.mirrorF--;
+    if (f.powerCd > 0) f.powerCd--; if (f.powerFlash > 0) f.powerFlash--;
+    if (f.avengerF > 0) f.avengerF--; if (f.mirrorF > 0) f.mirrorF--; if (f.astralMirrorF > 0) f.astralMirrorF--;
     if (f.rockArmorF > 0) f.rockArmorF--;
     if (f.gauntletsF > 0) f.gauntletsF--;
     if (f.scooterHitCd > 0) f.scooterHitCd--;
@@ -5290,6 +5412,10 @@
         if (isLocalFighter(f)) { triggerDenyShake(document.getElementById('btn-magic')); sfx.deny(); pushCallout('BENDING STOLEN!', '#ff4d6d', f.x, f.y - 190); }
         return false;
       }
+      if (f.statuses && f.statuses.chilock) {
+        if (isLocalFighter(f)) { triggerDenyShake(document.getElementById('btn-magic')); sfx.deny(); pushCallout('CHI BLOCKED!', '#f472b6', f.x, f.y - 190); }
+        return false;
+      }
       if (f.magic >= 100 && !p1CtrNoScroll) {
         f.magic = 0;
         const rAct = relDir(f, mb.dir);
@@ -5311,6 +5437,10 @@
     const triggerSubBend = () => {
       if (p1BendingSealed || p1CtrNoScroll) {
         if (isLocalFighter(f)) { triggerDenyShake(document.getElementById('btn-sub')); sfx.deny(); pushCallout(p1CtrNoScroll ? 'SCROLL SEALED!' : 'BENDING STOLEN!', '#fb7185', f.x, f.y - 190); }
+        return false;
+      }
+      if (f.statuses && f.statuses.chilock) {
+        if (isLocalFighter(f)) { triggerDenyShake(document.getElementById('btn-sub')); sfx.deny(); pushCallout('CHI BLOCKED!', '#f472b6', f.x, f.y - 190); }
         return false;
       }
       const cost = hasFighterScroll(f, f.el.id) ? 35 : 45;
@@ -6307,6 +6437,12 @@
     }
     if (m.elStatus) applyStatus(def, atk.el.status);
     if (m.rootF) applyStatus(def, 'rooted', m.rootF);
+    if (atk.id === 'p2' && match.boss && match.boss.isNinja && def.id === 'p1' && def.hp > 0 && !m.isChip) {
+      applyStatus(def, 'chilock', 210);
+      def.magic = Math.max(0, def.magic - 14);
+      spawnSparks(def.x, def.y - 98, '#f472b6', '#ffffff', 1.3);
+      pushCallout('CHI BLOCKED!', '#f472b6', def.x, def.y - 204);
+    }
     if (m.freezePrison) {
       def.frozenPrisonF = 132;
       def.vx = 0; def.vy = 0; def.state = 'hitstun'; def.stun = 18;
@@ -6640,8 +6776,16 @@
       setDir(p2, away, blockLow ? 1 : 0);
       return;
     }
+    const isNinja = Boolean(match.boss && match.boss.isNinja);
     const threatWave = bendingWaves.find(b => b.owner === 'p1' && !b.ult && Math.abs(b.x - p2.x) < 185);
     if (threatWave && aiCd <= 6) {
+      if (isNinja && Math.random() < 0.72) {
+        const doJump = Math.random() < 0.50;
+        setDir(p2, toP1, doJump ? -1 : 0);
+        if (!doJump) pressBtn(p2, 'evade');
+        aiCd = Math.max(4, cfg.react);
+        return;
+      }
       // Master Volt uses Iroh Lightning Redirection; Master Umbra Eclipse-Swaps behind projectiles; Master Terra raises Stone Wall!
       if (p2.el.id === 'lightning' && p2.magic >= 35 && Math.random() < (cfg.reflect || 0.35) + 0.25) {
         setDir(p2, toP1, 0); pressBtn(p2, 'magic'); aiCd = Math.max(4, cfg.react); return;
@@ -6662,6 +6806,12 @@
     }
 
     if (p1.state === 'attack' && p1.move && dist < (p1.move.wep ? 215 : 160) && p1.sf >= Math.max(1, cfg.react - 3) && aiCd <= 6) {
+      if (isNinja && Math.random() < 0.48) {
+        if (p1.move.h === 'low') { setDir(p2, toP1, -1); }
+        else { setDir(p2, toP1, 0); pressBtn(p2, 'evade'); }
+        aiCd = Math.max(4, cfg.react);
+        return;
+      }
       if (Math.random() < cfg.guard) {
         if (Math.random() < (cfg.parry || 0)) p2.guardFrame = simFrame;
         const blockLow = p1.move.h === 'low' && !p1.move.overhead;
@@ -6708,7 +6858,17 @@
       : (cfg.brutalWarrior ? Math.max(2, Math.round(cfg.react * 0.88)) : cfg.react);
     aiCd = baseCd + Math.floor(Math.random() * Math.max(2, Math.round(baseCd * (cfg.brutalBoss ? 0.32 : 0.52))));
 
-    // 4b) Element-Specific Archetype Tactics (Mizu Octopus/Heal, Zephyr Wall-Jump/Scooter, Terra Wall!)
+    // 4b) Element-Specific Archetype Tactics (Survival Ninja Acrobatics, Mizu Octopus/Heal, Zephyr Wall-Jump/Scooter, Terra Wall!)
+    if (match.boss && match.boss.isNinja) {
+      if ((p2.x < ARENA_L + 115 || p2.x > ARENA_R - 115) && Math.random() < 0.65) { setDir(p2, toP1, -1); return; }
+      if (dist > 155 && dist < 340 && decoyClones.length === 0 && (p2.acroCd || 0) <= 0 && Math.random() < 0.24) {
+        p2.acroCd = 180;
+        spawnDust(p2.x, p2.y - 24, 0, 12, '#cbd5e1');
+        spawnSparks(p2.x, p2.y - 84, '#e2e8f0', '#94a3b8', 1.1);
+        decoyClones.push({ owner: 'p2', el: p2.el, x: p2.x, facing: toP1, wType: getWeaponSpec(p2).wType, gear: p2.gear, f: 95, swung: false, swingF: 0 });
+        setDir(p2, away, 0); pressBtn(p2, 'evade'); return;
+      }
+    }
     if (p2.el.id === 'water') {
       if (p2.octopusGrabReady && dist < 215 && Math.random() < 0.80) { setDir(p2, toP1, 0); pressBtn(p2, 'weapon'); return; }
       if (p2.hp / p2.maxHp < 0.48 && dist > 235 && p2.magic >= 35 && Math.random() < 0.50) { setDir(p2, away, 0); pressBtn(p2, 'magic'); return; }
@@ -6784,7 +6944,7 @@
     }
 
     // 9) Mid-Range Violent Rushdown & Element Personality Footsies
-    if (p2.el.id === 'air' && dist > 140 && dist < 310 && Math.random() < sty.jump * 0.42) {
+    if ((p2.el.id === 'air' || (match.boss && match.boss.isNinja)) && dist > 135 && dist < 320 && Math.random() < ((match.boss && match.boss.isNinja) ? 0.34 : sty.jump * 0.42)) {
       setDir(p2, toP1, -1); return;
     }
     if (dist < p2.el.reach + 56) {
@@ -8152,16 +8312,18 @@
             pushCallout('OCTOPUS INTERCEPT!', '#7cf2ff', d.x, d.y - 192);
             continue;
           }
-          // Perfect Parry / Redirecting Stance DEFLECTS non-ultimate projectiles back at caster!
+          // Perfect Parry / Redirecting Stance / Astral Mirror DEFLECTS non-ultimate projectiles back at caster!
           const dRel = relDir(d);
-          const dParry = !b.ult && !b.deflected && (d.reflectStanceF > 0 || ((d.held.has('block') || dRel.back) && simFrame - d.guardFrame <= 10));
+          const dMirror = d.astralMirrorF > 0;
+          const dParry = !b.ult && !b.deflected && (dMirror || d.reflectStanceF > 0 || ((d.held.has('block') || dRel.back) && simFrame - d.guardFrame <= 10));
           if (dParry && Math.abs(b.vx) > 0) {
             b.owner = d.id; b.dir = d.facing; b.vx = d.facing * Math.max(16, Math.abs(b.vx) * 1.22);
-            b.deflected = true; b.f = Math.max(b.f, 24); d.reflectStanceF = 0; d.irohBeamReady = false;
+            b.deflected = true; b.f = Math.max(b.f, 24);
+            if (!dMirror) { d.reflectStanceF = 0; d.irohBeamReady = false; }
             if (d.id === 'p1') { match.p1Clashes++; addStyle(18, 'parry'); }
             sfx.guard(true); hitstop = 4; shake = Math.max(shake, 9 * settings.feedback);
-            spawnSparks(b.x, b.y, '#9cf4ff', '#ffffff', 1.6);
-            pushCallout('REDIRECTED!', '#9cf4ff', d.x, d.y - 188);
+            spawnSparks(b.x, b.y, dMirror ? '#38bdf8' : '#9cf4ff', '#ffffff', 1.6);
+            pushCallout(dMirror ? 'ASTRAL REFLECT!' : 'REDIRECTED!', dMirror ? '#38bdf8' : '#9cf4ff', d.x, d.y - 188);
             continue;
           }
           const isMultiHit = Boolean(b.multiHits && b.multiHits > 1);
@@ -8370,7 +8532,8 @@
         recordDailyProgress('tower', 1);
         if (clearedFloor >= 5) unlockAchievement('tower_5');
         if (clearedFloor >= 10) unlockAchievement('tower_10');
-        if (clearedFloor >= 25) unlockAchievement('tower_25');
+        let pChrono = null;
+        if (clearedFloor >= 25) { unlockAchievement('tower_25'); pChrono = unlockPower('chrono_step'); }
         if (clearedFloor >= 50) unlockAchievement('tower_50');
         if (clearedFloor >= 100) {
           unlockAchievement('tower_100');
@@ -8382,7 +8545,7 @@
         match.endlessWave = clearedFloor + 1;
         if (isBossFloor || clearedFloor >= 100) {
           match.screen = 'match_over'; match.winner = 'p1';
-          const cpNote = clearedFloor >= 100 ? ' · RELIC EARNED: SKY PAGODA CROWNBLADE!' : ` · CHECKPOINT FL.${PROG.towerCheckpoint} UNLOCKED!`;
+          const cpNote = (clearedFloor >= 100 ? ' · RELIC EARNED: SKY PAGODA CROWNBLADE!' : ` · CHECKPOINT FL.${PROG.towerCheckpoint} UNLOCKED!`) + (pChrono ? ` · POWER UNLOCKED: ${pChrono.name.toUpperCase()}!` : '');
           match.lastMatchCardHtml = buildMatchCardHtml({
             isWifi: false, isWin: true, reward: waveCoins, shards: shardGain, xpGain, elId: p1.el.id,
             armoryCue: hasAffordableArmoryItem()
@@ -8483,7 +8646,8 @@
       // Harmonized 1.5x Economy + Endgame Realm Modes & Shards
       const isCampaign = Boolean(match.boss && match.mode === 'campaign');
       const econStageId = (match.campaignStageIdx >= 0) ? match.campaignStageIdx : ((match.boss && match.boss.stageId >= 0) ? match.boss.stageId : getUnlockedEconomyTier());
-      const econScale = (isCampaign || ['tournament', 'survival', 'contract', 'siege'].includes(match.mode)) ? Math.pow(1.5, econStageId) : fightScale;
+      const scaleTier = ['tournament', 'survival', 'contract', 'siege'].includes(match.mode) ? Math.max(econStageId, getUnlockedEconomyTier()) : econStageId;
+      const econScale = (isCampaign || ['tournament', 'survival', 'contract', 'siege'].includes(match.mode)) ? Math.pow(1.5, scaleTier) : fightScale;
       const styleBonus = Math.round(({ D: 1, C: 2, B: 3, A: 5, S: 7, AVATAR: 10 }[match.styleRank] || 0) * econScale);
       const finisherBonus = match.eclipseFinished ? Math.round(6 * econScale) : 0;
       const skillBonus = Math.round((Math.min(4, Math.floor((match.maxComboP1 || 0) * 0.6)) + Math.min(4, (match.headHitsP1 || 0))) * econScale);
@@ -8522,10 +8686,12 @@
                 relicNote = ` · RELIC: ${dropRelic.name.toUpperCase()}!`;
               }
             }
+            const pMirage = unlockPower('mirage_twin');
+            const powNote = pMirage ? ` · POWER UNLOCKED: ${pMirage.name.toUpperCase()}!` : '';
             unlockAchievement('eclipse_1');
             if (PROG.eclipseCleared.length >= 13) unlockAchievement('eclipse_all');
             if ((PROG.eclipseWeapons || []).length >= 14) unlockAchievement('relic_all');
-            subTxt = `ECLIPSE ${stageObj.title.toUpperCase()} SLAIN · +${reward}C · +${shardsEarned}S${relicNote}`;
+            subTxt = `ECLIPSE ${stageObj.title.toUpperCase()} SLAIN · +${reward}C · +${shardsEarned}S${relicNote}${powNote}`;
           } else {
             reward = Math.max(1, Math.round(winPotential * 0.1));
             subTxt = `${match.p1W} — ${match.p2W} · +${reward}C (1/10) · FORGE GEAR TO +5 & TEST CLAN SETS!`;
@@ -8593,29 +8759,36 @@
         }
       } else if (match.mode === 'tournament') {
         const tBout = match.tournamentStage || 0;
-        const winPay = Math.round(winPotential * (0.95 + tBout * 0.08) + 12 * econScale);
+        const winPay = Math.round(winPotential * (2.2 + tBout * 0.08) + 20 * econScale);
         if (match.winner === 'p1') {
           reward = winPay;
           if (!PROG.tourneyProgress || typeof PROG.tourneyProgress !== 'object') PROG.tourneyProgress = {};
           PROG.tourneyProgress[econStageId] = Math.max(PROG.tourneyProgress[econStageId] || 0, tBout + 1);
-          shardsEarned = tBout === 11 ? (10 + econStageId * 2) : (2 + Math.floor(econStageId / 2));
+          shardsEarned = tBout === 11 ? (12 + econStageId * 2) : (3 + Math.floor(econStageId / 2));
           PROG.shards = (PROG.shards || 0) + shardsEarned;
-          if (tBout === 11) unlockAchievement('tourney_1');
-          subTxt = `${tBout === 11 ? 'TOURNEY CHAMPION!' : `TOURNEY STAGE ${tBout + 1}/12 CLEARED`} · +${reward}C · +${shardsEarned}S`;
+          let powNote = '';
+          if (tBout === 11) {
+            unlockAchievement('tourney_1');
+            const pHook = unlockPower('kusari_hook');
+            if (pHook) powNote = ` · POWER UNLOCKED: ${pHook.name.toUpperCase()}!`;
+          }
+          subTxt = `${tBout === 11 ? 'TOURNEY CHAMPION!' : `TOURNEY STAGE ${tBout + 1}/12 CLEARED`} · +${reward}C · +${shardsEarned}S${powNote}`;
         } else {
           reward = Math.max(1, Math.round(winPay * 0.1));
           subTxt = `TOURNEY STAGE ${tBout + 1}/12 LOST · +${reward}C (1/10)`;
         }
       } else if (match.mode === 'survival') {
-        const winPay = Math.round(winPotential * 1.9 + 25 * econScale);
+        const winPay = Math.round(winPotential * 2.5 + 36 * econScale);
         if (match.winner === 'p1') {
           reward = winPay;
           if (!Array.isArray(PROG.survivalCleared)) PROG.survivalCleared = [];
           if (!PROG.survivalCleared.includes(econStageId)) PROG.survivalCleared.push(econStageId);
-          shardsEarned = 8 + econStageId * 2;
+          shardsEarned = 10 + econStageId * 2;
           PROG.shards = (PROG.shards || 0) + shardsEarned;
           unlockAchievement('survival_10');
-          subTxt = `10-WAVE SURVIVAL CONQUERED · +${reward}C · +${shardsEarned}S!`;
+          const pSeis = unlockPower('seismic_pull');
+          const powNote = pSeis ? ` · POWER UNLOCKED: ${pSeis.name.toUpperCase()}!` : '';
+          subTxt = `10-WAVE NINJA SURVIVAL CONQUERED · +${reward}C · +${shardsEarned}S${powNote}`;
         } else {
           reward = Math.max(1, Math.round(winPay * ((match.survivalWave || 1) / 25)));
           subTxt = `FELL ON WAVE ${match.survivalWave || 1}/10 · +${reward}C`;
@@ -8623,14 +8796,19 @@
       } else if (match.mode === 'contract') {
         const cObj = getContractForRealm(econStageId, match.contractIdx || 0);
         if (match.winner === 'p1') {
-          reward = cObj.coins + Math.round(winPotential * 0.45);
+          reward = cObj.coins + Math.round(winPotential * 0.85);
           if (!Array.isArray(PROG.contractsCleared)) PROG.contractsCleared = [];
           const firstCtr = !PROG.contractsCleared.includes(cObj.key);
           if (firstCtr) PROG.contractsCleared.push(cObj.key);
           shardsEarned = firstCtr ? cObj.shards : Math.max(2, Math.floor(cObj.shards * 0.5));
           PROG.shards = (PROG.shards || 0) + shardsEarned;
-          if (PROG.contractsCleared.length >= 6) unlockAchievement('contract_6');
-          subTxt = `CONTRACT FULFILLED (${cObj.rule.name}) · +${reward}C · +${shardsEarned}S`;
+          let powNote = '';
+          if (PROG.contractsCleared.length >= 6) {
+            unlockAchievement('contract_6');
+            const pMirror = unlockPower('astral_mirror');
+            if (pMirror) powNote = ` · POWER UNLOCKED: ${pMirror.name.toUpperCase()}!`;
+          }
+          subTxt = `CONTRACT FULFILLED (${cObj.rule.name}) · +${reward}C · +${shardsEarned}S${powNote}`;
         } else {
           reward = Math.max(1, Math.round(cObj.coins * 0.1));
           subTxt = `CONTRACT FAILED · +${reward}C (1/10)`;
@@ -8645,8 +8823,13 @@
           if (!PROG.siegeUsedEls.includes(p1.el.id)) PROG.siegeUsedEls.push(p1.el.id);
           shardsEarned = 10 + econStageId;
           PROG.shards = (PROG.shards || 0) + shardsEarned;
+          let powNote = '';
+          if (PROG.siegeCleared.length >= 6) {
+            const pHollow = unlockPower('hollow_grasp');
+            if (pHollow) powNote = ` · POWER UNLOCKED: ${pHollow.name.toUpperCase()}!`;
+          }
           if (PROG.siegeCleared.length >= 12) unlockAchievement('siege_victor');
-          subTxt = `ACT II SEAL ${PROG.siegeCleared.length}/12 BROKEN · ${p1.el.name.toUpperCase()} EXHAUSTED · +${reward}C · +${shardsEarned}S`;
+          subTxt = `ACT II SEAL ${PROG.siegeCleared.length}/12 BROKEN · ${p1.el.name.toUpperCase()} EXHAUSTED · +${reward}C · +${shardsEarned}S${powNote}`;
         } else {
           reward = Math.max(1, Math.round(winPay * 0.1));
           subTxt = `ACT II SEAL HELD · ELEMENT PRESERVED · +${reward}C (1/10)`;
@@ -8794,6 +8977,9 @@
     foundry: 'assets/arena_ironclad_foundry.webp',
     grove: 'assets/arena_verdant_grove.webp',
     astral: 'assets/arena_astral_sanctum.webp',
+    imperialTournament: 'assets/arena_imperial_tournament.webp',
+    moonlitBamboo: 'assets/arena_moonlit_bamboo.webp',
+    crimsonShrine: 'assets/arena_crimson_shrine.webp',
     armoryForge: 'assets/armory_forge.webp',
     worldMap: 'assets/world_map.webp'
   };
@@ -8847,10 +9033,51 @@
     });
   }
 
+  let selectedDuelBiome = 'blazing_dojo';
+  const BIOME_LABELS = {
+    blazing_dojo: 'Blazing Dojo',
+    dew_shrine: 'Tidal Shrine',
+    eclipse_sanctum: 'Crimson Veranda',
+    ember_updraft: 'Fire Citadel',
+    gale_tailwind: 'Sky Monastery',
+    glacier_floor: 'Frozen Peak',
+    seismic_tremor: 'Iron Mountain',
+    storm_spire: 'Storm Spire',
+    obsidian_caldera: 'Obsidian Caldera',
+    ironclad_foundry: 'Ironclad Foundry',
+    verdant_grove: 'Verdant Grove',
+    mirage_dunes: 'Mirage Dunes',
+    astral_sanctum: 'Astral Sanctum',
+    imperial_tournament: 'Imperial Arena',
+    moonlit_bamboo: 'Bamboo Rooftops',
+    crimson_shrine: 'Blood-Moon Shrine',
+    avatar_convergence: 'Eclipse Throne'
+  };
+  function getBiomeDisplayName(id) { return BIOME_LABELS[id] || id; }
+  function getUnlockedDuelBiomes() {
+    const list = ['blazing_dojo', 'dew_shrine', 'eclipse_sanctum'];
+    (PROG.cleared || []).forEach(cid => {
+      const st = CAMPAIGN_STAGES[cid];
+      if (st && st.hazardId && cid < 12 && !list.includes(st.hazardId)) list.push(st.hazardId);
+    });
+    if ((PROG.cleared || []).some(id => id < 12)) {
+      ['imperial_tournament', 'moonlit_bamboo', 'crimson_shrine'].forEach(b => {
+        if (!list.includes(b)) list.push(b);
+      });
+    }
+    if (PROG.avatarUnlocked && !list.includes('avatar_convergence')) list.push('avatar_convergence');
+    return list;
+  }
+
   function getActiveBiome() {
     if (match.inMenu) return 'eclipse_sanctum';
     if (match.mode === 'wifi' && match.wifiBiome) return match.wifiBiome;
+    if (match.mode === 'tournament') return 'imperial_tournament';
+    if (match.mode === 'survival') return 'moonlit_bamboo';
+    if (match.mode === 'contract') return 'crimson_shrine';
+    if (match.boss && match.boss.arenaBiome) return match.boss.arenaBiome;
     if (match.boss && match.boss.hazardId) return match.boss.hazardId;
+    if (match.duelBiome) return match.duelBiome;
     return themeIdx === 0 ? 'blazing_dojo' : themeIdx === 1 ? 'dew_shrine' : 'eclipse_sanctum';
   }
   function getBiomeForElement(elId) {
@@ -8901,6 +9128,15 @@
     }
     if (biome === 'astral_sanctum') {
       return { img: artImg('astral'), flip: false, mist: 'rgba(252,222,240,0.18)', rim: 'rgba(249,168,212,0.48)', floorTint: 'rgba(20,8,20,0.46)', kind: 'spirit' };
+    }
+    if (biome === 'imperial_tournament') {
+      return { img: artImg('imperialTournament'), flip: false, mist: 'rgba(255,232,175,0.18)', rim: 'rgba(246,196,83,0.48)', floorTint: 'rgba(18,12,6,0.42)', kind: 'imperial' };
+    }
+    if (biome === 'moonlit_bamboo') {
+      return { img: artImg('moonlitBamboo'), flip: false, mist: 'rgba(198,236,255,0.20)', rim: 'rgba(110,231,183,0.48)', floorTint: 'rgba(8,14,20,0.46)', kind: 'bamboo' };
+    }
+    if (biome === 'crimson_shrine') {
+      return { img: artImg('crimsonShrine'), flip: false, mist: 'rgba(255,190,198,0.18)', rim: 'rgba(251,113,133,0.52)', floorTint: 'rgba(22,6,10,0.48)', kind: 'crimson' };
     }
     if (biome === 'avatar_convergence') {
       return { img: null, procedural: 'avatar_convergence', flip: false, mist: 'rgba(255,200,175,0.22)', rim: 'rgba(255,100,120,0.56)', floorTint: 'rgba(14,5,14,0.54)', kind: 'avatar_throne' };
@@ -9102,7 +9338,12 @@
       return { ...BASE, py: -56 + bob, px: 4, pr: 0.12 + velLean * 0.45, tr: 0.38, hr: -0.22, fh: -1.34, fk: 1.88, bh: -0.92, bk: 1.82, fs: -0.82, fe: -0.55, bs: 0.96, be: -0.62 };
     }
     if (f.state === 'grabbed') return { ...BASE, py: -72, pr: -0.9 + simFrame * 0.22, tr: -0.35, hr: 0.22, fs: -0.6, fe: -0.9, bs: 0.7, be: -0.8, fh: -0.5, fk: 0.85, bh: 0.35, bk: 0.75 };
+    const isNinjaFoe = f.id === 'p2' && Boolean(match.boss && match.boss.isNinja);
     if (f.state === 'idle') {
+      if (isNinjaFoe) {
+        const bob = Math.sin(sf * 0.14);
+        return { ...BASE, py: BASE.py + 9 + bob * 2.2, px: 5 + bob * 2.5, tr: BASE.tr + 0.16 + bob * 0.03, hr: (BASE.hr || 0) - 0.10, fs: BASE.fs - 0.14 + bob * 0.1, bs: BASE.bs + 0.14, fh: BASE.fh - 0.18, fk: BASE.fk + 0.22, bh: BASE.bh + 0.16, bk: BASE.bk + 0.18 };
+      }
       // Distinct martial arts idle rhythm for each of the 12 elements!
       if (eid === 'air') {
         const hop = Math.abs(Math.sin(sf * 0.17)) * 7.5;
@@ -9135,8 +9376,8 @@
     }
     if (f.state === 'walk_fwd') {
       const c = Math.sin(f.walkPh || 0), up = Math.abs(Math.cos(f.walkPh || 0));
-      const lowWalk = (eid === 'earth' || eid === 'lava' || eid === 'metal') ? 8 : (eid === 'shadow' || eid === 'sand') ? 7 : (eid === 'air' || eid === 'spirit') ? -6 : 0;
-      const leanAdd = (eid === 'fire' || eid === 'sand') ? 0.14 : eid === 'shadow' ? 0.16 : (eid === 'lightning' || eid === 'spirit') ? -0.1 : 0;
+      const lowWalk = isNinjaFoe ? 9 : ((eid === 'earth' || eid === 'lava' || eid === 'metal') ? 8 : (eid === 'shadow' || eid === 'sand') ? 7 : (eid === 'air' || eid === 'spirit') ? -6 : 0);
+      const leanAdd = isNinjaFoe ? 0.20 : ((eid === 'fire' || eid === 'sand') ? 0.14 : eid === 'shadow' ? 0.16 : (eid === 'lightning' || eid === 'spirit') ? -0.1 : 0);
       return { ...BASE, py: -83 + lowWalk + up * (eid === 'air' ? 8 : 4), tr: 0.28 + leanAdd + velLean, hr: -0.16, fh: -0.66 + c * 0.6, fk: 0.4 + Math.max(0, -c) * 0.7, bh: 0.5 - c * 0.6, bk: 0.4 + Math.max(0, c) * 0.7, fs: -1.05 - c * 0.3, fe: BASE.fe - c * 0.12, bs: 0.5 + c * 0.32 };
     }
     if (f.state === 'walk_back') {
@@ -13666,6 +13907,7 @@
     btnMag: document.getElementById('btn-magic'), magIcon: document.getElementById('magic-icon'),
     bendLbl: document.getElementById('bend-lbl'),
     btnSub: document.getElementById('btn-sub'), subIcon: document.getElementById('sub-icon'), subLbl: document.getElementById('sub-lbl'),
+    btnPower: document.getElementById('btn-power'), powerIco: document.getElementById('power-ico'), powerLbl: document.getElementById('power-lbl'),
     mutPill: document.getElementById('mutator-pill'), mutTitle: document.getElementById('mut-title'), mutDesc: document.getElementById('mut-desc'),
     styleRank: document.getElementById('style-rank'), srGrade: document.getElementById('sr-grade'), srLbl: document.getElementById('sr-lbl'),
     btnNextBoss: document.getElementById('btn-next-boss'),
@@ -13677,7 +13919,7 @@
     wifiPingPill: document.getElementById('wifi-ping-pill'),
     wifiPingVal: document.getElementById('wifi-ping-val')
   };
-  let lastE1 = '', lastE2 = '', lastJw = '', lastWepIco = '', lastSR = '', lastBendLbl = '', lastSubKey = '', lastMutKey = '', lastLocalMagEl = '', lastPingTxt = '', lastSiphonKey = '', lastRivalryKey = '';
+  let lastE1 = '', lastE2 = '', lastJw = '', lastWepIco = '', lastSR = '', lastBendLbl = '', lastSubKey = '', lastMutKey = '', lastLocalMagEl = '', lastPingTxt = '', lastSiphonKey = '', lastRivalryKey = '', lastPowKey = '';
   let lastB1 = '', lastB2 = '', lastC1 = -1, lastC2 = -1, lastTmr = '', lastBanKey = '';
   let lastH1 = '', lastHT1 = '', lastH2 = '', lastHT2 = '', lastM1 = '', lastM2 = '', lastP1 = '', lastP2 = '', lastBtnState = '';
   const FIST_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 11V7a1.5 1.5 0 0 1 3 0v3M10 10V6a1.5 1.5 0 0 1 3 0v4M13 10V7a1.5 1.5 0 0 1 3 0v3M16 11V9a1.5 1.5 0 0 1 3 0v5a6 6 0 0 1-6 6h-2a5 5 0 0 1-5-5v-3.5a1.5 1.5 0 0 1 3 0"/></svg>`;
@@ -13793,23 +14035,42 @@
       elRefs.p2MagW.classList.toggle('ex-ready', p2.magic >= 35 && p2.magic < 100);
     }
     const lfSealed = lf.id === 'p1' && Boolean(match.bendingStolen);
-    const lfUltRdy = !lfSealed && lf.magic >= 100, lfExRdy = !lfSealed && lf.magic >= 35 && !lfUltRdy;
+    const lfChiLocked = Boolean(lf.statuses && lf.statuses.chilock);
+    const lfUltRdy = !lfSealed && !lfChiLocked && lf.magic >= 100, lfExRdy = !lfSealed && !lfChiLocked && lf.magic >= 35 && !lfUltRdy;
     const subCost = gmMastered ? 35 : 45;
-    const lfSubRdy = !lfSealed && lf.magic >= subCost;
-    const btnStateKey = `${lfUltRdy?1:0}${lfExRdy?1:0}${lfSubRdy?1:0}${lfSealed?1:0}`;
+    const lfSubRdy = !lfSealed && !lfChiLocked && lf.magic >= subCost;
+    const btnStateKey = `${lfUltRdy?1:0}${lfExRdy?1:0}${lfSubRdy?1:0}${lfSealed?1:0}${lfChiLocked?1:0}`;
     if (btnStateKey !== lastBtnState) {
       lastBtnState = btnStateKey;
       elRefs.btnMag.classList.toggle('ready', lfUltRdy);
       elRefs.btnMag.classList.toggle('ex-ready', lfExRdy);
       elRefs.btnMag.classList.toggle('sealed', lfSealed);
+      elRefs.btnMag.classList.toggle('chi-sealed', lfChiLocked);
       if (elRefs.btnSub) {
         elRefs.btnSub.classList.toggle('sub-ready', lfSubRdy);
         elRefs.btnSub.classList.toggle('sealed', lfSealed);
+        elRefs.btnSub.classList.toggle('chi-sealed', lfChiLocked);
       }
       if (btnAvatar) btnAvatar.classList.toggle('sealed', lfSealed);
     }
 
-    const bl = lfSealed ? 'SEALED' : (lf.magic >= 100 ? 'ULTIMATE' : (lf.magic >= 35 ? (BEND_TRICKS[lf.el.id]?.fwd || 'BEND') : 'BEND'));
+    const eqPow = !isWifi && PROG.equippedPower && ownsPower(PROG.equippedPower) ? FORBIDDEN_POWERS.find(p => p.id === PROG.equippedPower) : null;
+    const powSec = eqPow ? Math.ceil((p1.powerCd || 0) / 60) : 0;
+    const powKey = eqPow ? `${eqPow.id}:${powSec}` : 'none';
+    if (elRefs.btnPower && powKey !== lastPowKey) {
+      lastPowKey = powKey;
+      elRefs.btnPower.classList.toggle('hidden', !eqPow);
+      if (eqPow) {
+        elRefs.btnPower.style.setProperty('--pw-col', eqPow.col);
+        elRefs.btnPower.classList.toggle('on-cd', powSec > 0);
+        elRefs.btnPower.classList.toggle('ready', powSec === 0);
+        elRefs.btnPower.title = `${eqPow.name} (${eqPow.cd}s CD) [E / R-Shift]`;
+        if (elRefs.powerIco) elRefs.powerIco.innerHTML = eqPow.ico;
+        if (elRefs.powerLbl) elRefs.powerLbl.textContent = powSec > 0 ? `${powSec}S` : eqPow.short;
+      }
+    }
+
+    const bl = lfSealed ? 'SEALED' : (lfChiLocked ? 'CHI BLOCKED' : (lf.magic >= 100 ? 'ULTIMATE' : (lf.magic >= 35 ? (BEND_TRICKS[lf.el.id]?.fwd || 'BEND') : 'BEND')));
     if (elRefs.bendLbl && bl !== lastBendLbl) { lastBendLbl = bl; elRefs.bendLbl.textContent = bl; }
     const po1 = Math.max(0, Math.min(1, p1.poise / (p1.maxPoise || 100))).toFixed(2);
     if (elRefs.p1Poise && po1 !== lastP1) { lastP1 = po1; elRefs.p1Poise.style.transform = `scaleX(${po1})`; elRefs.p1PoiseW.classList.toggle('low', p1.poise / (p1.maxPoise || 100) < 0.34); }
@@ -13940,7 +14201,7 @@
             elRefs.btnNextBoss.textContent = `CLIMB FLOOR ${match.endlessWave || 1}`;
           } else if (match.mode === 'tournament') {
             const nt = (match.tournamentStage || 0) + 1;
-            elRefs.btnNextBoss.textContent = nt < 12 ? `NEXT BOUT (${nt + 1}/12)` : 'WORLD MAP';
+            elRefs.btnNextBoss.textContent = nt < 12 ? `NEXT BOUT (${nt + 1}/12)` : 'FIGHT HUB';
           } else if (match.mode === 'siege') {
             elRefs.btnNextBoss.textContent = 'SIEGE MAP';
           } else if (isEclipseWin) {
@@ -14037,6 +14298,109 @@
     const relA = () => btnAvatar.classList.remove('pressed');
     btnAvatar.addEventListener('pointerup', relA); btnAvatar.addEventListener('pointercancel', relA);
   }
+  const btnPower = document.getElementById('btn-power');
+  function triggerForbiddenPower() {
+    if (match.inMenu || match.paused || match.screen !== 'fighting' || match.intro > 0 || match.finisherAnim || match.awakening || bladeClash) return false;
+    if (match.mode === 'wifi') return false;
+    const f = p1, foe = p2;
+    if (!f || !foe || f.hp <= 0 || foe.hp <= 0 || f.dizzied || f.frozenPrisonF > 0 || f.octopusSwinging) return false;
+    const powId = PROG.equippedPower;
+    if (!powId || !ownsPower(powId) || (f.powerCd || 0) > 0) return false;
+    const spec = FORBIDDEN_POWERS.find(p => p.id === powId);
+    if (!spec) return false;
+    f.powerCd = Math.round(spec.cd * 60);
+    f.powerFlash = 24;
+    const dir = foe.x >= f.x ? 1 : -1;
+    f.facing = dir;
+    if (powId === 'chrono_step') {
+      spawnDust(f.x, GROUND_Y, -dir, 10, spec.col);
+      spawnSparks(f.x, f.y - 98, spec.col, '#ffffff', 1.5);
+      const behindX = Math.max(ARENA_L + 42, Math.min(ARENA_R - 42, foe.x + foe.facing * 92));
+      f.x = behindX;
+      f.facing = foe.x >= f.x ? 1 : -1;
+      f.inv = Math.max(f.inv, 22);
+      f.afterTimer = 42;
+      slowMoFrames = Math.max(slowMoFrames, 54);
+      inkFlashF = Math.max(inkFlashF, 3);
+      sfx.whoosh(true); sfx.elemBend('spirit'); haptic('medium');
+      spawnSparks(f.x, f.y - 102, spec.col, '#ffffff', 2.0);
+      if (FX3D) FX3D.spawnFloorRing(f.x, spec.col, 210, 26);
+      pushCallout('CHRONO STEP!', spec.col, f.x, f.y - 208);
+    } else if (powId === 'kusari_hook') {
+      sfx.bladeClash(); sfx.whoosh(true); haptic('heavy');
+      for (let s = 1; s <= 5; s++) {
+        const cx = f.x + (foe.x - f.x) * (s / 6);
+        spawnSparks(cx, f.y - 96, spec.col, '#ffffff', 1.1);
+      }
+      if (foe.state !== 'ko' && foe.state !== 'grabbed') {
+        const destX = Math.max(ARENA_L + 44, Math.min(ARENA_R - 44, f.x + dir * 88));
+        foe.x = destX; foe.y = GROUND_Y; foe.vy = -4.2;
+        foe.state = 'hitstun'; foe.stun = 24; foe.sf = 0; foe.inv = 0;
+        foe.reflectStanceF = 0; foe.irohBeamReady = false;
+        resolveHit(f, foe, {
+          dmg: 38, chip: 0, hs: 26, bs: 0, stop: 4, kb: 1.5, ly: 0, kd: false,
+          crit: true, unblockable: true, noReflect: true, h: 'mid', mg: 6
+        }, foe.x, foe.y - 98, true);
+        if (FX3D) FX3D.spawnFloorRing(foe.x, spec.col, 195, 24);
+        pushCallout('KUSARI HOOK!', spec.col, foe.x, foe.y - 196);
+      }
+    } else if (powId === 'seismic_pull') {
+      if (f.statuses.chilock) delete f.statuses.chilock;
+      sfx.slam(); haptic('heavy'); shake = Math.max(shake, 18 * settings.feedback);
+      spawnDust(f.x, GROUND_Y, 0, 20, spec.col);
+      if (FX3D) { FX3D.spawnFloorRing(f.x, spec.col, 300, 32); FX3D.spawnBurst(f.x, GROUND_Y - 40, spec.col, 20, true); }
+      if (foe.inv <= 0 && foe.state !== 'ko' && foe.state !== 'grabbed' && Math.abs(foe.x - f.x) < 420 && foe.y >= GROUND_Y - 96) {
+        foe.x += (f.x + dir * 88 - foe.x) * 0.52;
+        resolveHit(f, foe, {
+          dmg: 52, chip: 14, hs: 28, bs: 14, stop: 5, kb: 4.5, ly: -12.6, kd: true,
+          crit: true, launcher: true, guardCrush: true, heavyHit: true, h: 'low', mg: 6
+        }, foe.x, GROUND_Y - 76, true);
+      }
+      pushCallout('SEISMIC SLAM!', spec.col, f.x, f.y - 208);
+    } else if (powId === 'astral_mirror') {
+      f.reflectStanceF = 210;
+      f.astralMirrorF = 210;
+      f.poise = f.maxPoise;
+      sfx.guard(true); sfx.gong(); haptic('medium');
+      spawnSparks(f.x, f.y - 102, spec.col, '#ffffff', 2.0);
+      if (FX3D) FX3D.spawnFloorRing(f.x, spec.col, 220, 26);
+      pushCallout('ASTRAL MIRROR · POISE FULL!', spec.col, f.x, f.y - 208);
+    } else if (powId === 'mirage_twin') {
+      if (!f.statuses.chilock && !match.bendingStolen) f.magic = Math.min(100, f.magic + 15);
+      f.afterTimer = 36;
+      const wSpec = getWeaponSpec(f);
+      decoyClones.push({
+        owner: f.id, el: f.el,
+        x: Math.max(ARENA_L + 32, Math.min(ARENA_R - 32, f.x - dir * 36)),
+        facing: dir, wType: wSpec.wType, gear: f.gear, f: 150, swung: false, swingF: 0
+      });
+      sfx.elemBend(f.el.id); haptic('medium');
+      spawnSparks(f.x - dir * 30, f.y - 95, spec.col, '#ffffff', 1.8);
+      if (FX3D) FX3D.spawnFloorRing(f.x, spec.col, 210, 24);
+      pushCallout('MIRAGE TWIN · +15 CHI!', spec.col, f.x, f.y - 208);
+    } else if (powId === 'hollow_grasp') {
+      const stolen = Math.max(6, Math.round((foe.magic || 0) * 0.25));
+      foe.magic = Math.max(0, (foe.magic || 0) - stolen);
+      if (!f.statuses.chilock && !match.bendingStolen) f.magic = Math.min(100, f.magic + stolen);
+      applyStatus(foe, 'chilock', 240);
+      sfx.subBend('spirit'); haptic('heavy');
+      spawnSparks(foe.x, foe.y - 100, spec.col, '#ffffff', 2.2);
+      if (FX3D) { FX3D.spawnFloorRing(foe.x, spec.col, 240, 28); FX3D.flashSky('#db2777', 0.28); }
+      if (foe.inv <= 0 && foe.state !== 'ko' && foe.state !== 'grabbed' && Math.abs(foe.x - f.x) < 480) {
+        resolveHit(f, foe, {
+          dmg: 42, chip: 12, hs: 24, bs: 10, stop: 4, kb: 6.5, ly: -5.5, kd: false,
+          crit: true, guardCrush: true, h: 'mid', mg: 0
+        }, foe.x, foe.y - 100, true);
+      }
+      pushCallout('HOLLOW GRASP · CHI STOLEN!', spec.col, foe.x, foe.y - 208);
+    }
+    return true;
+  }
+  if (btnPower) {
+    btnPower.addEventListener('pointerdown', e => { e.preventDefault(); unlockAudio(); btnPower.classList.add('pressed'); triggerForbiddenPower(); });
+    const relP = () => btnPower.classList.remove('pressed');
+    btnPower.addEventListener('pointerup', relP); btnPower.addEventListener('pointercancel', relP);
+  }
   const keys = new Set(); let sPtr = null, sOx = 0, sOy = 0, sDx = 0, sDy = 0, kDx = 0, kDy = 0, lastTouchVis = null;
   let lastNetDirX = 0, lastNetDirY = 0, lastNetTapX = 0, lastNetTapAt = 0;
   function getTrickPillText(dx, dy) {
@@ -14130,7 +14494,14 @@
     updateStickArrows(0, 0);
     if (bendDirPill) bendDirPill.classList.remove('show');
   }
-  function cycleTheme() { themeIdx = (themeIdx + 1) % THEMES.length; buildBackdrop(); }
+  function cycleTheme() {
+    const list = typeof getUnlockedDuelBiomes === 'function' ? getUnlockedDuelBiomes() : ['blazing_dojo', 'dew_shrine', 'eclipse_sanctum'];
+    const cur = list.indexOf(selectedDuelBiome);
+    selectedDuelBiome = list[(cur + 1 + list.length) % list.length];
+    themeIdx = selectedDuelBiome === 'dew_shrine' ? 1 : (selectedDuelBiome === 'eclipse_sanctum' ? 2 : 0);
+    if (!match.inMenu && (match.mode === 'duel' || match.mode === 'dojo')) match.duelBiome = selectedDuelBiome;
+    buildBackdrop();
+  }
   function toggleSfx() { settings.sfxOn = !settings.sfxOn; }
   function toggleBgm() { settings.musicOn = !settings.musicOn; }
 
@@ -14220,6 +14591,7 @@
     if (match.inMenu || match.paused || match.screen !== 'fighting') return;
     if (e.code === 'KeyT' && !e.repeat && match.mode !== 'wifi') { cycleTheme(); return; }
     if (e.code === 'KeyQ' && !e.repeat) { triggerAvatarShift(); return; }
+    if ((e.code === 'KeyE' || e.code === 'ShiftRight') && !e.repeat && match.mode !== 'wifi') { triggerForbiddenPower(); return; }
     if (e.code === 'KeyM' && !e.repeat) { toggleSfx(); return; }
     if (e.code === 'KeyN' && !e.repeat) { toggleBgm(); return; }
     if (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].includes(e.code)) e.preventDefault();
@@ -14440,6 +14812,7 @@
     stickBase.style.transform = `scale(${settings.scale})`;
     document.getElementById('action-cluster').style.transform = `scale(${settings.scale})`;
     if (btnAvatar) btnAvatar.classList.toggle('hidden', !canFighterAvatarShift(getLocalFighter()));
+    if (btnPower) btnPower.classList.toggle('hidden', match.mode === 'wifi' || !PROG.equippedPower || !ownsPower(PROG.equippedPower));
     syncTouchVis();
   }
 
@@ -14574,7 +14947,7 @@
         <div class="panel-head">
           <div>
             <h1>WARRIOR CHRONICLES · ${rk.name}</h1>
-            <p>${PROG.xp || 0} XP · ${PROG.shards || 0} Shards · ${unlockedCount}/${ACHIEVEMENTS.length} Ach · Pagoda: ${curFloor} · Relics: ${(PROG.eclipseWeapons||[]).length}/14</p>
+            <p>${PROG.xp || 0} XP · ${PROG.shards || 0} Shards · ${unlockedCount}/${ACHIEVEMENTS.length} Ach · Pagoda: ${curFloor} · Relics: ${(PROG.eclipseWeapons||[]).length}/14 · Powers: ${(PROG.unlockedPowers||[]).length}/6</p>
           </div>
           <button class="pill" id="ch-close">CLOSE</button>
         </div>
@@ -14614,7 +14987,8 @@
     document.getElementById('mm-story-sub').textContent = PROG.cleared.length === 0
       ? 'Begin The Hollow Avatar'
       : (elCount >= 12 && PROG.avatarUnlocked ? `Act II Siege ${(PROG.siegeCleared||[]).length}/12 · Eclipse ${(PROG.eclipseCleared||[]).length}/13` : `Continue · ${CAMPAIGN_STAGES[getNextStoryStageIdx()].rank}`);
-    const pagStr = PROG.cleared.includes(0) ? `PAGODA FL.${Math.min(100, PROG.towerFloor || 1)}/100 · ${PROG.shards || 0}S` : (PROG.shards ? `${PROG.shards} SHARDS` : '');
+    const powCount = (PROG.unlockedPowers || []).length;
+    const pagStr = PROG.cleared.includes(0) ? `PAGODA FL.${Math.min(100, PROG.towerFloor || 1)}/100 · ${PROG.shards || 0}S${powCount ? ` · ${powCount}/6 POW` : ''}` : (PROG.shards ? `${PROG.shards} SHARDS${powCount ? ` · ${powCount}/6 POW` : ''}` : (powCount ? `${powCount}/6 POWERS` : ''));
     document.getElementById('mm-avatar-badge').textContent = PROG.avatarUnlocked ? `AVATAR STATE · ${pagStr}` : pagStr;
     renderDailyBar();
     // Keep live ambient sparring behind menu
@@ -14870,7 +15244,7 @@
       } else {
         pauseModal.querySelector('#p-rst').onclick = () => {
           closeAllModals();
-          startMatch(p1.el.id, p2.el.id, match.boss, { mode: match.mode, mutator: match.mutator, dailyTrial: match.dailyTrial });
+          startMatch(p1.el.id, p2.el.id, match.boss, { mode: match.mode, mutator: match.mutator, dailyTrial: match.dailyTrial, duelBiome: match.duelBiome });
         };
         pauseModal.querySelector('#p-map').onclick = openCampaign;
         pauseModal.querySelector('#p-arm').onclick = openArmory;
@@ -14967,12 +15341,35 @@
     if ((PROG.towerFloor || 1) > 100 && !list.includes(100)) list.push(100);
     return list;
   }
-  function openRoster(mode = 'duel') {
+  let fightSubMode = 'quick';
+  let fightView = 'modes';
+  let fightRealmIdx = 0;
+  let fightTourneyBout = 0;
+  let fightContractIdx = 0;
+  function getFirstClearedRealmIdx() {
+    const s = CAMPAIGN_STAGES.find(st => st.id < 12 && (PROG.cleared || []).includes(st.id));
+    return s ? s.id : 0;
+  }
+  function isRealmStoryDefeated(realmId) {
+    return realmId >= 0 && realmId < 12 && (PROG.cleared || []).includes(realmId);
+  }
+  function openRoster(mode = 'duel', subMode = null) {
     closeAllModals(); match.paused = true; rosterMode = mode;
     sel1 = (mode === 'duel' && !isElUnlocked(p1.el.id)) ? getCampaignPlayerElId() : (ELEMENTS[p1.el.id] ? p1.el.id : 'water');
     sel2 = ELEMENTS[p2.el.id] ? p2.el.id : 'fire';
     towerStartFloor = Math.max(1, Math.min(100, PROG.towerCheckpoint || 1));
     picking = 'p1';
+    if (mode === 'dojo') {
+      fightView = 'setup';
+    } else if (subMode && ['quick', 'tournament', 'survival', 'contract', 'pagoda'].includes(subMode)) {
+      fightSubMode = subMode;
+      fightView = 'setup';
+    } else {
+      fightView = 'modes';
+    }
+    if (!isRealmStoryDefeated(fightRealmIdx)) fightRealmIdx = getFirstClearedRealmIdx();
+    if (fightRealmIdx >= 12) fightRealmIdx = 0;
+    fightTourneyBout = Math.min(11, getTourneyProgress(fightRealmIdx));
     rosterModal.classList.remove('hidden'); renderRoster();
   }
   function renderRoster() {
@@ -14984,114 +15381,378 @@
     if (!cps.includes(towerStartFloor)) towerStartFloor = cps[cps.length - 1];
     const cpIdx = cps.indexOf(towerStartFloor);
     const towerUnlocked = PROG.cleared.includes(0) || Boolean(PROG.avatarUnlocked);
+    const clearedRealms = (PROG.cleared || []).filter(id => id < 12).length;
+    const unlockedBiomes = typeof getUnlockedDuelBiomes === 'function' ? getUnlockedDuelBiomes() : ['blazing_dojo', 'dew_shrine', 'eclipse_sanctum'];
+    if (!unlockedBiomes.includes(selectedDuelBiome)) selectedDuelBiome = unlockedBiomes[0];
+    const arenaLabel = typeof getBiomeDisplayName === 'function' ? getBiomeDisplayName(selectedDuelBiome) : THEMES[themeIdx].label;
+
+    // Mode-First Fight Hub landing view (shown whenever Fight Mode is opened from menu)
+    if (rosterMode === 'duel' && fightView === 'modes') {
+      const tDoneStages = Object.values(PROG.tourneyProgress || {}).reduce((a, v) => a + (Number(v) || 0), 0);
+      const sDoneRealms = (PROG.survivalCleared || []).length;
+      const cDoneCount = (PROG.contractsCleared || []).length;
+      rosterModal.innerHTML = `
+        <section class="panel-modal fhub-modal">
+          <div class="panel-head">
+            <div>
+              <h1>FIGHT MODE · BATTLE HUB</h1>
+              <p>Choose a battle mode first — Tournament, Ninja Survival &amp; Dark Contracts unlock per Element after defeating its Grandmaster in Story.</p>
+            </div>
+            <div class="pill-row">
+              <span class="shard-badge">SHARDS · ${PROG.shards || 0}</span>
+              <span class="coin-badge">COINS · ${PROG.coins}</span>
+              <button class="pill" id="r-back">BACK</button>
+            </div>
+          </div>
+          <div class="fmode-grid">
+            <button class="fmode-card" data-fmode="quick" style="--fc:#58d4ff">
+              <span class="fmc-badge">OPEN NOW</span>
+              <div class="fmc-title">QUICK DUEL</div>
+              <div class="fmc-loc">All Unlocked Arenas · Daily ${dailyMut.name}</div>
+              <div class="fmc-desc">Classic 1v1 combat or Daily Trial (1.5× Coins). Pick any unlocked Element &amp; opponent.</div>
+              <div class="fmc-foot"><span>1.0×–1.5× Coins</span><span>Play Anytime →</span></div>
+            </button>
+            <button class="fmode-card" data-fmode="tournament" style="--fc:#f6c453">
+              <span class="fmc-badge">2.2× COINS + SHARDS</span>
+              <div class="fmc-title">TOURNAMENT</div>
+              <div class="fmc-loc">Imperial Championship Arena</div>
+              <div class="fmc-desc">12-stage bracket per defeated Story Element. Champion clear unlocks Forbidden Kusari Hook.</div>
+              <div class="fmc-foot"><span>${clearedRealms}/12 Story Unlocked</span><span>${tDoneStages}/144 Bouts →</span></div>
+            </button>
+            <button class="fmode-card" data-fmode="survival" style="--fc:#6ee7b7">
+              <span class="fmc-badge">2.5× COINS + SHARDS</span>
+              <div class="fmc-title">NINJA SURVIVAL</div>
+              <div class="fmc-loc">Moonlit Bamboo Rooftops</div>
+              <div class="fmc-desc">10 waves of acrobatic Chi-Blocking Shinobi (+18% HP/wave). First win unlocks Seismic Slam.</div>
+              <div class="fmc-foot"><span>${clearedRealms}/12 Story Unlocked</span><span>${sDoneRealms}/12 Realms →</span></div>
+            </button>
+            <button class="fmode-card" data-fmode="contract" style="--fc:#fb7185">
+              <span class="fmc-badge">2.8× COINS + SHARDS</span>
+              <div class="fmc-title">DARK CONTRACTS</div>
+              <div class="fmc-loc">Crimson Blood-Moon Shrine</div>
+              <div class="fmc-desc">3 high-stakes rules per defeated Element. Clearing 6 contracts unlocks Astral Mirror.</div>
+              <div class="fmc-foot"><span>${clearedRealms}/12 Story Unlocked</span><span>${cDoneCount}/36 Signed →</span></div>
+            </button>
+            <button class="fmode-card ${!towerUnlocked ? 'locked-soft' : ''}" data-fmode="pagoda" style="--fc:#c084fc">
+              <span class="fmc-badge">100 FLOORS</span>
+              <div class="fmc-title">SHADOW PAGODA</div>
+              <div class="fmc-loc">Rotating Spire Biomes</div>
+              <div class="fmc-desc">Climb 100 escalating floors with checkpoints every 5 floors. Fl.25 unlocks Chrono Step.</div>
+              <div class="fmc-foot"><span>Best Fl.${PROG.endlessBest || 0}/100</span><span>${towerUnlocked ? 'Enter Spire →' : 'Clear Realm 1 →'}</span></div>
+            </button>
+          </div>
+        </section>`;
+      rosterModal.querySelectorAll('[data-fmode]').forEach(b => b.onclick = () => {
+        fightSubMode = b.dataset.fmode;
+        fightView = 'setup';
+        if (!isRealmStoryDefeated(fightRealmIdx)) fightRealmIdx = getFirstClearedRealmIdx();
+        fightTourneyBout = Math.min(11, getTourneyProgress(fightRealmIdx));
+        sfx.bend();
+        renderRoster();
+      });
+      rosterModal.querySelector('#r-back').onclick = closeAllModals;
+      return;
+    }
+
+    // Mode-specific Element / Realm Setup view
+    const unlockedEls = EL_ORDER.filter(isElUnlocked);
+    if (!unlockedEls.includes(sel1)) sel1 = unlockedEls[0] || 'water';
+
+    if (rosterMode === 'dojo' || fightSubMode === 'quick') {
+      rosterModal.innerHTML = `
+        <section class="panel-modal">
+          <div class="panel-head">
+            <div style="display:flex;align-items:center;gap:10px">
+              ${rosterMode === 'duel' ? '<button class="pill" id="r-modes">← MODES</button>' : ''}
+              <div>
+                <h1>${rosterMode === 'dojo' ? 'DOJO TRAINING & ALLY SPARRING' : 'QUICK DUEL & DAILY TRIAL'}</h1>
+                <p>${rosterMode === 'dojo' ? 'All 12 Elements unlocked for practice & ally sparring.' : `Choose your Story-unlocked Element and any opponent. Daily Trial: ${dailyMut.name}`}</p>
+              </div>
+            </div>
+            <div class="pill-row">
+              <button class="pill ${picking==='p1'?'primary':''}" id="pk1">You: ${ELEMENTS[sel1].name}</button>
+              <button class="pill ${picking==='p2'?'primary':''}" id="pk2">Foe: ${ELEMENTS[sel2].name}${foeAlt ? `<span class="alt-clan-tag" style="color:${foeAlt.glow}">ALT · ${foeAlt.label.toUpperCase()}</span>` : ''}</button>
+            </div>
+          </div>
+          <div class="ecards">
+            ${EL_ORDER.map(id => {
+              const el = ELEMENTS[id];
+              const p1StoryLocked = rosterMode === 'duel' && picking === 'p1' && !isElUnlocked(id);
+              const showFoeAlt = sel2 === id && foeAlt && sel1 !== id;
+              const cPrim = showFoeAlt ? foeAlt.primary : el.primary;
+              const cGlow = showFoeAlt ? foeAlt.glow : el.glow;
+              const p2TagTxt = (sel2 === id && foeAlt) ? 'FOE·ALT' : 'FOE';
+              const p2TagStyle = (sel2 === id && foeAlt) ? `style="background:${foeAlt.glow};color:#0b1016"` : '';
+              return `<button class="ecard ${sel1===id?'sp1':''} ${sel2===id?'sp2':''} ${p1StoryLocked?'locked':''}" data-el="${id}" style="--cc:${cPrim};--cg:${cGlow}" ${p1StoryLocked?'disabled title="Conquer this Realm in Story Mode to unlock for Quick Duel"':''}>
+                <div class="ctags">${sel1===id?'<span class="ctag p1">YOU</span>':''}${sel2===id?`<span class="ctag p2" ${p2TagStyle}>${p2TagTxt}</span>`:''}</div>
+                <div class="ccrest">${el.svg}</div>
+                <div class="cname">${el.name.toUpperCase()}</div>
+                <div class="csub">${p1StoryLocked ? '<span style="color:#fca5a5">STORY LOCKED</span>' : `${el.archetype} · LV.${getElMasteryLevel(id)}`}</div>
+              </button>`;
+            }).join('')}
+          </div>
+          ${rosterMode === 'dojo' && freedAllies.length ? `
+            <div class="pill-row">
+              <span style="font-size:12px;color:var(--gold-light);font-weight:700">FREED ALLIES:</span>
+              ${freedAllies.map(a => `<button class="pill" data-ally="${a.el}">Spar ${a.title}</button>`).join('')}
+            </div>` : ''}
+          <div class="pill-row" style="justify-content:space-between">
+            <div class="pill-row">
+              ${rosterMode === 'duel'
+                ? `<button class="pill primary" id="r-daily" style="border-color:${dailyMut.col};color:#fff6dc">DAILY TRIAL: ${dailyMut.name} (1.5× COINS)</button>`
+                : `<button class="pill primary" id="r-tut">${PROG.dojoLessonDone ? 'REPLAY DOJO LESSON' : 'GUIDED LESSON (+40 COINS)'}</button>`}
+              <button class="pill" id="r-theme">Arena (${unlockedBiomes.indexOf(selectedDuelBiome) + 1}/${unlockedBiomes.length}): ${arenaLabel}</button>
+            </div>
+            <div class="pill-row">
+              <button class="pill" id="r-back">CLOSE</button>
+              <button class="pill primary" id="r-go">${rosterMode === 'dojo' ? 'ENTER DOJO' : 'FIGHT'}</button>
+            </div>
+          </div>
+        </section>`;
+      const rModes = rosterModal.querySelector('#r-modes');
+      if (rModes) rModes.onclick = () => { fightView = 'modes'; sfx.bend(); renderRoster(); };
+      rosterModal.querySelector('#pk1').onclick = () => { picking = 'p1'; renderRoster(); };
+      rosterModal.querySelector('#pk2').onclick = () => { picking = 'p2'; renderRoster(); };
+      rosterModal.querySelectorAll('[data-el]').forEach(b => b.onclick = () => {
+        if (picking === 'p1') {
+          if (rosterMode === 'duel' && !isElUnlocked(b.dataset.el)) return;
+          sel1 = b.dataset.el; picking = 'p2';
+        } else sel2 = b.dataset.el;
+        renderRoster();
+      });
+      rosterModal.querySelectorAll('[data-ally]').forEach(b => b.onclick = () => {
+        closeAllModals(); startMatch(sel1, b.dataset.ally, null, { mode: 'dojo', duelBiome: selectedDuelBiome });
+      });
+      rosterModal.querySelector('#r-theme').onclick = () => { cycleTheme(); renderRoster(); };
+      const rTut = rosterModal.querySelector('#r-tut');
+      if (rTut) rTut.onclick = () => { closeAllModals(); startMatch(sel1, 'water', null, { mode: 'tutorial' }); };
+      const rDaily = rosterModal.querySelector('#r-daily');
+      if (rDaily) rDaily.onclick = () => {
+        closeAllModals();
+        const dayIdx = new Date().getDate() % EL_ORDER.length;
+        const dailyFoe = EL_ORDER[dayIdx] === sel1 ? EL_ORDER[(dayIdx + 1) % EL_ORDER.length] : EL_ORDER[dayIdx];
+        startMatch(sel1, dailyFoe, null, { mode: 'duel', mutator: dailyMut, dailyTrial: true, duelBiome: selectedDuelBiome });
+      };
+      rosterModal.querySelector('#r-back').onclick = closeAllModals;
+      rosterModal.querySelector('#r-go').onclick = () => { closeAllModals(); startMatch(sel1, sel2, null, { mode: rosterMode, duelBiome: selectedDuelBiome }); };
+      return;
+    }
+
+    if (fightSubMode === 'pagoda') {
+      rosterModal.innerHTML = `
+        <section class="panel-modal">
+          <div class="panel-head">
+            <div style="display:flex;align-items:center;gap:10px">
+              <button class="pill" id="r-modes">← MODES</button>
+              <div>
+                <h1>SHADOW PAGODA · 100-FLOOR SPIRE</h1>
+                <p>Select your Story-unlocked Fighter Element &amp; checkpoint floor. Spire arenas rotate every 5 floors; Floor 25 unlocks Chrono Step.</p>
+              </div>
+            </div>
+            <div class="pill-row">
+              <span class="coin-badge">BEST FL ${PROG.endlessBest || 0}/100</span>
+            </div>
+          </div>
+          <div class="ecards">
+            ${EL_ORDER.map(id => {
+              const el = ELEMENTS[id];
+              const locked = !isElUnlocked(id);
+              return `<button class="ecard ${sel1===id?'sp1':''} ${locked?'locked':''}" data-el="${id}" style="--cc:${el.primary};--cg:${el.glow}" ${locked?'disabled':''}>
+                <div class="ctags">${sel1===id?'<span class="ctag p1">YOU</span>':''}</div>
+                <div class="ccrest">${el.svg}</div>
+                <div class="cname">${el.name.toUpperCase()}</div>
+                <div class="csub">${locked ? '<span style="color:#fca5a5">STORY LOCKED</span>' : `${el.archetype} · LV.${getElMasteryLevel(id)}`}</div>
+              </button>`;
+            }).join('')}
+          </div>
+          <div class="pill-row" style="justify-content:space-between">
+            <div class="pill-row">
+              <span class="tower-step-wrap">
+                ${towerUnlocked && cps.length > 1 ? `<button class="pill" id="r-tw-prev" ${cpIdx <= 0 ? 'disabled' : ''}>◀</button>` : ''}
+                <span class="coin-badge" style="border-color:#c084fc;color:#e9d5ff">CHECKPOINT · FLOOR ${towerStartFloor}/100</span>
+                ${towerUnlocked && cps.length > 1 ? `<button class="pill" id="r-tw-next" ${cpIdx >= cps.length - 1 ? 'disabled' : ''}>▶</button>` : ''}
+              </span>
+              ${!towerUnlocked ? `<button class="pill" id="r-to-story">CLEAR REALM 1 IN STORY →</button>` : ''}
+            </div>
+            <div class="pill-row">
+              <button class="pill" id="r-back">CLOSE</button>
+              <button class="pill primary" id="r-go" ${!towerUnlocked ? 'disabled' : ''}>${towerUnlocked ? `CLIMB FROM FL ${towerStartFloor}` : 'CLEAR REALM 1'}</button>
+            </div>
+          </div>
+        </section>`;
+      rosterModal.querySelector('#r-modes').onclick = () => { fightView = 'modes'; sfx.bend(); renderRoster(); };
+      rosterModal.querySelectorAll('[data-el]').forEach(b => b.onclick = () => {
+        if (isElUnlocked(b.dataset.el)) { sel1 = b.dataset.el; sfx.elemBend(sel1); renderRoster(); }
+      });
+      const rTwPrev = rosterModal.querySelector('#r-tw-prev');
+      if (rTwPrev) rTwPrev.onclick = () => { if (cpIdx > 0) { towerStartFloor = cps[cpIdx - 1]; sfx.bend(); renderRoster(); } };
+      const rTwNext = rosterModal.querySelector('#r-tw-next');
+      if (rTwNext) rTwNext.onclick = () => { if (cpIdx < cps.length - 1) { towerStartFloor = cps[cpIdx + 1]; sfx.bend(); renderRoster(); } };
+      const rStory = rosterModal.querySelector('#r-to-story');
+      if (rStory) rStory.onclick = () => openCampaign('story');
+      rosterModal.querySelector('#r-back').onclick = closeAllModals;
+      rosterModal.querySelector('#r-go').onclick = () => {
+        if (!towerUnlocked) return;
+        closeAllModals();
+        startTowerRun(towerStartFloor, sel1);
+      };
+      return;
+    }
+
+    // Story-Defeat Gated Modes: Tournament / Ninja Survival / Dark Contracts
+    const st = CAMPAIGN_STAGES[fightRealmIdx] || CAMPAIGN_STAGES[0];
+    const realmDefeated = isRealmStoryDefeated(st.id);
+    const tProg = getTourneyProgress(st.id);
+    const maxTourneyBout = realmDefeated ? Math.min(11, tProg) : 0;
+    if (fightTourneyBout < 0 || fightTourneyBout > maxTourneyBout) fightTourneyBout = maxTourneyBout;
+    const sCleared = (PROG.survivalCleared || []).includes(st.id);
+
+    const modeMeta = fightSubMode === 'tournament'
+      ? { title: 'ELEMENT TOURNAMENT · 12-STAGE BRACKET', loc: 'Imperial Championship Arena', mult: '2.2× Coins + Shards', accent: '#f6c453' }
+      : fightSubMode === 'survival'
+      ? { title: 'NINJA SURVIVAL · ACROBATIC CHI-BLOCKERS', loc: 'Moonlit Bamboo Rooftops', mult: '2.5× Coins + Shards', accent: '#6ee7b7' }
+      : { title: 'DARK CONTRACTS · HIGH-RISK BOUNTIES', loc: 'Crimson Blood-Moon Shrine', mult: '2.8× Coins + Shards', accent: '#fb7185' };
+
+    let rightPanelHtml = '';
+    let goBtnLabel = 'START';
+    if (!realmDefeated) {
+      goBtnLabel = 'DEFEAT IN STORY FIRST';
+      rightPanelHtml = `
+        <div class="gauntlet-box" style="border-color:rgba(251,113,133,0.45)">
+          <div class="g-meta"><b style="color:#fca5a5">${escapeHtml(st.title.toUpperCase())} · STORY LOCKED</b><span>REALM ${st.id + 1}/12</span></div>
+          <p style="font-size:11.5px;color:#e6d9c5;line-height:1.45;margin:4px 0 8px">Defeat <b>${escapeHtml(st.title)}</b> in Story Mode first to unlock their ${fightSubMode === 'tournament' ? 'Tournament Ladder' : fightSubMode === 'survival' ? 'Ninja Survival Pit' : 'Dark Contracts'} and claim ${modeMeta.mult}.</p>
+          <button class="pill primary" id="r-to-story">OPEN STORY WORLD MAP →</button>
+        </div>`;
+    } else if (fightSubMode === 'tournament') {
+      const tOpp = buildTournamentOpponent(st.id, fightTourneyBout);
+      const tWep = findWeaponById(tOpp.weapon);
+      const rwShards = fightTourneyBout === 11 ? (12 + st.id * 2) : (3 + Math.floor(st.id / 2));
+      const tPipsHtml = Array.from({ length: 12 }, (_, ti) => {
+        const done = ti < tProg;
+        const locked = ti > maxTourneyBout;
+        const isCur = ti === fightTourneyBout;
+        return `<button class="gpip ${ti===11?'boss':''} ${done?'done':''} ${isCur?'cur':''} ${locked?'locked':''}" data-tbout="${ti}" ${locked?'disabled':''}>${ti===11?'FIN':ti+1}</button>`;
+      }).join('');
+      goBtnLabel = `FIGHT STAGE ${fightTourneyBout + 1}/12`;
+      rightPanelHtml = `
+        <div class="gauntlet-box">
+          <div class="g-meta" style="margin-bottom:4px"><span><b>${escapeHtml(tOpp.title)}</b> · ${escapeHtml(tWep ? tWep.name : 'Katana')}</span><span>+${rwShards} Shards · 2.2× Coins</span></div>
+          <div class="gauntlet-row" style="grid-template-columns:repeat(6,1fr)">${tPipsHtml}</div>
+        </div>`;
+    } else if (fightSubMode === 'survival') {
+      goBtnLabel = sCleared ? 'REPLAY 10-WAVE SURVIVAL' : 'ENTER 10-WAVE SURVIVAL';
+      rightPanelHtml = `
+        <div class="gauntlet-box" style="border-color:rgba(110,231,183,0.45)">
+          <div class="g-meta" style="margin-bottom:4px">
+            <span style="color:#6ee7b7;font-weight:800">SHINOBI AMBUSH · 10 WAVES (${sCleared ? 'CLEARED' : 'OPEN'})</span>
+            <span>+${10 + st.id * 2} Shards · 2.5× Coins</span>
+          </div>
+          <div style="font-size:11px;color:#e6d9c5;line-height:1.45">Acrobatic Ninjas vault over attacks &amp; strike Chi points — unblocked hits inflict <b>CHI BLOCKED</b> (seals Bending &amp; Sub-Art for 3.5s). Block/Parry or equip Seismic Slam!</div>
+        </div>`;
+    } else {
+      const ctrHtml = [0, 1, 2].map(ci => {
+        const c = getContractForRealm(st.id, ci);
+        const done = (PROG.contractsCleared || []).includes(c.key);
+        return `<button class="ctr-row ${fightContractIdx === ci ? 'active' : ''}" data-rctr="${ci}">
+          <span class="ctr-head"><b style="color:${c.rule.col}">${escapeHtml(c.rule.name)}</b><small>${done ? '✓ CLEARED' : `+${c.shards}S · +${c.coins}C`}</small></span>
+          <span class="ctr-desc">${escapeHtml(c.rule.desc)}</span>
+        </button>`;
+      }).join('');
+      goBtnLabel = `SIGN CONTRACT ${fightContractIdx + 1}/3`;
+      rightPanelHtml = `<div class="ctr-list">${ctrHtml}</div>`;
+    }
+
     rosterModal.innerHTML = `
-      <section class="panel-modal">
+      <section class="panel-modal fhub-setup" style="--accent:${modeMeta.accent}">
         <div class="panel-head">
-          <div>
-            <h1>${rosterMode === 'dojo' ? 'DOJO TRAINING & ALLY SPARRING' : 'QUICK DUEL, DAILY TRIAL & 100-FLOOR PAGODA'}</h1>
-            <p>${rosterMode === 'dojo' ? 'All 12 Elements unlocked for practice & ally sparring.' : `Your Fighter uses Story-unlocked Elements (Foe open!). Daily Trial: ${dailyMut.name}`}</p>
+          <div style="display:flex;align-items:center;gap:10px">
+            <button class="pill" id="r-modes">← MODES</button>
+            <div>
+              <h1>${modeMeta.title}</h1>
+              <p>Arena: <b>${modeMeta.loc}</b> · Reward: <b style="color:${modeMeta.accent}">${modeMeta.mult}</b> · Defeat a Grandmaster in Story to unlock their Element.</p>
+            </div>
           </div>
           <div class="pill-row">
-            <button class="pill ${picking==='p1'?'primary':''}" id="pk1">You: ${ELEMENTS[sel1].name}</button>
-            <button class="pill ${picking==='p2'?'primary':''}" id="pk2">Foe: ${ELEMENTS[sel2].name}${foeAlt ? `<span class="alt-clan-tag" style="color:${foeAlt.glow}">ALT · ${foeAlt.label.toUpperCase()}</span>` : ''}</button>
+            <span class="shard-badge">SHARDS · ${PROG.shards || 0}</span>
+            <span class="coin-badge">COINS · ${PROG.coins}</span>
           </div>
         </div>
-        <div class="ecards">
-          ${EL_ORDER.map(id => {
-            const el = ELEMENTS[id];
-            const p1StoryLocked = rosterMode === 'duel' && picking === 'p1' && !isElUnlocked(id);
-            const showFoeAlt = sel2 === id && foeAlt && sel1 !== id;
-            const cPrim = showFoeAlt ? foeAlt.primary : el.primary;
-            const cGlow = showFoeAlt ? foeAlt.glow : el.glow;
-            const p2TagTxt = (sel2 === id && foeAlt) ? 'FOE·ALT' : 'FOE';
-            const p2TagStyle = (sel2 === id && foeAlt) ? `style="background:${foeAlt.glow};color:#0b1016"` : '';
-            return `<button class="ecard ${sel1===id?'sp1':''} ${sel2===id?'sp2':''} ${p1StoryLocked?'locked':''}" data-el="${id}" style="--cc:${cPrim};--cg:${cGlow}" ${p1StoryLocked?'disabled title="Conquer this Realm in Story Mode to unlock for Quick Duel"':''}>
-              <div class="ctags">${sel1===id?'<span class="ctag p1">YOU</span>':''}${sel2===id?`<span class="ctag p2" ${p2TagStyle}>${p2TagTxt}</span>`:''}</div>
-              <div class="ccrest">${el.svg}</div>
-              <div class="cname">${el.name.toUpperCase()}</div>
-              <div class="csub">${p1StoryLocked ? '<span style="color:#fca5a5">STORY LOCKED</span>' : `${el.archetype} · LV.${getElMasteryLevel(id)}`}</div>
+        <div class="frealm-grid">
+          ${CAMPAIGN_STAGES.filter(s => s.id < 12).map(s => {
+            const rEl = ELEMENTS[s.el];
+            const ok = isRealmStoryDefeated(s.id);
+            const active = s.id === fightRealmIdx;
+            const progTxt = !ok ? 'STORY LOCKED'
+              : fightSubMode === 'tournament' ? `Tourney ${getTourneyProgress(s.id)}/12`
+              : fightSubMode === 'survival' ? ((PROG.survivalCleared || []).includes(s.id) ? '✓ 10W CLEAR' : '10 WAVES')
+              : `${[0,1,2].filter(ci => (PROG.contractsCleared || []).includes(`${s.id}_${ci}`)).length}/3 DONE`;
+            return `<button class="ecard frealm-card ${active ? 'sp1' : ''} ${!ok ? 'locked' : ''}" data-frealm="${s.id}" style="--cc:${rEl.primary};--cg:${rEl.glow}" ${!ok ? 'disabled title="Defeat this Grandmaster in Story Mode first"' : ''}>
+              <div class="ctags">${active ? '<span class="ctag p1">TARGET</span>' : (!ok ? '<span class="ctag" style="background:#451a1a;color:#fca5a5">LOCKED</span>' : '')}</div>
+              <div class="ccrest">${rEl.svg}</div>
+              <div class="cname">${rEl.name.toUpperCase()}</div>
+              <div class="csub">${!ok ? '<span style="color:#fca5a5">DEFEAT IN STORY</span>' : progTxt}</div>
             </button>`;
           }).join('')}
         </div>
-        ${rosterMode === 'dojo' && freedAllies.length ? `
-          <div class="pill-row">
-            <span style="font-size:12px;color:var(--gold-light);font-weight:700">FREED ALLIES:</span>
-            ${freedAllies.map(a => `<button class="pill" data-ally="${a.el}">Spar ${a.title}</button>`).join('')}
-          </div>` : ''}
-        <div class="pill-row" style="justify-content:space-between">
-          <div class="pill-row">
-            ${rosterMode === 'duel' ? `
-              <button class="pill primary" id="r-daily" style="border-color:${dailyMut.col};color:#fff6dc">DAILY TRIAL: ${dailyMut.name} (1.5× COINS)</button>
-              <span class="tower-step-wrap">
-                ${towerUnlocked && cps.length > 1 ? `<button class="pill" id="r-tw-prev" ${cpIdx <= 0 ? 'disabled' : ''} title="Lower Checkpoint">◀</button>` : ''}
-                <button class="pill" id="r-tower" ${!towerUnlocked ? 'disabled title="Clear Realm 1 to unlock Shadow Pagoda"' : ''}>SHADOW PAGODA · FL ${towerStartFloor}/100${PROG.endlessBest ? ` (Best ${PROG.endlessBest})` : (!towerUnlocked ? ' (Clear Realm 1)' : '')}</button>
-                ${towerUnlocked && cps.length > 1 ? `<button class="pill" id="r-tw-next" ${cpIdx >= cps.length - 1 ? 'disabled' : ''} title="Higher Checkpoint">▶</button>` : ''}
-              </span>` : `<button class="pill primary" id="r-tut">${PROG.dojoLessonDone ? 'REPLAY DOJO LESSON' : 'GUIDED LESSON (+40 COINS)'}</button>`}
-            <button class="pill" id="r-theme">Arena: ${THEMES[themeIdx].label}</button>
+        ${rightPanelHtml}
+        <div class="fhub-foot">
+          <div class="fhub-el-strip">
+            <span style="font-size:11px;color:var(--gold-light);font-weight:800;white-space:nowrap">YOUR FIGHTER:</span>
+            ${unlockedEls.map(eid => `<button class="el-chip ${sel1===eid?'active':''}" style="--ec:${ELEMENTS[eid].glow}" data-fhero="${eid}">${ELEMENTS[eid].svg}<span>${ELEMENTS[eid].name}</span></button>`).join('')}
           </div>
           <div class="pill-row">
-            <button class="pill" id="r-back">BACK</button>
-            <button class="pill primary" id="r-go">${rosterMode === 'dojo' ? 'ENTER DOJO' : 'FIGHT'}</button>
+            <button class="pill" id="r-back">CLOSE</button>
+            <button class="pill primary" id="r-go" ${!realmDefeated ? 'disabled' : ''}>${goBtnLabel}</button>
           </div>
         </div>
       </section>`;
-    rosterModal.querySelector('#pk1').onclick = () => { picking = 'p1'; renderRoster(); };
-    rosterModal.querySelector('#pk2').onclick = () => { picking = 'p2'; renderRoster(); };
-    rosterModal.querySelectorAll('[data-el]').forEach(b => b.onclick = () => {
-      if (picking === 'p1') {
-        if (rosterMode === 'duel' && !isElUnlocked(b.dataset.el)) return;
-        sel1 = b.dataset.el; picking = 'p2';
-      } else sel2 = b.dataset.el;
-      renderRoster();
+
+    rosterModal.querySelector('#r-modes').onclick = () => { fightView = 'modes'; sfx.bend(); renderRoster(); };
+    rosterModal.querySelectorAll('[data-frealm]').forEach(b => b.onclick = () => {
+      const idx = Number(b.dataset.frealm);
+      if (!isRealmStoryDefeated(idx)) return;
+      fightRealmIdx = idx;
+      fightTourneyBout = Math.min(11, getTourneyProgress(idx));
+      sfx.bend(); renderRoster();
     });
-    rosterModal.querySelectorAll('[data-ally]').forEach(b => b.onclick = () => {
-      closeAllModals(); startMatch(sel1, b.dataset.ally, null, { mode: 'dojo' });
+    rosterModal.querySelectorAll('[data-fhero]').forEach(b => b.onclick = () => {
+      sel1 = b.dataset.fhero; sfx.elemBend(sel1); renderRoster();
     });
-    rosterModal.querySelector('#r-theme').onclick = () => { cycleTheme(); renderRoster(); };
-    const rTut = rosterModal.querySelector('#r-tut');
-    if (rTut) rTut.onclick = () => { closeAllModals(); startMatch(sel1, 'water', null, { mode: 'tutorial' }); };
-    const rDaily = rosterModal.querySelector('#r-daily');
-    if (rDaily) rDaily.onclick = () => {
-      closeAllModals();
-      const dayIdx = new Date().getDate() % EL_ORDER.length;
-      const dailyFoe = EL_ORDER[dayIdx] === sel1 ? EL_ORDER[(dayIdx + 1) % EL_ORDER.length] : EL_ORDER[dayIdx];
-      startMatch(sel1, dailyFoe, null, { mode: 'duel', mutator: dailyMut, dailyTrial: true });
-    };
-    const rTwPrev = rosterModal.querySelector('#r-tw-prev');
-    if (rTwPrev) rTwPrev.onclick = () => { if (cpIdx > 0) { towerStartFloor = cps[cpIdx - 1]; sfx.bend(); renderRoster(); } };
-    const rTwNext = rosterModal.querySelector('#r-tw-next');
-    if (rTwNext) rTwNext.onclick = () => { if (cpIdx < cps.length - 1) { towerStartFloor = cps[cpIdx + 1]; sfx.bend(); renderRoster(); } };
-    const rTower = rosterModal.querySelector('#r-tower');
-    if (rTower) rTower.onclick = () => {
-      closeAllModals();
-      startTowerRun(towerStartFloor);
-    };
+    rosterModal.querySelectorAll('[data-tbout]').forEach(b => b.onclick = () => {
+      const ti = Number(b.dataset.tbout);
+      if (Number.isFinite(ti) && ti >= 0 && ti <= maxTourneyBout) { fightTourneyBout = ti; sfx.bend(); renderRoster(); }
+    });
+    rosterModal.querySelectorAll('[data-rctr]').forEach(b => b.onclick = () => {
+      const ci = Number(b.dataset.rctr);
+      if (Number.isFinite(ci) && ci >= 0 && ci <= 2) { fightContractIdx = ci; sfx.bend(); renderRoster(); }
+    });
+    const rToStory = rosterModal.querySelector('#r-to-story');
+    if (rToStory) rToStory.onclick = () => openCampaign('story');
     rosterModal.querySelector('#r-back').onclick = closeAllModals;
-    rosterModal.querySelector('#r-go').onclick = () => { closeAllModals(); startMatch(sel1, sel2, null, { mode: rosterMode }); };
+    rosterModal.querySelector('#r-go').onclick = () => {
+      if (!realmDefeated) return;
+      closeAllModals();
+      if (fightSubMode === 'tournament') startTournamentStage(fightRealmIdx, fightTourneyBout, sel1);
+      else if (fightSubMode === 'survival') startSurvivalRun(fightRealmIdx, sel1);
+      else if (fightSubMode === 'contract') startContractMatch(fightRealmIdx, fightContractIdx, sel1);
+    };
   }
 
   // ===== INTERACTIVE 12-REGION INK WORLD MAP ('THE HOLLOW AVATAR' CAMPAIGN) =====
   let mapBoutIdx = -1;
-  let mapModeTab = 'story';
   let mapEclipseMode = false;
-  let mapTourneyBout = 0;
-  let mapContractIdx = 0;
   let mapSiegeView = false;
   function openCampaign(initialTab = null) {
-    closeAllModals(); match.paused = true;
-    if (typeof initialTab === 'string') {
-      if (initialTab === 'siege' && isSiegeUnlocked()) mapSiegeView = true;
-      else if (['story', 'tournament', 'survival', 'contract'].includes(initialTab)) {
-        mapSiegeView = false;
-        mapModeTab = initialTab;
-      }
-    } else if (!['story', 'tournament', 'survival', 'contract'].includes(mapModeTab)) {
-      mapModeTab = 'story';
+    if (initialTab === 'tournament' || initialTab === 'survival' || initialTab === 'contract') {
+      openRoster('duel', initialTab);
+      return;
     }
+    closeAllModals(); match.paused = true;
+    if (initialTab === 'siege' && isSiegeUnlocked()) mapSiegeView = true;
+    else if (initialTab === 'story') mapSiegeView = false;
     if (mapSiegeView && !isSiegeUnlocked()) mapSiegeView = false;
     mapSelIdx = getNextStoryStageIdx();
     mapBoutIdx = Math.min(5, getRealmProgress(mapSelIdx));
-    mapTourneyBout = Math.min(11, getTourneyProgress(mapSelIdx));
     if (mapEclipseMode && !PROG.cleared.includes(mapSelIdx)) mapEclipseMode = false;
     campaignElId = getCampaignPlayerElId();
     campaignModal.classList.remove('hidden');
@@ -15152,121 +15813,55 @@
         </div>
         <div class="wm-gear-rec ready"><b>ACT II RULE · NO DUPLICATES</b><span>Exhausted: ${siegeUsed.length}/12 Elements${siegeUsed.length ? ' · Reset anytime to replay fresh' : ''}</span></div>`;
     } else {
-      const tProg = getTourneyProgress(st.id);
-      const maxTourneyBout = unlocked ? Math.min(11, tProg) : 0;
-      if (mapTourneyBout < 0 || mapTourneyBout > maxTourneyBout) mapTourneyBout = maxTourneyBout;
-      const sCleared = (PROG.survivalCleared || []).includes(st.id);
       const eCleared = (PROG.eclipseCleared || []).includes(st.id);
-
-      const modeTabsHtml = `
-        <div class="wm-mode-tabs">
-          <button class="wmtab ${mapModeTab==='story'?'active':''}" data-wmtab="story">Story ${realmProg}/6</button>
-          <button class="wmtab ${mapModeTab==='tournament'?'active':''}" data-wmtab="tournament">Tourney ${tProg}/12</button>
-          <button class="wmtab ${mapModeTab==='survival'?'active':''}" data-wmtab="survival">Survival ${sCleared?'✓':'10W'}</button>
-          <button class="wmtab ${mapModeTab==='contract'?'active':''}" data-wmtab="contract">Contracts</button>
-        </div>`;
-
-      if (mapModeTab === 'story') {
-        if (mapEclipseMode && cleared) {
-          const eOpp = buildEclipseBossOpponent(st.id);
-          const eWep = findWeaponById(eOpp.weapon);
-          const eMut = getEclipseMutator(st.id);
-          const eRelic = ECLIPSE_RELICS.find(r => r.stageId === st.id);
-          const relicOwned = eRelic && ownsRelic(eRelic.id);
-          fightDisabled = false;
-          fightBtnTxt = eCleared ? 'REMATCH ECLIPSE GRANDMASTER' : 'CHALLENGE ECLIPSE GRANDMASTER';
-          detailBodyHtml = `
-            ${modeTabsHtml}
-            <div class="gauntlet-box" style="border-color:rgba(192,132,252,0.58);background:rgba(36,16,52,0.45)">
-              <div class="g-meta" style="margin-bottom:4px">
-                <span style="color:#d8b4fe;font-weight:800">ECLIPSE REMATCH · MUTATOR: ${escapeHtml(eMut.name.toUpperCase())}</span>
-                <span style="color:${eCleared ? '#86efac' : '#f6c453'}">${eCleared ? 'ECLIPSED' : 'MYTHIC HUNT'}</span>
-              </div>
-              <div style="font-size:11px;color:#efe3cf;line-height:1.4">
-                <b>${escapeHtml(eOpp.title)}</b> (${escapeHtml(eWep ? eWep.name : 'Mythic Blade')}) · ${escapeHtml(eMut.desc)}
-              </div>
-              ${eRelic ? `<div style="margin-top:4px;font-size:10.5px;color:${relicOwned ? '#86efac' : '#f6c453'}">${relicOwned ? `RELIC OWNED: ${escapeHtml(eRelic.name)}` : `FIRST-CLEAR RELIC: ${escapeHtml(eRelic.name)}`} · +${12 + st.id * 2} Shards</div>` : ''}
-            </div>
-            <p class="md-desc">${st.storyDesc}</p>`;
-        } else {
-          const selOpp = buildStageOpponent(st.id, mapBoutIdx);
-          const selWep = findWeaponById(selOpp.weapon);
-          const selWepName = selWep ? selWep.name : (ELEMENTS[selOpp.el]?.weapon || 'Signature Weapon');
-          const pipsHtml = Array.from({ length: 6 }, (_, bi) => {
-            const isBossPip = bi === 5;
-            const done = bi < realmProg;
-            const locked = !unlocked || bi > maxAllowedBout;
-            const isCur = bi === mapBoutIdx && unlocked;
-            const lbl = isBossPip ? 'BOSS' : String(bi + 1);
-            return `<button class="gpip ${isBossPip ? 'boss' : ''} ${done ? 'done' : ''} ${isCur ? 'cur' : ''} ${locked ? 'locked' : ''}" data-bout="${bi}" ${locked ? 'disabled' : ''}>${lbl}</button>`;
-          }).join('');
-          fightBtnTxt = !unlocked
-            ? 'LOCKED'
-            : (mapBoutIdx === 5
-              ? (st.isFinal ? 'FACE SHADOW AVATAR' : (cleared ? 'REMATCH GRANDMASTER' : 'CHALLENGE GRANDMASTER'))
-              : (mapBoutIdx < realmProg ? `REMATCH ${st.isFinal ? 'GENERAL' : 'WARRIOR'} ${mapBoutIdx + 1}/5` : `FIGHT ${st.isFinal ? 'GENERAL' : 'WARRIOR'} ${mapBoutIdx + 1}/5`));
-          const rec = getRecommendedGearForBout(st.id, mapBoutIdx);
-          detailBodyHtml = `
-            ${modeTabsHtml}
-            <div class="gauntlet-box" id="realm-gauntlet">
-              <div class="gauntlet-row">${pipsHtml}</div>
-              <div class="g-meta">
-                <span><b>${escapeHtml(selOpp.title)}</b> · ${escapeHtml(selWepName)}</span>
-                <span>${realmProg}/6</span>
-              </div>
-            </div>
-            <div class="wm-gear-rec ${rec.ready ? 'ready' : 'warn'}"><b>${rec.ready ? 'POWER MATCH' : `RECOMMENDED · ${rec.step}`}</b><span>${escapeHtml(rec.label)}</span></div>
-            <p class="md-desc">${st.storyDesc}</p>`;
-        }
-      } else if (mapModeTab === 'tournament') {
-        const tOpp = buildTournamentOpponent(st.id, mapTourneyBout);
-        const tWep = findWeaponById(tOpp.weapon);
-        const tPipsHtml = Array.from({ length: 12 }, (_, ti) => {
-          const done = ti < tProg;
-          const locked = !unlocked || ti > maxTourneyBout;
-          const isCur = ti === mapTourneyBout && unlocked;
-          return `<button class="gpip ${ti===11?'boss':''} ${done?'done':''} ${isCur?'cur':''} ${locked?'locked':''}" data-tbout="${ti}" ${locked?'disabled':''}>${ti===11?'FIN':ti+1}</button>`;
-        }).join('');
-        const rwShards = mapTourneyBout === 11 ? (10 + st.id * 2) : (2 + Math.floor(st.id / 2));
-        fightBtnTxt = !unlocked ? 'LOCKED' : `FIGHT STAGE ${mapTourneyBout + 1}/12`;
+      if (mapEclipseMode && cleared) {
+        const eOpp = buildEclipseBossOpponent(st.id);
+        const eWep = findWeaponById(eOpp.weapon);
+        const eMut = getEclipseMutator(st.id);
+        const eRelic = ECLIPSE_RELICS.find(r => r.stageId === st.id);
+        const relicOwned = eRelic && ownsRelic(eRelic.id);
+        fightDisabled = false;
+        fightBtnTxt = eCleared ? 'REMATCH ECLIPSE GRANDMASTER' : 'CHALLENGE ECLIPSE GRANDMASTER';
         detailBodyHtml = `
-          ${modeTabsHtml}
-          <div class="gauntlet-box" id="realm-gauntlet">
-            <div class="gauntlet-row" style="grid-template-columns:repeat(6,1fr)">${tPipsHtml}</div>
-            <div class="g-meta">
-              <span><b>${escapeHtml(tOpp.title)}</b> · ${escapeHtml(tWep ? tWep.name : 'Katana')}</span>
-              <span>+${rwShards} Shards</span>
-            </div>
-          </div>
-          <div class="wm-gear-rec ready"><b>12-STAGE BRACKET · STAT-SYNCED T${Math.min(13, st.id + 2)}</b><span>Escalating clan challengers across ${escapeHtml(st.region)} · Final Champion yields bonus Shards.</span></div>`;
-      } else if (mapModeTab === 'survival') {
-        fightBtnTxt = !unlocked ? 'LOCKED' : (sCleared ? 'REPLAY 10-WAVE SURVIVAL' : 'ENTER 10-WAVE SURVIVAL');
-        detailBodyHtml = `
-          ${modeTabsHtml}
-          <div class="gauntlet-box">
+          <div class="gauntlet-box" style="border-color:rgba(192,132,252,0.58);background:rgba(36,16,52,0.45)">
             <div class="g-meta" style="margin-bottom:4px">
-              <span style="color:#f6c453;font-weight:800">ENDLESS PIT OF ${escapeHtml(st.region.toUpperCase())}</span>
-              <span style="color:${sCleared?'#86efac':'#e8d5b8'}">${sCleared ? '10/10 CLEARED' : '10 WAVES'}</span>
+              <span style="color:#d8b4fe;font-weight:800">ECLIPSE REMATCH · MUTATOR: ${escapeHtml(eMut.name.toUpperCase())}</span>
+              <span style="color:${eCleared ? '#86efac' : '#f6c453'}">${eCleared ? 'ECLIPSED' : 'MYTHIC HUNT'}</span>
             </div>
-            <div style="font-size:11px;color:#e6d9c5;line-height:1.45">
-              Fight 10 continuous shadow challengers back-to-back with carried HP (+18% health recovery per wave).
-              Victory grants <b>+${8 + st.id * 2} Shards</b> and realm coins.
+            <div style="font-size:11px;color:#efe3cf;line-height:1.4">
+              <b>${escapeHtml(eOpp.title)}</b> (${escapeHtml(eWep ? eWep.name : 'Mythic Blade')}) · ${escapeHtml(eMut.desc)}
+            </div>
+            ${eRelic ? `<div style="margin-top:4px;font-size:10.5px;color:${relicOwned ? '#86efac' : '#f6c453'}">${relicOwned ? `RELIC OWNED: ${escapeHtml(eRelic.name)}` : `FIRST-CLEAR RELIC: ${escapeHtml(eRelic.name)}`} · +${12 + st.id * 2} Shards</div>` : ''}
+          </div>
+          <p class="md-desc">${st.storyDesc}</p>`;
+      } else {
+        const selOpp = buildStageOpponent(st.id, mapBoutIdx);
+        const selWep = findWeaponById(selOpp.weapon);
+        const selWepName = selWep ? selWep.name : (ELEMENTS[selOpp.el]?.weapon || 'Signature Weapon');
+        const pipsHtml = Array.from({ length: 6 }, (_, bi) => {
+          const isBossPip = bi === 5;
+          const done = bi < realmProg;
+          const locked = !unlocked || bi > maxAllowedBout;
+          const isCur = bi === mapBoutIdx && unlocked;
+          const lbl = isBossPip ? 'BOSS' : String(bi + 1);
+          return `<button class="gpip ${isBossPip ? 'boss' : ''} ${done ? 'done' : ''} ${isCur ? 'cur' : ''} ${locked ? 'locked' : ''}" data-bout="${bi}" ${locked ? 'disabled' : ''}>${lbl}</button>`;
+        }).join('');
+        fightBtnTxt = !unlocked
+          ? 'LOCKED'
+          : (mapBoutIdx === 5
+            ? (st.isFinal ? 'FACE SHADOW AVATAR' : (cleared ? 'REMATCH GRANDMASTER' : 'CHALLENGE GRANDMASTER'))
+            : (mapBoutIdx < realmProg ? `REMATCH ${st.isFinal ? 'GENERAL' : 'WARRIOR'} ${mapBoutIdx + 1}/5` : `FIGHT ${st.isFinal ? 'GENERAL' : 'WARRIOR'} ${mapBoutIdx + 1}/5`));
+        const rec = getRecommendedGearForBout(st.id, mapBoutIdx);
+        detailBodyHtml = `
+          <div class="gauntlet-box" id="realm-gauntlet">
+            <div class="gauntlet-row">${pipsHtml}</div>
+            <div class="g-meta">
+              <span><b>${escapeHtml(selOpp.title)}</b> · ${escapeHtml(selWepName)}</span>
+              <span>${realmProg}/6</span>
             </div>
           </div>
-          <div class="wm-gear-rec ready"><b>STAT-SYNC CAP · TIER ${Math.min(13, st.id + 2)}</b><span>Mastery &amp; timing decide endurance under shared health.</span></div>`;
-      } else {
-        const ctrHtml = [0, 1, 2].map(ci => {
-          const c = getContractForRealm(st.id, ci);
-          const done = (PROG.contractsCleared || []).includes(c.key);
-          return `<button class="ctr-row ${mapContractIdx === ci ? 'active' : ''}" data-wctr="${ci}" ${!unlocked ? 'disabled' : ''}>
-            <span class="ctr-head"><b style="color:${c.rule.col}">${escapeHtml(c.rule.name)}</b><small>${done ? 'CLEARED' : `+${c.shards}S · +${c.coins}C`}</small></span>
-            <span class="ctr-desc">${escapeHtml(c.rule.desc)}</span>
-          </button>`;
-        }).join('');
-        fightBtnTxt = !unlocked ? 'LOCKED' : `SIGN CONTRACT ${mapContractIdx + 1}/3`;
-        detailBodyHtml = `
-          ${modeTabsHtml}
-          <div class="ctr-list">${ctrHtml}</div>`;
+          <div class="wm-gear-rec ${rec.ready ? 'ready' : 'warn'}"><b>${rec.ready ? 'POWER MATCH' : `RECOMMENDED · ${rec.step}`}</b><span>${escapeHtml(rec.label)}</span></div>
+          <p class="md-desc">${st.storyDesc}</p>`;
       }
     }
 
@@ -15300,7 +15895,7 @@
               <div class="wm-stars">${starsHtml}</div>
               ${detailBodyHtml}
               <div class="wm-div"><span></span></div>
-              ${!mapSiegeView && st.trial && mapModeTab === 'story' && !mapEclipseMode ? `<div class="md-trial"><b>REGIONAL TRIAL ${trialDone ? '· COMPLETED' : `· +${st.trial.reward} COINS`}</b><span style="display:inline-flex;align-items:center;gap:5px"><svg viewBox="0 0 10 10" width="8" height="8" fill="#e6a93c"><polygon points="5,0 10,5 5,10 0,5"/></svg>${st.trial.desc}</span></div>` : ''}
+              ${!mapSiegeView && st.trial && !mapEclipseMode ? `<div class="md-trial"><b>REGIONAL TRIAL ${trialDone ? '· COMPLETED' : `· +${st.trial.reward} COINS`}</b><span style="display:inline-flex;align-items:center;gap:5px"><svg viewBox="0 0 10 10" width="8" height="8" fill="#e6a93c"><polygon points="5,0 10,5 5,10 0,5"/></svg>${st.trial.desc}</span></div>` : ''}
             </div>
             <div class="wm-actions">
               <button class="pill with-ico" id="c-armory">${bladesSvg}<span>ARMORY</span></button>
@@ -15308,7 +15903,10 @@
             </div>
             ${mapSiegeView && siegeOpen && (siegeUsed.length > 0 || siegeCleared.length > 0)
               ? `<button class="pill" id="c-siege-reset" style="width:100%">RESET SIEGE PROGRESS (${siegeCleared.length}/12)</button>`
-              : (!mapSiegeView && cleared && st.honorable && mapModeTab === 'story' && !mapEclipseMode ? `<button class="pill" id="c-spar" style="width:100%">SPAR ALLY (DOJO)</button>` : '')}
+              : (!mapSiegeView ? `<div class="pill-row" style="width:100%;justify-content:space-between;flex-wrap:nowrap">
+                  ${cleared && st.honorable && !mapEclipseMode ? `<button class="pill" id="c-spar" style="flex:1">SPAR ALLY</button>` : ''}
+                  <button class="pill" id="c-to-fight" style="flex:1;border-color:rgba(246,196,83,0.42)">${cleared ? 'FIGHT HUB UNLOCKED →' : 'TOURNEY &amp; SURVIVAL → FIGHT HUB'}</button>
+                </div>` : '')}
           </div>
         </div>
         <footer class="wm-foot">
@@ -15338,7 +15936,6 @@
       if (best !== mapSelIdx) {
         mapSelIdx = best;
         mapBoutIdx = Math.min(5, getRealmProgress(best));
-        mapTourneyBout = Math.min(11, getTourneyProgress(best));
         if (mapEclipseMode && !PROG.cleared.includes(best)) mapEclipseMode = false;
         sfx.bend(); renderCampaign();
       }
@@ -15350,28 +15947,11 @@
       PROG.siegeCleared = []; PROG.siegeUsedEls = []; saveProg(); sfx.gong(); renderCampaign();
     };
     const cEc = campaignModal.querySelector('#c-eclipse');
-    if (cEc) cEc.onclick = () => { mapEclipseMode = !mapEclipseMode; mapModeTab = 'story'; sfx.bend(); renderCampaign(); };
-    campaignModal.querySelectorAll('[data-wmtab]').forEach(b => b.onclick = () => {
-      mapModeTab = b.dataset.wmtab;
-      if (mapModeTab !== 'story') mapEclipseMode = false;
-      sfx.bend(); renderCampaign();
-    });
+    if (cEc) cEc.onclick = () => { mapEclipseMode = !mapEclipseMode; sfx.bend(); renderCampaign(); };
     campaignModal.querySelectorAll('[data-bout]').forEach(b => b.onclick = () => {
       const bi = Number(b.dataset.bout);
       if (Number.isFinite(bi) && bi >= 0 && bi <= maxAllowedBout) {
         mapBoutIdx = bi; sfx.bend(); renderCampaign();
-      }
-    });
-    campaignModal.querySelectorAll('[data-tbout]').forEach(b => b.onclick = () => {
-      const ti = Number(b.dataset.tbout);
-      if (Number.isFinite(ti) && ti >= 0 && ti < 12) {
-        mapTourneyBout = ti; sfx.bend(); renderCampaign();
-      }
-    });
-    campaignModal.querySelectorAll('[data-wctr]').forEach(b => b.onclick = () => {
-      const ci = Number(b.dataset.wctr);
-      if (Number.isFinite(ci) && ci >= 0 && ci <= 2) {
-        mapContractIdx = ci; sfx.bend(); renderCampaign();
       }
     });
     campaignModal.querySelectorAll('[data-p1el]').forEach(b => b.onclick = () => {
@@ -15383,14 +15963,13 @@
       if (fightDisabled) return;
       closeAllModals();
       if (mapSiegeView && siegeOpen) { startSiegeStage(mapSelIdx); return; }
-      if (mapModeTab === 'tournament') { startTournamentStage(mapSelIdx, mapTourneyBout); return; }
-      if (mapModeTab === 'survival') { startSurvivalRun(mapSelIdx); return; }
-      if (mapModeTab === 'contract') { startContractMatch(mapSelIdx, mapContractIdx); return; }
       if (mapEclipseMode && cleared) { startCampaignStage(mapSelIdx, 5, false, true); return; }
       startCampaignStage(mapSelIdx, mapBoutIdx, false, false);
     };
     const sparBtn = campaignModal.querySelector('#c-spar');
     if (sparBtn) sparBtn.onclick = () => { closeAllModals(); startMatch(getCampaignPlayerElId(), st.el, null, { mode: 'dojo' }); };
+    const toFightBtn = campaignModal.querySelector('#c-to-fight');
+    if (toFightBtn) toFightBtn.onclick = () => openRoster('duel', 'modes');
     campaignModal.querySelector('#c-armory').onclick = openArmory;
     campaignModal.querySelector('#c-settings').onclick = () => { pauseModal.classList.remove('hidden'); renderPause(); };
     campaignModal.querySelector('#c-intro').onclick = () => {
@@ -15594,6 +16173,7 @@
     if (tab === 'enchants') return PROG.equippedEnchant || 'none';
     if (tab === 'scrolls') return p1.el.id || 'water';
     if (tab === 'gear') return PROG.equippedGear || 'none';
+    if (tab === 'powers') return (PROG.equippedPower && FORBIDDEN_POWERS.some(p => p.id === PROG.equippedPower)) ? PROG.equippedPower : FORBIDDEN_POWERS[0].id;
     return 'edge';
   }
   function openArmory() {
@@ -15614,6 +16194,7 @@
       : armoryTab === 'enchants' ? ENCHANT_CATALOG
       : armoryTab === 'scrolls' ? SCROLL_CATALOG
       : armoryTab === 'gear' ? GEAR_CATALOG
+      : armoryTab === 'powers' ? FORBIDDEN_POWERS
       : UPGRADE_SPECS;
     let sel = items.find(x => x.id === armorySelId) || items[0];
     armorySelId = sel.id;
@@ -15629,6 +16210,7 @@
       : armoryTab === 'enchants' ? `MASTER-SLAYER SEAL${tierTag}${forgeTag}`
       : armoryTab === 'scrolls' ? 'GRANDMASTER SCROLL'
       : armoryTab === 'gear' ? `ARMOR & HEADGEAR${tierTag}${forgeTag}`
+      : armoryTab === 'powers' ? 'FORBIDDEN SHADOW ART'
       : 'DOJO MASTERY';
 
     let itemOwned = false;
@@ -15651,6 +16233,10 @@
       itemOwned = ownsGear(sel.id);
       const eq = PROG.equippedGear === sel.id;
       actionBtn = `<button class="pill ${eq ? '' : 'primary'}" id="arm-act" ${!itemOwned && PROG.coins < sel.cost ? 'disabled' : ''}>${eq ? 'EQUIPPED' : itemOwned ? 'EQUIP' : `BUY · ${sel.cost}`}</button>`;
+    } else if (armoryTab === 'powers') {
+      itemOwned = ownsPower(sel.id);
+      const eq = PROG.equippedPower === sel.id;
+      actionBtn = `<button class="pill ${eq ? '' : (itemOwned ? 'primary' : '')}" id="arm-act" ${itemOwned ? '' : 'disabled'}>${eq ? 'UNEQUIP' : itemOwned ? 'EQUIP POWER' : 'GAMEPLAY EARNED'}</button>`;
     } else {
       const lv = getUpgradeRank(sel.id), maxed = lv >= sel.max, cost = getUpgradeCost(sel, lv);
       actionBtn = `<button class="pill ${maxed ? '' : 'primary'}" id="arm-act" ${maxed || PROG.coins < cost ? 'disabled' : ''}>${maxed ? 'MASTERED' : `TRAIN · ${cost}`}</button>`;
@@ -15686,6 +16272,7 @@
               <button class="tab ${armoryTab==='enchants'?'active':''}" data-at="enchants">Enchants</button>
               <button class="tab ${armoryTab==='scrolls'?'active':''}" data-at="scrolls">Scrolls</button>
               <button class="tab ${armoryTab==='gear'?'active':''}" data-at="gear">Armor</button>
+              <button class="tab ${armoryTab==='powers'?'active':''}" data-at="powers">Powers (${(PROG.unlockedPowers||[]).length}/6)</button>
               <button class="tab ${armoryTab==='mastery'?'active':''}" data-at="mastery">Mastery</button>
             </div>
           </div>
@@ -15719,11 +16306,14 @@
               } else if (armoryTab === 'gear') {
                 isEq = PROG.equippedGear === it.id;
                 statusTxt = (isEq ? `${tPre}EQUIPPED` : ownsGear(it.id) ? `${tPre}OWNED` : `${tPre}${it.cost} COINS`) + fStr;
+              } else if (armoryTab === 'powers') {
+                isEq = PROG.equippedPower === it.id;
+                statusTxt = isEq ? `EQUIPPED · ${it.cd}s CD` : ownsPower(it.id) ? `UNLOCKED · ${it.cd}s CD` : `LOCKED · ${it.source}`;
               } else {
                 const lv = getUpgradeRank(it.id);
                 statusTxt = `LV ${lv} / ${it.max}`;
               }
-              const icoStyle = ((armoryTab === 'enchants' || armoryTab === 'relics') && it.col) ? `style="color:${it.col}"` : (armoryTab === 'scrolls' && it.glow) ? `style="color:${it.glow}"` : '';
+              const icoStyle = ((armoryTab === 'enchants' || armoryTab === 'relics' || armoryTab === 'powers') && it.col) ? `style="color:${it.col}"` : (armoryTab === 'scrolls' && it.glow) ? `style="color:${it.glow}"` : '';
               return `<button class="item-row ${isSel?'selected':''} ${isEq?'equipped':''}" data-aid="${it.id}">
                 <span class="ir-ico" ${icoStyle}>${it.ico || SVG_ICONS.default}</span>
                 <span class="ir-meta">
@@ -15735,14 +16325,18 @@
           </div>
           <div class="armory-preview-box" id="armory-preview-box">
             <canvas id="armory-preview"></canvas>
-            <span class="armory-tap-hint">${armoryTab === 'weapons' || armoryTab === 'relics' || armoryTab === 'enchants' ? 'TAP TO TEST SWING' : (armoryTab === 'scrolls' ? `${ELEMENTS[sel.id].name.toUpperCase()} SUB-ART` : p1.el.fighter)}</span>
+            <span class="armory-tap-hint">${armoryTab === 'weapons' || armoryTab === 'relics' || armoryTab === 'enchants' ? 'TAP TO TEST SWING' : (armoryTab === 'scrolls' ? `${ELEMENTS[sel.id].name.toUpperCase()} SUB-ART` : armoryTab === 'powers' ? `${sel.name.toUpperCase()} (${sel.cd}S CD)` : p1.el.fighter)}</span>
           </div>
           <div class="armory-info">
             <div>
               <div class="ai-tag">${catLabel}</div>
               <div class="ai-name">${sel.name}${forgeTag}</div>
-              <p class="ai-desc">${sel.bonus || sel.desc}${armoryTab === 'relics' ? ` · Source: ${sel.dropSource}` : ''}${(fLv > 0 && sel.id !== 'default' && sel.id !== 'none') ? ` · Forge +${fLv} (+${fLv * (armoryTab === 'gear' ? 8 : armoryTab === 'enchants' ? 5 : 6)}% Bonus)` : ''}</p>
-              ${armoryTab !== 'mastery' ? `
+              <p class="ai-desc">${sel.bonus || sel.desc}${armoryTab === 'relics' ? ` · Source: ${sel.dropSource}` : armoryTab === 'powers' ? ` · Unlock: ${sel.source} · Cooldown: ${sel.cd}s` : ''}${(fLv > 0 && sel.id !== 'default' && sel.id !== 'none') ? ` · Forge +${fLv} (+${fLv * (armoryTab === 'gear' ? 8 : armoryTab === 'enchants' ? 5 : 6)}% Bonus)` : ''}</p>
+              ${armoryTab === 'powers' ? `
+                <div class="pip-list">
+                  <div class="pip-row"><span>Cooldown</span><span style="font-weight:900;color:${sel.col}">${sel.cd}s · [E / BTN]</span></div>
+                  <div class="pip-row"><span>Origin</span><span style="font-weight:800;color:#fff2d6">${escapeHtml(sel.source)}</span></div>
+                </div>` : armoryTab !== 'mastery' ? `
                 <div class="pip-list">
                   <div class="pip-row"><span>Speed</span>${renderPips(sel.speed || 3)}</div>
                   <div class="pip-row"><span>Power</span>${renderPips(sel.power || 3)}</div>
@@ -15794,6 +16388,11 @@
       } else if (armoryTab === 'gear') {
         if (ownsGear(sel.id)) { PROG.equippedGear = sel.id; saveProg(); sfx.bend(); haptic('light'); }
         else if (PROG.coins >= sel.cost) { PROG.coins -= sel.cost; PROG.ownedGear.push(sel.id); PROG.equippedGear = sel.id; saveProg(); sfx.gong(); haptic('medium'); }
+      } else if (armoryTab === 'powers') {
+        if (ownsPower(sel.id)) {
+          PROG.equippedPower = (PROG.equippedPower === sel.id) ? '' : sel.id;
+          saveProg(); sfx.elemBend(p1.el.id); haptic('medium');
+        }
       } else {
         const lv = getUpgradeRank(sel.id), cost = getUpgradeCost(sel, lv);
         if (lv < sel.max && PROG.coins >= cost) {
@@ -15852,8 +16451,9 @@
         ? (ENCHANT_CATALOG.find(e => e.id === armorySelId) || null)
         : getActiveEnchant(p1);
       const relicSpec = armoryTab === 'relics' ? (ECLIPSE_RELICS.find(r => r.id === armorySelId) || null) : null;
-      const sealGlow = relicSpec ? relicSpec.col : ((previewEnch && previewEnch.id !== 'none') ? previewEnch.col : el.glow);
-      const sealCore = (relicSpec || (previewEnch && previewEnch.id !== 'none')) ? '#ffffff' : el.core;
+      const powerSpec = armoryTab === 'powers' ? (FORBIDDEN_POWERS.find(p => p.id === armorySelId) || null) : null;
+      const sealGlow = relicSpec ? relicSpec.col : (powerSpec ? powerSpec.col : ((previewEnch && previewEnch.id !== 'none') ? previewEnch.col : el.glow));
+      const sealCore = (relicSpec || powerSpec || (previewEnch && previewEnch.id !== 'none')) ? '#ffffff' : el.core;
       const floorY = ch * 0.84;
 
       // Bespoke Candlelit Dojo Weapons Forge Backdrop (Nano Banana armory_forge.webp!)
@@ -15975,7 +16575,10 @@
     { id: 'mirage_dunes', label: 'Mirage Dunes' },
     { id: 'astral_sanctum', label: 'Astral Sanctum' },
     { id: 'eclipse_sanctum', label: 'Eclipse Citadel' },
-    { id: 'avatar_convergence', label: 'Eclipse Throne' }
+    { id: 'avatar_convergence', label: 'Eclipse Throne' },
+    { id: 'imperial_tournament', label: 'Imperial Arena' },
+    { id: 'moonlit_bamboo', label: 'Bamboo Rooftops' },
+    { id: 'crimson_shrine', label: 'Blood-Moon Shrine' }
   ];
 
   function createWifiDuelEngine() {
@@ -17765,13 +18368,13 @@
   document.getElementById('btn-next-boss').onclick = () => {
     unlockAudio();
     if (match.mode === 'endless') {
-      startTowerRun(match.endlessWave || Math.max(1, PROG.towerFloor || 1));
+      startTowerRun(match.endlessWave || Math.max(1, PROG.towerFloor || 1), p1.el.id);
       return;
     }
     if (match.mode === 'tournament') {
       const nextT = (match.tournamentStage || 0) + 1;
-      if (nextT < 12) startTournamentStage(match.campaignStageIdx, nextT);
-      else openCampaign('tournament');
+      if (nextT < 12) startTournamentStage(match.campaignStageIdx, nextT, p1.el.id);
+      else openRoster('duel', 'tournament');
       return;
     }
     if (match.mode === 'siege') {
@@ -17801,26 +18404,26 @@
     unlockAudio();
     if (match.mode === 'wifi' && WIFI) { WIFI.requestRematch(); return; }
     if (match.mode === 'endless') {
-      startTowerRun(Math.max(1, Math.min(100, PROG.towerCheckpoint || 1)));
+      startTowerRun(Math.max(1, Math.min(100, PROG.towerCheckpoint || 1)), p1.el.id);
       return;
     }
     if (match.mode === 'survival') {
-      startSurvivalRun(match.campaignStageIdx >= 0 ? match.campaignStageIdx : 0);
+      startSurvivalRun(match.campaignStageIdx >= 0 ? match.campaignStageIdx : 0, p1.el.id);
       return;
     }
     if (match.mode === 'tournament') {
-      startTournamentStage(match.campaignStageIdx >= 0 ? match.campaignStageIdx : 0, match.tournamentStage || 0);
+      startTournamentStage(match.campaignStageIdx >= 0 ? match.campaignStageIdx : 0, match.tournamentStage || 0, p1.el.id);
       return;
     }
     if (match.mode === 'contract') {
-      startContractMatch(match.campaignStageIdx >= 0 ? match.campaignStageIdx : 0, match.contractIdx || 0);
+      startContractMatch(match.campaignStageIdx >= 0 ? match.campaignStageIdx : 0, match.contractIdx || 0, p1.el.id);
       return;
     }
     if (match.mode === 'siege') {
       startSiegeStage(match.campaignStageIdx >= 0 ? match.campaignStageIdx : 0);
       return;
     }
-    startMatch(p1.el.id, p2.el.id, match.boss, { mode: match.mode, mutator: match.mutator, dailyTrial: match.dailyTrial });
+    startMatch(p1.el.id, p2.el.id, match.boss, { mode: match.mode, mutator: match.mutator, dailyTrial: match.dailyTrial, duelBiome: match.duelBiome });
   };
   document.getElementById('btn-to-menu-end').onclick = () => {
     unlockAudio();
