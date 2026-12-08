@@ -68,7 +68,7 @@ jobs:
           cp "$UNSIGNED_APK" out/work.apk
           # Strip any stray META-INF metadata so apksigner produces ZERO unsigned-entry warnings
           zip -d out/work.apk 'META-INF/*' >/dev/null 2>&1 || true
-          "$BT_DIR/zipalign" -f -p 4 out/work.apk out/ElementalShadows-v3.14.0-aligned.apk
+          "$BT_DIR/zipalign" -f -p 4 out/work.apk out/ElementalShadows-v3.15.0-aligned.apk
           rm -f out/work.apk
           "$BT_DIR/apksigner" sign \
             --ks android/app/release.keystore \
@@ -80,13 +80,13 @@ jobs:
             --v2-signing-enabled true \
             --v3-signing-enabled true \
             --v4-signing-enabled false \
-            --out out/ElementalShadows-v3.14.0-android.apk \
-            out/ElementalShadows-v3.14.0-aligned.apk
-          rm -f out/ElementalShadows-v3.14.0-aligned.apk
-          ls -lh out/ElementalShadows-v3.14.0-android.apk
-          "$BT_DIR/zipalign" -c 4 out/ElementalShadows-v3.14.0-android.apk
-          "$BT_DIR/aapt2" dump badging out/ElementalShadows-v3.14.0-android.apk | head -n 14
-          VERIFY_OUT=$("$BT_DIR/apksigner" verify --verbose --print-certs --min-sdk-version 23 out/ElementalShadows-v3.14.0-android.apk)
+            --out out/ElementalShadows-v3.15.0-android.apk \
+            out/ElementalShadows-v3.15.0-aligned.apk
+          rm -f out/ElementalShadows-v3.15.0-aligned.apk
+          ls -lh out/ElementalShadows-v3.15.0-android.apk
+          "$BT_DIR/zipalign" -c 4 out/ElementalShadows-v3.15.0-android.apk
+          "$BT_DIR/aapt2" dump badging out/ElementalShadows-v3.15.0-android.apk | head -n 14
+          VERIFY_OUT=$("$BT_DIR/apksigner" verify --verbose --print-certs --min-sdk-version 23 out/ElementalShadows-v3.15.0-android.apk)
           echo "$VERIFY_OUT"
           echo "$VERIFY_OUT" | grep -q "Verified using v1 scheme (JAR signing): true"
           echo "$VERIFY_OUT" | grep -q "Verified using v2 scheme (APK Signature Scheme v2): true"
@@ -103,33 +103,33 @@ jobs:
       - name: Upload APK workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ElementalShadows-v3.14.0-android-apk
-          path: out/ElementalShadows-v3.14.0-android.apk
+          name: ElementalShadows-v3.15.0-android-apk
+          path: out/ElementalShadows-v3.15.0-android.apk
           retention-days: 90
 
       - name: Publish GitHub Release with direct APK download
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="v3.14.0-android"
+          TAG="v3.15.0-android"
           NOTES=$(cat <<'EOF'
           Standalone 100% offline Android APK of **Elemental Shadows - The Hollow Avatar**.
 
-          > **Install Note:** Signed with our permanent release keystore (`V1 + V2 + V3`, zero `apksigner` warnings, `com.hosannaute.elementalshadows`, `versionCode 24`, `v3.14.0`, `minSdk 23`, `targetSdk 34`). Installs seamlessly over previous releases with zero package conflicts while preserving all saved progress.
+          > **Install Note:** Signed with our permanent release keystore (`V1 + V2 + V3`, zero `apksigner` warnings, `com.hosannaute.elementalshadows`, `versionCode 25`, `v3.15.0`, `minSdk 23`, `targetSdk 34`). Installs seamlessly over previous releases with zero package conflicts while preserving all saved progress.
 
-          ### What's New in v3.14.0 (Fight Mode Battle Hub, Chi-Blocking Ninjas, Dedicated Arenas & Forbidden Powers)
-          - **Mode-First Fight Battle Hub & Story-Defeat Gating:** **Tournament** (`12 stages`), **Ninja Survival** (`10 waves`), and **Dark Contracts** (`3 per Realm`) moved into Fight Mode. Clicking **Fight** now shows all 5 options (**Quick Duel**, **Tournament**, **Ninja Survival**, **Dark Contracts**, **Shadow Pagoda 100F**) before selecting an Element, with higher rewards (`2.2× / 2.5× / 2.8× Coins + Shards`) and strict Story-defeat gating per Element.
-          - **3 New Painted Arenas & Rotating Spire Biomes:** Dedicated backdrops for **Imperial Championship Arena** (Tournament), **Moonlit Bamboo Rooftops** (Ninja Survival), and **Crimson Blood-Moon Shrine** (Dark Contracts), rotating 16-biome floors in **Shadow Pagoda**, plus an expanded unlocked **Arena Picker** in Quick Duel/Dojo and **Wi-Fi Duet**.
-          - **Acrobatic Chi-Blocking Ninjas:** Ninja Survival spawns agile Shinobi who vault projectiles, roll behind swings, wall-jump from corners, summon smoke decoys, and inflict **CHI BLOCKED** on unblocked strikes to seal Bending & Sub-Arts unless parried or cleansed.
-          - **6 Gameplay-Earned Forbidden Powers:** Unlock **Chrono Step**, **Kusari Hook**, **Seismic Slam**, **Astral Mirror**, **Mirage Twin**, and **Hollow Grasp** strictly by clearing endgame milestones, equip them in the **Armory `Powers (N/6)`** tab, and trigger them in single-player battles via the on-screen **POWER** button or `E` / `Right Shift`.
+          ### What's New in v3.15.0 (Combat Fluidity, Redesigned Battle Hub, 20-Biome Pagoda, Shadow Fight Enchants & 100× Shadow Avatar)
+          - **Fluid Acrobatics & Weapon Identity:** Fixed missing attack-cancel somersault/roll handlers, smoothed `2π` skeletal spin tracking, added mid-air flip evades, landing momentum carry, faster air steering, touch-stick double-flick dashes, and unique signature weapon strikes (`Twin Sai`, `Dual Katana`, `Nunchaku`, `War Fans`, `Eclipse Odachi`, `Hook Swords`).
+          - **Fight Mode Battle Hub & Per-Tribe Distinct Locations:** Implemented the dark pagoda 5-card Battle Hub design (clean top bar without diamond widget), unique per-tribe arenas across Story, Tournament, Ninja Survival, and Dark Contracts, plus **6 new `.webp` & 3 procedural arenas** expanding **Shadow Pagoda** to **20 biomes**.
+          - **Coins Buy, Shards Craft & Upgrade:** Coins buy Weapons, Armor, Scrolls, and Mastery; **Shards exclusively craft Enchantments & forge Weapons/Armor/Enchants (`+1..+5`) plus Forbidden Power Ranks (`1→3`)**. Added **12 Shadow Fight Enchantments** (`Regeneration`, `Bleeding`, `Damage Return`, `Poisoning`, `Weakness`, `Lifesteal`, `Frenzy`, `Precision`, `Stun-Shock`, `Shielding`, `Overheat`, `Time Bomb`) and **4 Gameplay-Earned Mythic Once-Per-Round Enchantments** (`Tempest Rage`, `Thorns Nova`, `Eclipse Rebirth`, `Eclipse-Breaker`).
+          - **Escalated Story Realms & 100× Shadow Avatar:** Boosted Coin & Shard payouts across Tournament (`2.5×`), Ninja Survival (`2.8×`), Dark Contracts (`3.2×`), Pagoda, and Story (including consolation Shards on Story loss); harder Story Guards; **100× Shadow Avatar** with **Sovereign Eclipse Aegis** (`90%→0%` via Shard forging) and **Phase III Eclipse Cataclysm**, plus **Story Ending Finale** & **Hall of Legends** Trophy Shrine.
           EOF
           )
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" out/ElementalShadows-v3.14.0-android.apk --clobber
+            gh release upload "$TAG" out/ElementalShadows-v3.15.0-android.apk --clobber
             gh release edit "$TAG" --notes "$NOTES"
           else
-            gh release create "$TAG" out/ElementalShadows-v3.14.0-android.apk \
+            gh release create "$TAG" out/ElementalShadows-v3.15.0-android.apk \
               --target "${{ github.sha }}" \
-              --title "Elemental Shadows v3.14.0 (Android APK - Fight Mode Hub, Ninjas, Arenas & Forbidden Powers)" \
+              --title "Elemental Shadows v3.15.0 (Android APK - Fluid Combat, Battle Hub UI, Enchants & 100x Shadow Avatar)" \
               --notes "$NOTES"
           fi
